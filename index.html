@@ -2,510 +2,1480 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bilal Digital Agency</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>Bilal Digital Agency</title>
+<meta name="description" content="Professional website design, logo design and digital marketing services.">
+<meta name="keywords" content="Website Design, Logo Design, Digital Marketing">
+<meta name="author" content="Bilal Digital Agency">
 
-        html {
-            scroll-behavior: smooth;
-        }
+<link rel="icon" href="https://fav.farm/💻">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f8ff;
-            color: #17243b;
-            line-height: 1.6;
-            transition: 0.3s;
-        }
+<style>
+:root {
+    --theme-color: #2563eb;
+    --background: #f4f7fb;
+    --text: #222;
+}
 
-        /* NAVBAR */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .navbar {
-            background: white;
-            padding: 18px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .logo {
-            color: #087cf0;
-            font-size: 25px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
 
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
+body.dark-mode {
+    --background: #151515;
+    --text: #fff;
+    background: var(--background);
+    color: var(--text);
+}
 
-        .menu a {
-            text-decoration: none;
-            color: #17243b;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+section {
+    padding: 65px 8%;
+    scroll-margin-top: 80px;
+}
 
-        .menu a:hover {
-            color: #087cf0;
-        }
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
 
-        /* BUTTONS */
+p {
+    margin-bottom: 12px;
+}
 
-        button, .btn {
-            background: #087cf0;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: 0.3s;
-            font-size: 15px;
-        }
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #111827;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        button:hover, .btn:hover {
-            background: #0056b3;
-            transform: translateY(-4px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
+.logo {
+    color: white;
+    margin: 0;
+}
 
-        /* HERO */
+.menu {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
 
-        .hero {
-            min-height: 500px;
-            padding: 110px 8%;
-            text-align: center;
-            background: linear-gradient(135deg, #087cf0, #172e64);
-            color: white;
-        }
+.menu a {
+    color: white;
+    text-decoration: none;
+}
 
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 18px;
-        }
+.menu a:hover {
+    color: #60a5fa;
+}
 
-        .hero p {
-            max-width: 650px;
-            margin: 0 auto 25px;
-            font-size: 18px;
-        }
+button {
+    background: var(--theme-color);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: .3s;
+    margin: 4px;
+}
 
-        .hero .btn {
-            background: white;
-            color: #087cf0;
-            font-weight: bold;
-        }
+button:hover {
+    opacity: .85;
+    transform: scale(1.03);
+}
 
-        /* GENERAL SECTIONS */
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
 
-        section {
-            padding: 75px 8%;
-        }
+textarea {
+    resize: vertical;
+}
 
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 35px;
-            color: #087cf0;
-        }
+.hero {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #1e3a8a, #2563eb);
+}
 
-        .about {
-            text-align: center;
-        }
+.hero h1 {
+    font-size: 45px;
+}
 
-        .about p {
-            max-width: 750px;
-            margin: auto;
-            font-size: 17px;
-        }
+.hero p {
+    font-size: 19px;
+}
 
-        /* SERVICE CARDS */
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: 0.3s;
-        }
+.card {
+    background: white;
+    color: #222;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+    margin: 12px 0;
+}
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
+.card:hover {
+    transform: translateY(-5px);
+    transition: .3s;
+}
 
-        .card h3 {
-            color: #087cf0;
-            margin-bottom: 12px;
-        }
+.card img {
+    width: 100%;
+    border-radius: 8px;
+}
 
-        .card p {
-            margin-bottom: 15px;
-        }
+.gallery img {
+    height: 190px;
+    object-fit: cover;
+    transition: .3s;
+}
 
-        /* PORTFOLIO */
+.gallery img:hover {
+    transform: scale(1.04);
+}
 
-        .portfolio {
-            background: #eaf2ff;
-        }
+.about {
+    text-align: center;
+}
 
-        /* REVIEWS */
+.price {
+    font-size: 27px;
+    color: var(--theme-color);
+    font-weight: bold;
+}
 
-        .review {
-            border-left: 4px solid #087cf0;
-        }
+footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
 
-        /* CONTACT */
+#accountSection, #adminPanel {
+    background: #eaf0fa;
+    color: #222;
+}
 
-        .contact {
-            text-align: center;
-        }
+#userDashboard {
+    display: none;
+    margin-top: 20px;
+}
 
-        .contact form {
-            max-width: 550px;
-            margin: auto;
-            display: grid;
-            gap: 15px;
-        }
+#adminPanel {
+    border: 2px solid var(--theme-color);
+    border-radius: 12px;
+}
 
-        .contact input,
-        .contact textarea {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-            font-family: Arial, sans-serif;
-        }
+#maintenanceScreen {
+    display: none;
+    background: #fff3cd;
+    color: #222;
+    text-align: center;
+    padding: 50px 15px;
+}
 
-        .contact textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
+#announcementBanner {
+    display: none;
+    background: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 12px;
+}
 
-        /* FOOTER */
+#customCursor {
+    display: none;
+}
 
-        footer {
-            background: #17243b;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #25d366;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+    z-index: 200;
+}
 
-        /* DARK MODE */
+.top-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    display: none;
+    z-index: 200;
+}
 
-        body.dark-mode {
-            background: #121826;
-            color: #f1f5f9;
-        }
+.progress-bar {
+    background: #ddd;
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+}
 
-        body.dark-mode .navbar,
-        body.dark-mode .card {
-            background: #202b3d;
-            color: white;
-        }
+.progress-fill {
+    background: #16a34a;
+    height: 100%;
+    width: 0%;
+    transition: .5s;
+}
 
-        body.dark-mode .menu a {
-            color: white;
-        }
+.stat {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--theme-color);
+}
 
-        body.dark-mode .menu a:hover {
-            color: #60a5fa;
-        }
+#activityList p {
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+}
 
-        body.dark-mode .section-title,
-        body.dark-mode .card h3 {
-            color: #60a5fa;
-        }
+@media(max-width: 768px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
 
-        body.dark-mode .portfolio {
-            background: #182235;
-        }
+    .navbar {
+        flex-direction: column;
+    }
 
-        body.dark-mode .contact input,
-        body.dark-mode .contact textarea {
-            background: #202b3d;
-            color: white;
-            border-color: #526078;
-        }
+    .menu {
+        justify-content: center;
+    }
 
-        body.dark-mode .contact input::placeholder,
-        body.dark-mode .contact textarea::placeholder {
-            color: #cbd5e1;
-        }
+    .hero h1 {
+        font-size: 32px;
+    }
 
-        /* MOBILE RESPONSIVE */
-
-        @media (max-width: 700px) {
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .menu {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 12px;
-            }
-
-            .hero {
-                padding: 75px 6%;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 55px 6%;
-            }
-        }
-    </style>
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<div id="announcementBanner">
+    <span id="bannerText"></span>
+</div>
 
-    <nav class="navbar">
-        <h2 class="logo">Bilal Digital</h2>
+<div id="maintenanceScreen">
+    <h1>Website Under Maintenance</h1>
+    <p id="maintenanceDisplay">
+        We will be back soon!
+    </p>
+</div>
 
-        <div class="menu">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#contact">Contact</a>
-            <button onclick="darkMode()">🌙 Dark Mode</button>
-        </div>
-    </nav>
+<nav class="navbar">
+    <h2 class="logo">Bilal Digital</h2>
 
-    <!-- HOME -->
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+        <a href="#accountSection" id="navLogin">Login</a>
+    </div>
 
-    <section class="hero" id="home">
-        <h1>Grow Your Business Online</h1>
+    <button onclick="toggleDarkMode()">Dark Mode</button>
+</nav>
 
-        <p>
-            Welcome to Bilal Digital Agency.
-            We create modern websites and creative digital
-            solutions to help your business grow.
-        </p>
+<!-- HOME -->
+<section class="hero" id="home">
+    <h1 id="typingText">Grow Your Business Online</h1>
+    <p>Professional Digital Solutions for Your Business</p>
+    <a href="#services">
+        <button>Explore Services</button>
+    </a>
+</section>
 
-        <a href="#services" class="btn">Explore Services</a>
-    </section>
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2 class="section-title">About Us</h2>
+    <p>
+        Welcome to Bilal Digital Agency.
+        We provide modern digital services to help businesses grow online.
+    </p>
+</section>
 
-    <!-- ABOUT -->
+<!-- SEARCH -->
+<section id="search">
+    <h2 class="section-title">Find Our Services</h2>
+    <input type="text" id="searchInput"
+           placeholder="Search services..."
+           oninput="searchServices()">
+</section>
 
-    <section class="about" id="about">
-        <h2 class="section-title">About Us</h2>
-
-        <p>
-            Bilal Digital Agency is focused on providing
-            modern digital services. Our goal is to help
-            businesses build a strong online presence
-            through professional design and technology.
-        </p>
-    </section>
-
-    <!-- SERVICES -->
-
-    <section id="services">
-        <h2 class="section-title">Our Services</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Website Design</h3>
-                <p>
-                    Professional and responsive websites
-                    for your business.
-                </p>
-                <a href="#contact" class="btn">Get Started</a>
-            </div>
-
-            <div class="card">
-                <h3>Logo Design</h3>
-                <p>
-                    Creative and modern logos
-                    for your brand.
-                </p>
-                <a href="#contact" class="btn">Get Started</a>
-            </div>
-
-            <div class="card">
-                <h3>Digital Marketing</h3>
-                <p>
-                    Digital solutions to improve
-                    your online presence.
-                </p>
-                <a href="#contact" class="btn">Get Started</a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- PORTFOLIO -->
-
-    
-<!-- PORTFOLIO -->
-
-<section class="portfolio" id="portfolio">
-    <h2 class="section-title">Our Portfolio</h2>
+<!-- SERVICES -->
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
 
     <div class="cards">
-
         <div class="card">
-            <img src="https://placehold.co/600x350/087cf0/white?text=Business+Website"
-                 alt="Business Website"
-                 style="width:100%; border-radius:10px;">
-
-            <h3>Business Website</h3>
-            <p>Professional website for a business.</p>
+            <h3>Website Design</h3>
+            <p>Modern and responsive business websites.</p>
         </div>
 
         <div class="card">
-            <img src="https://placehold.co/600x350/172e64/white?text=Logo+Design"
-                 alt="Logo Design"
-                 style="width:100%; border-radius:10px;">
-
             <h3>Logo Design</h3>
-            <p>Creative logo for a modern brand.</p>
+            <p>Creative and professional business logos.</p>
         </div>
 
         <div class="card">
-            <img src="https://placehold.co/600x350/087cf0/white?text=Agency+Website"
-                 alt="Agency Website"
-                 style="width:100%; border-radius:10px;">
-
-            <h3>Agency Website</h3>
-            <p>Modern website for a digital agency.</p>
+            <h3>Digital Marketing</h3>
+            <p>Digital marketing solutions for businesses.</p>
         </div>
-
     </div>
 </section>
 
+<!-- PRICING -->
+<section id="pricing">
+    <h2 class="section-title">Our Pricing</h2>
 
+    <div class="cards">
+        <div class="card">
+            <h3>Basic Plan</h3>
+            <p class="price">$50</p>
+            <p>Basic website design.</p>
         </div>
-    </section>
 
-    <!-- REVIEWS -->
-
-    <section>
-        <h2 class="section-title">Customer Reviews</h2>
-
-        <div class="cards">
-
-            <div class="card review">
-                <h3>Great Design</h3>
-                <p>Professional design and clean layout.</p>
-            </div>
-
-            <div class="card review">
-                <h3>Good Experience</h3>
-                <p>Simple and modern digital solutions.</p>
-            </div>
-
-            <div class="card review">
-                <h3>Excellent Work</h3>
-                <p>Creative ideas for online businesses.</p>
-            </div>
-
+        <div class="card">
+            <h3>Standard Plan</h3>
+            <p class="price">$100</p>
+            <p>Professional website design.</p>
         </div>
-    </section>
 
-    <!-- CONTACT -->
+        <div class="card">
+            <h3>Premium Plan</h3>
+            <p class="price">$200</p>
+            <p>Advanced website package.</p>
+        </div>
+    </div>
+</section>
 
-    <section class="contact" id="contact">
-        <h2 class="section-title">Contact Us</h2>
+<!-- GALLERY -->
+<section id="gallery">
+    <h2 class="section-title">Our Gallery</h2>
 
-        <p>Send us a message to discuss your project.</p>
+    <div class="cards gallery">
+        <div class="card">
+            <img src="https://placehold.co/600x400?text=Website+Design" alt="Website Design">
+        </div>
 
-        <br>
+        <div class="card">
+            <img src="https://placehold.co/600x400?text=Logo+Design" alt="Logo Design">
+        </div>
 
+        <div class="card">
+            <img src="https://placehold.co/600x400?text=Marketing" alt="Marketing">
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+    <h2 class="section-title">Our Portfolio</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Business Website</h3>
+            <p>Sample project.</p>
+        </div>
+
+        <div class="card">
+            <h3>Modern Logo</h3>
+            <p>Sample project.</p>
+        </div>
+
+        <div class="card">
+            <h3>Marketing Design</h3>
+            <p>Sample project.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section>
+    <h2 class="section-title">Our Statistics</h2>
+
+    <div class="cards">
+        <div class="card">
+            <p class="stat">25</p>
+            <p>Sample Projects</p>
+        </div>
+
+        <div class="card">
+            <p class="stat">15</p>
+            <p>Sample Clients</p>
+        </div>
+
+        <div class="card">
+            <p class="stat">10</p>
+            <p>Sample Designs</p>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+
+    <div class="card">
+        <p id="reviewText">Great service and professional design!</p>
+        <button onclick="nextReview()">Next Review</button>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <div class="card">
+        <h3 onclick="toggleFAQ(this)">What services do you offer? +</h3>
+        <p hidden>We offer website design, logo design and digital marketing.</p>
+    </div>
+
+    <div class="card">
+        <h3 onclick="toggleFAQ(this)">How can I contact you? +</h3>
+        <p hidden>You can contact us through our contact form or WhatsApp.</p>
+    </div>
+
+    <div class="card">
+        <h3 onclick="toggleFAQ(this)">Do you make business websites? +</h3>
+        <p hidden>Yes, we provide business website design services.</p>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="about">
+    <h2 class="section-title">Subscribe to Our Newsletter</h2>
+    <p>Get updates about our services.</p>
+
+    <input type="email" id="subscribeEmail"
+           placeholder="Enter your email">
+
+    <button onclick="subscribe()">Subscribe</button>
+    <p id="subscribeMessage"></p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="card">
         <form onsubmit="sendMessage(event)">
+            <input type="text" id="contactName"
+                   placeholder="Your Name" required>
 
-            <input type="text" id="name"
-                placeholder="Your Name" required>
+            <input type="email" id="contactEmail"
+                   placeholder="Your Email" required>
 
-            <input type="email" id="email"
-                placeholder="Your Email" required>
+            <input type="tel" id="contactPhone"
+                   placeholder="Your Phone">
 
-            <textarea id="message"
-                placeholder="Your Message" required></textarea>
+            <textarea id="contactMessage"
+                      placeholder="Your Message"
+                      rows="5" required></textarea>
 
-            <button type="submit">Send Message on WhatsApp</button>
-
+            <button type="submit">Send Message</button>
         </form>
-    </section>
+    </div>
+</section>
 
-    <!-- FOOTER -->
+<!-- ACCOUNT -->
+<section id="accountSection">
+    <h2 class="section-title">User Account</h2>
 
-    <footer>
-        <p>© 2026 Bilal Digital Agency. All Rights Reserved.</p>
-    </footer>
+    <div class="cards">
+        <div class="card">
+            <h3>Create Account</h3>
 
-    <!-- JAVASCRIPT -->
+            <input id="signupName" placeholder="Your Name">
+            <input id="signupEmail" type="email" placeholder="Your Email">
+            <input id="signupPassword" type="password" placeholder="Create Password">
 
-    <script>
+            <button onclick="signup()">Sign Up</button>
+        </div>
 
-        function darkMode() {
-            document.body.classList.toggle("dark-mode");
+        <div class="card">
+            <h3>Login</h3>
 
-            const button = document.querySelector(
-                ".navbar button"
-            );
+            <input id="loginEmail" type="email" placeholder="Your Email">
+            <input id="loginPassword" type="password" placeholder="Your Password">
 
-            if (document.body.classList.contains("dark-mode")) {
-                button.innerHTML = "☀️ Light Mode";
-            } else {
-                button.innerHTML = "🌙 Dark Mode";
+            <button onclick="login()">Login</button>
+            <button onclick="togglePassword()">Show / Hide Password</button>
+            <button onclick="forgotPassword()">Forgot Password?</button>
+
+            <p id="accountMessage"></p>
+        </div>
+    </div>
+
+    <!-- USER DASHBOARD -->
+    <div id="userDashboard" class="card">
+
+        <h2>User Dashboard</h2>
+
+        <h3 id="welcomeName"></h3>
+
+        <p>Email: <span id="accountEmail"></span></p>
+
+        <div class="card">
+            <h3>Profile Picture</h3>
+            <img id="profilePicture" width="100" alt="Profile Picture">
+            <input type="file" id="profileFile" accept="image/*">
+            <button onclick="saveProfilePicture()">Upload Picture</button>
+        </div>
+
+        <div class="card">
+            <h3>Edit Profile</h3>
+            <input id="editName" placeholder="New Name">
+            <button onclick="editProfile()">Update Profile</button>
+        </div>
+
+        <div class="card">
+            <h3>My Profile Bio</h3>
+            <textarea id="userBio" placeholder="Write about yourself"></textarea>
+            <button onclick="saveBio()">Save Bio</button>
+            <p id="bioMessage"></p>
+        </div>
+
+        <div class="card">
+            <h3>Change Password</h3>
+            <input type="password" id="oldPassword" placeholder="Old Password">
+            <input type="password" id="newPassword" placeholder="New Password">
+            <button onclick="changePassword()">Change Password</button>
+        </div>
+
+        <div class="card">
+            <h3>Profile Completion</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText"></p>
+        </div>
+
+        <div class="card">
+            <h3>My Notifications 🔔</h3>
+            <p id="notificationMessage">Welcome!</p>
+            <button onclick="showNotification()">Check Notification</button>
+        </div>
+
+        <div class="card">
+            <h3>My Orders</h3>
+            <div id="ordersList">No orders available.</div>
+            <button onclick="showOrders()">View My Orders</button>
+        </div>
+
+        <div class="card">
+            <h3>Account Activity</h3>
+            <p id="lastLogin">Not available</p>
+        </div>
+
+        <div class="card">
+            <h3>Help & Support</h3>
+            <textarea id="supportMessage" placeholder="Describe your problem"></textarea>
+            <button onclick="sendSupport()">Contact Support</button>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+    </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="adminPanel">
+    <h2 class="section-title">Admin Dashboard</h2>
+
+    <div class="card">
+        <h3>Website Statistics</h3>
+        <p>Total Users: <strong id="statUsers">0</strong></p>
+        <p>Total Services: <strong id="statServices">0</strong></p>
+        <p>Total Demo Orders: <strong id="statOrders">2</strong></p>
+        <button onclick="loadStatistics()">Refresh Statistics</button>
+    </div>
+
+    <div class="card">
+        <h3>Search User</h3>
+        <input id="searchUserEmail" placeholder="User Email">
+        <button onclick="searchUser()">Search</button>
+        <p id="userResult"></p>
+    </div>
+
+    <div class="card">
+        <h3>All Registered Users</h3>
+        <button onclick="showAllUsers()">Show All Users</button>
+        <div id="allUsersList"></div>
+    </div>
+
+    <div class="card">
+        <h3>Delete User</h3>
+        <input id="deleteUserEmail" placeholder="User Email">
+        <button onclick="deleteUser()">Delete User</button>
+    </div>
+
+    <div class="card">
+        <h3>Website Announcement</h3>
+        <textarea id="announcementInput" placeholder="Write announcement"></textarea>
+        <button onclick="saveAnnouncement()">Save Announcement</button>
+        <p id="announcementDisplay"></p>
+    </div>
+
+    <div class="card">
+        <h3>Announcement Banner</h3>
+        <input id="bannerInput" placeholder="Write announcement">
+        <button onclick="publishBanner()">Publish Banner</button>
+        <button onclick="removeBanner()">Remove Banner</button>
+    </div>
+
+    <div class="card">
+        <h3>Change Website Name</h3>
+        <input id="newWebsiteName" placeholder="New Website Name">
+        <button onclick="changeWebsiteName()">Update Name</button>
+        <p id="websiteNameMessage"></p>
+    </div>
+
+    <div class="card">
+        <h3>Change Website Logo</h3>
+        <input type="file" id="logoFile" accept="image/*">
+        <button onclick="changeLogo()">Update Logo</button>
+        <img id="websiteLogo" width="100" alt="Website Logo">
+    </div>
+
+    <div class="card">
+        <h3>Theme Color</h3>
+        <input type="color" id="themeColor" value="#2563eb">
+        <button onclick="changeThemeColor()">Apply Theme</button>
+    </div>
+
+    <div class="card">
+        <h3>Website Font Size</h3>
+        <select id="fontSize">
+            <option value="14px">Small</option>
+            <option value="16px" selected>Normal</option>
+            <option value="20px">Large</option>
+            <option value="24px">Extra Large</option>
+        </select>
+        <button onclick="changeFontSize()">Apply Font Size</button>
+    </div>
+
+    <div class="card">
+        <h3>Background Color</h3>
+        <input type="color" id="backgroundColor" value="#f4f7fb">
+        <button onclick="changeBackground()">Apply Background</button>
+    </div>
+
+    <div class="card">
+        <h3>Maintenance Mode</h3>
+        <button onclick="enableMaintenance()">Enable Maintenance</button>
+        <button onclick="disableMaintenance()">Disable Maintenance</button>
+        <h3 id="maintenanceStatus">Checking...</h3>
+        <input id="maintenanceText" placeholder="Maintenance message">
+        <button onclick="saveMaintenanceMessage()">Save Message</button>
+    </div>
+
+    <div class="card">
+        <h3>Website Backup</h3>
+        <button onclick="downloadBackup()">Download JSON Backup</button>
+        <button onclick="exportUsers()">Export Users to CSV</button>
+    </div>
+
+    <div class="card">
+        <h3>Import Users</h3>
+        <input type="file" id="importFile" accept=".csv">
+        <button onclick="importUsers()">Import Users</button>
+        <p id="importMessage"></p>
+    </div>
+
+    <div class="card">
+        <h3>Activity Logs</h3>
+        <button onclick="addActivity()">Add Activity</button>
+        <button onclick="showActivity()">View Activities</button>
+        <button onclick="clearActivities()">Clear Activities</button>
+        <div id="activityList"></div>
+    </div>
+</section>
+
+<footer>
+    <h3>Bilal Digital Agency</h3>
+    <p>Professional Digital Solutions</p>
+    <p>© 2026 Bilal Digital Agency. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/923476258925"
+   target="_blank">WhatsApp</a>
+
+<button class="top-btn" id="topBtn" onclick="goTop()">↑</button>
+
+<script>
+
+// DARK MODE
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+
+    localStorage.setItem(
+        "websiteThemeMode",
+        document.body.classList.contains("dark-mode") ? "dark" : "light"
+    );
+}
+
+// SERVICE SEARCH
+function searchServices() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll("#services .card");
+
+    cards.forEach(function(card) {
+        card.style.display =
+            card.innerText.toLowerCase().includes(input) ? "" : "none";
+    });
+}
+
+// CONTACT FORM
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("contactName").value.trim();
+    let email = document.getElementById("contactEmail").value.trim();
+    let phone = document.getElementById("contactPhone").value.trim();
+    let message = document.getElementById("contactMessage").value.trim();
+
+    let text = "Name: " + name +
+        "\nEmail: " + email +
+        "\nPhone: " + phone +
+        "\nMessage: " + message;
+
+    window.open(
+        "https://wa.me/923476258925?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+}
+
+// NEWSLETTER DEMO
+function subscribe() {
+    let email = document.getElementById("subscribeEmail").value.trim();
+
+    if (!email) {
+        alert("Please enter your email!");
+        return;
+    }
+
+    document.getElementById("subscribeMessage").innerText =
+        "Thank you for subscribing!";
+}
+
+// FAQ
+function toggleFAQ(element) {
+    let answer = element.nextElementSibling;
+    answer.hidden = !answer.hidden;
+}
+
+// REVIEWS DEMO
+let reviews = [
+    "Great service and professional design!",
+    "Modern website design!",
+    "Excellent digital solutions!"
+];
+
+let reviewIndex = 0;
+
+function nextReview() {
+    reviewIndex = (reviewIndex + 1) % reviews.length;
+    document.getElementById("reviewText").innerText = reviews[reviewIndex];
+}
+
+// USER SIGNUP
+function signup() {
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    let password = document.getElementById("signupPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    if (users.some(user => user.email === email)) {
+        alert("Account already exists!");
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password,
+        bio: "",
+        profilePicture: ""
+    });
+
+    localStorage.setItem("demoUsers", JSON.stringify(users));
+
+    alert("Account created successfully!");
+}
+
+// USER LOGIN
+function login() {
+    let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    let password = document.getElementById("loginPassword").value;
+
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let user = users.find(item =>
+        item.email === email && item.password === password
+    );
+
+    if (user) {
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+        let loginTime = new Date().toLocaleString();
+        localStorage.setItem("lastLogin", loginTime);
+
+        showDashboard(user);
+        alert("Login successful!");
+    } else {
+        document.getElementById("accountMessage").innerText =
+            "Incorrect email or password!";
+    }
+}
+
+// SHOW DASHBOARD
+function showDashboard(user) {
+    document.getElementById("userDashboard").style.display = "block";
+    document.getElementById("welcomeName").innerText = "Welcome, " + user.name;
+    document.getElementById("accountEmail").innerText = user.email;
+    document.getElementById("editName").value = user.name;
+    document.getElementById("userBio").value = user.bio || "";
+    document.getElementById("profilePicture").src = user.profilePicture || "";
+    document.getElementById("lastLogin").innerText =
+        localStorage.getItem("lastLogin") || "Not available";
+
+    document.getElementById("navLogin").innerText = "My Dashboard";
+
+    updateProgress(user);
+}
+
+// LOGOUT
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    document.getElementById("userDashboard").style.display = "none";
+    document.getElementById("navLogin").innerText = "Login";
+    alert("Logged out successfully!");
+}
+
+// SHOW / HIDE PASSWORD
+function togglePassword() {
+    let field = document.getElementById("loginPassword");
+
+    field.type = field.type === "password" ? "text" : "password";
+}
+
+// FORGOT PASSWORD DEMO
+function forgotPassword() {
+    alert("This demo cannot send password reset emails. Real password reset needs a secure authentication service.");
+}
+
+// EDIT PROFILE
+function editProfile() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+    if (!user) return;
+
+    let newName = document.getElementById("editName").value.trim();
+
+    if (!newName) {
+        alert("Enter your name!");
+        return;
+    }
+
+    user.name = newName;
+
+    updateUserData(user);
+    showDashboard(user);
+
+    alert("Profile updated!");
+}
+
+// SAVE BIO
+function saveBio() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+    if (!user) return;
+
+    user.bio = document.getElementById("userBio").value.trim();
+
+    updateUserData(user);
+
+    document.getElementById("bioMessage").innerText =
+        "Bio saved successfully!";
+}
+
+// UPDATE USER DATA
+function updateUserData(user) {
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let index = users.findIndex(item => item.email === user.email);
+
+    if (index !== -1) {
+        users[index] = user;
+    }
+
+    localStorage.setItem("demoUsers", JSON.stringify(users));
+}
+
+// CHANGE PASSWORD
+function changePassword() {
+    let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+    if (!user) return;
+
+    let oldPass = document.getElementById("oldPassword").value;
+    let newPass = document.getElementById("newPassword").value;
+
+    if (oldPass !== user.password) {
+        alert("Old password is incorrect!");
+        return;
+    }
+
+    if (newPass.length < 6) {
+        alert("New password must be at least 6 characters!");
+        return;
+    }
+
+    user.password = newPass;
+    updateUserData(user);
+
+    alert("Password changed!");
+}
+
+// PROFILE PICTURE
+function saveProfilePicture() {
+    let file = document.getElementById("profileFile").files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+        alert("Please select an image!");
+        return;
+    }
+
+    if (file.size > 300000) {
+        alert("Image must be smaller than 300 KB!");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+        let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+        if (!user) return;
+
+        user.profilePicture = event.target.result;
+        updateUserData(user);
+        showDashboard(user);
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// PROFILE COMPLETION
+function updateProgress(user) {
+    let completed = 0;
+
+    if (user.name) completed++;
+    if (user.email) completed++;
+    if (user.profilePicture) completed++;
+
+    let percent = Math.round((completed / 3) * 100);
+
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressText").innerText = percent + "% Complete";
+}
+
+// NOTIFICATIONS
+function showNotification() {
+    document.getElementById("notificationMessage").innerText =
+        "You are successfully logged in!";
+}
+
+// DEMO ORDERS
+function showOrders() {
+    let orders = [
+        { id: "ORD101", service: "Website Design", status: "Completed" },
+        { id: "ORD102", service: "Logo Design", status: "In Progress" }
+    ];
+
+    let output = "";
+
+    orders.forEach(function(order) {
+        output += `
+            <div class="card">
+                <h4>${order.id}</h4>
+                <p>Service: ${order.service}</p>
+                <p>Status: ${order.status}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("ordersList").innerHTML = output;
+}
+
+// SUPPORT
+function sendSupport() {
+    let message = document.getElementById("supportMessage").value.trim();
+
+    if (!message) {
+        alert("Please write your problem!");
+        return;
+    }
+
+    window.open(
+        "https://wa.me/923476258925?text=" + encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+// ADMIN STATISTICS
+function loadStatistics() {
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+    let services = document.querySelectorAll("#services .card");
+
+    document.getElementById("statUsers").innerText = users.length;
+    document.getElementById("statServices").innerText = services.length;
+    document.getElementById("statOrders").innerText = 2;
+}
+
+// SEARCH USER
+function searchUser() {
+    let email = document.getElementById("searchUserEmail").value.trim().toLowerCase();
+
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let user = users.find(item => item.email === email);
+
+    document.getElementById("userResult").innerText = user
+        ? "User Found: " + user.name + " (" + user.email + ")"
+        : "User Not Found!";
+}
+
+// SHOW ALL USERS
+function showAllUsers() {
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let output = "";
+
+    users.forEach(function(user, index) {
+        output += `
+            <div class="card">
+                <h4>User ${index + 1}</h4>
+                <p>Name: ${user.name}</p>
+                <p>Email: ${user.email}</p>
+            </div>
+        `;
+    });
+
+    document.getElementById("allUsersList").innerHTML =
+        output || "No users found.";
+}
+
+// DELETE USER
+function deleteUser() {
+    let email = document.getElementById("deleteUserEmail").value.trim().toLowerCase();
+
+    if (!confirm("Are you sure you want to delete this demo user?")) return;
+
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let updatedUsers = users.filter(user => user.email !== email);
+
+    if (updatedUsers.length === users.length) {
+        alert("User not found!");
+        return;
+    }
+
+    localStorage.setItem("demoUsers", JSON.stringify(updatedUsers));
+
+    alert("User deleted!");
+}
+
+// ANNOUNCEMENT
+function saveAnnouncement() {
+    let message = document.getElementById("announcementInput").value.trim();
+
+    if (!message) return alert("Write an announcement!");
+
+    localStorage.setItem("websiteAnnouncement", message);
+
+    document.getElementById("announcementDisplay").innerText = message;
+}
+
+// BANNER
+function publishBanner() {
+    let message = document.getElementById("bannerInput").value.trim();
+
+    if (!message) return alert("Write an announcement!");
+
+    localStorage.setItem("announcementBanner", message);
+    showBanner();
+}
+
+function showBanner() {
+    let message = localStorage.getItem("announcementBanner");
+
+    if (message) {
+        document.getElementById("bannerText").innerText = message;
+        document.getElementById("announcementBanner").style.display = "block";
+    }
+}
+
+function removeBanner() {
+    localStorage.removeItem("announcementBanner");
+    document.getElementById("announcementBanner").style.display = "none";
+}
+
+// WEBSITE NAME
+function changeWebsiteName() {
+    let name = document.getElementById("newWebsiteName").value.trim();
+
+    if (!name) return alert("Enter website name!");
+
+    localStorage.setItem("websiteName", name);
+    document.querySelector(".logo").innerText = name;
+
+    document.getElementById("websiteNameMessage").innerText = "Name updated!";
+}
+
+// WEBSITE LOGO
+function changeLogo() {
+    let file = document.getElementById("logoFile").files[0];
+
+    if (!file || !file.type.startsWith("image/")) {
+        return alert("Select an image!");
+    }
+
+    if (file.size > 300000) return alert("Image must be smaller than 300 KB!");
+
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+        localStorage.setItem("websiteLogo", event.target.result);
+        document.getElementById("websiteLogo").src = event.target.result;
+        alert("Logo preview updated!");
+    };
+
+    reader.readAsDataURL(file);
+}
+
+// THEME COLOR
+function changeThemeColor() {
+    let color = document.getElementById("themeColor").value;
+
+    document.documentElement.style.setProperty("--theme-color", color);
+    localStorage.setItem("themeColor", color);
+}
+
+// FONT SIZE
+function changeFontSize() {
+    let size = document.getElementById("fontSize").value;
+
+    document.body.style.fontSize = size;
+    localStorage.setItem("websiteFontSize", size);
+}
+
+// BACKGROUND COLOR
+function changeBackground() {
+    let color = document.getElementById("backgroundColor").value;
+
+    document.body.style.backgroundColor = color;
+    localStorage.setItem("websiteBackground", color);
+}
+
+// MAINTENANCE
+function enableMaintenance() {
+    localStorage.setItem("maintenanceMode", "on");
+    updateMaintenance();
+}
+
+function disableMaintenance() {
+    localStorage.setItem("maintenanceMode", "off");
+    updateMaintenance();
+}
+
+function saveMaintenanceMessage() {
+    let message = document.getElementById("maintenanceText").value.trim();
+
+    if (!message) return alert("Enter a message!");
+
+    localStorage.setItem("customMaintenanceMessage", message);
+    updateMaintenance();
+}
+
+function updateMaintenance() {
+    let status = localStorage.getItem("maintenanceMode");
+    let screen = document.getElementById("maintenanceScreen");
+
+    document.getElementById("maintenanceStatus").innerText =
+        status === "on" ? "Maintenance is ON" : "Maintenance is OFF";
+
+    document.getElementById("maintenanceStatus").style.color =
+        status === "on" ? "red" : "green";
+
+    document.getElementById("maintenanceDisplay").innerText =
+        localStorage.getItem("customMaintenanceMessage") || "We will be back soon!";
+
+    screen.style.display = status === "on" ? "block" : "none";
+}
+
+// BACKUP JSON
+function downloadBackup() {
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    let file = new Blob(
+        [JSON.stringify(users, null, 4)],
+        { type: "application/json" }
+    );
+
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "website-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// EXPORT CSV
+function exportUsers() {
+    let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+
+    if (!users.length) return alert("No users found!");
+
+    let csv = "Name,Email\n";
+
+    users.forEach(user => {
+        let name = user.name.replace(/"/g, '""');
+        let email = user.email.replace(/"/g, '""');
+
+        csv += `"${name}","${email}"\n`;
+    });
+
+    let file = new Blob([csv], { type: "text/csv" });
+
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "users-list.csv";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+// IMPORT CSV - BASIC DEMO
+function importUsers() {
+    let file = document.getElementById("importFile").files[0];
+
+    if (!file) return alert("Select a CSV file!");
+
+    let reader = new FileReader();
+
+    reader.onload = function(event) {
+        let rows = event.target.result.trim().split(/\r?\n/);
+
+        let users = JSON.parse(localStorage.getItem("demoUsers") || "[]");
+        let imported = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+            let columns = rows[i].split(",");
+
+            if (columns.length < 2) continue;
+
+            let name = columns[0].replace(/^"|"$/g, "").trim();
+            let email = columns[1].replace(/^"|"$/g, "").trim().toLowerCase();
+
+            if (name && email && !users.some(user => user.email === email)) {
+                users.push({
+                    name: name,
+                    email: email,
+                    password: "ChangeMe123",
+                    bio: "",
+                    profilePicture: ""
+                });
+
+                imported++;
             }
         }
 
-        function sendMessage(event) {
-            event.preventDefault();
+        localStorage.setItem("demoUsers", JSON.stringify(users));
 
-            let name = document.getElementById("name").value;
-            let email = document.getElementById("email").value;
-            let message = document.getElementById("message").value;
+        document.getElementById("importMessage").innerText =
+            imported + " users imported.";
+    };
 
-            let text = "Hello Bilal Digital Agency!" +
-                "%0AName: " + encodeURIComponent(name) +
-                "%0AEmail: " + encodeURIComponent(email) +
-                "%0AMessage: " + encodeURIComponent(message);
+    reader.readAsText(file);
+}
 
-            let whatsappURL =
-                "https://wa.me/923476258925?text=" + text;
+// ACTIVITY LOGS
+function addActivity() {
+    let activities = JSON.parse(localStorage.getItem("activityLogs") || "[]");
 
-            window.open(whatsappURL, "_blank");
-        }
+    activities.push({
+        action: "Admin checked website activity",
+        time: new Date().toLocaleString()
+    });
 
-    </script>
+    localStorage.setItem("activityLogs", JSON.stringify(activities));
+
+    alert("Activity saved!");
+}
+
+function showActivity() {
+    let activities = JSON.parse(localStorage.getItem("activityLogs") || "[]");
+
+    let output = "";
+
+    activities.forEach(function(item) {
+        output += `<p>${item.action}<br><small>${item.time}</small></p>`;
+    });
+
+    document.getElementById("activityList").innerHTML =
+        output || "No activities found.";
+}
+
+function clearActivities() {
+    if (!confirm("Delete all activity logs?")) return;
+
+    localStorage.removeItem("activityLogs");
+    document.getElementById("activityList").innerHTML = "No activities found.";
+}
+
+// BACK TO TOP
+window.onscroll = function() {
+    document.getElementById("topBtn").style.display =
+        window.scrollY > 200 ? "block" : "none";
+};
+
+function goTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// RESTORE SAVED SETTINGS
+window.addEventListener("load", function() {
+
+    if (localStorage.getItem("websiteThemeMode") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+
+    let savedName = localStorage.getItem("websiteName");
+    if (savedName) {
+        document.querySelector(".logo").innerText = savedName;
+    }
+
+    let savedColor = localStorage.getItem("themeColor");
+    if (savedColor) {
+        document.documentElement.style.setProperty("--theme-color", savedColor);
+        document.getElementById("themeColor").value = savedColor;
+    }
+
+    let savedSize = localStorage.getItem("websiteFontSize");
+    if (savedSize) {
+        document.body.style.fontSize = savedSize;
+        document.getElementById("fontSize").value = savedSize;
+    }
+
+    let savedBackground = localStorage.getItem("websiteBackground");
+    if (savedBackground) {
+        document.body.style.backgroundColor = savedBackground;
+        document.getElementById("backgroundColor").value = savedBackground;
+    }
+
+    let savedLogo = localStorage.getItem("websiteLogo");
+    if (savedLogo) {
+        document.getElementById("websiteLogo").src = savedLogo;
+    }
+
+    let savedAnnouncement = localStorage.getItem("websiteAnnouncement");
+    if (savedAnnouncement) {
+        document.getElementById("announcementDisplay").innerText = savedAnnouncement;
+        document.getElementById("announcementInput").value = savedAnnouncement;
+    }
+
+    let savedBanner = localStorage.getItem("announcementBanner");
+    if (savedBanner) {
+        showBanner();
+    }
+
+    let savedMaintenanceMessage = localStorage.getItem("customMaintenanceMessage");
+    if (savedMaintenanceMessage) {
+        document.getElementById("maintenanceText").value = savedMaintenanceMessage;
+    }
+
+    updateMaintenance();
+    loadStatistics();
+
+    let user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+    if (user) {
+        showDashboard(user);
+    }
+});
+
+</script>
 
 </body>
 </html>
-
