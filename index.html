@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,8 +115,27 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 </section>
 
 <section class="wrap" id="reviews">
-<h2 class="center">Customer Reviews</h2>
+<h2 class="center">Customer Reviews & Feedback</h2>
+<p class="center muted">Share your experience with Bilal Digital Agency.</p>
 <div id="reviewsGrid" class="grid"></div>
+<div class="card" style="max-width:650px;margin:20px auto">
+<h3>Send Feedback</h3>
+<form id="publicReviewForm">
+<label>Your name</label><input name="name" required maxlength="100">
+<label>Rating</label>
+<select name="rating">
+<option value="5">5 stars</option>
+<option value="4">4 stars</option>
+<option value="3">3 stars</option>
+<option value="2">2 stars</option>
+<option value="1">1 star</option>
+</select>
+<label>Your feedback</label>
+<textarea name="comment" required maxlength="1500"></textarea>
+<button type="submit">Submit Feedback</button>
+</form>
+<p id="publicReviewMsg" class="muted"></p>
+</div>
 </section>
 
 <section class="wrap" id="contact">
@@ -203,7 +221,13 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <form id="reviewForm">
 <label>Your name</label><input name="name" required maxlength="100">
 <label>Rating</label>
-<select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+<select name="rating">
+<option value="5">5 stars</option>
+<option value="4">4 stars</option>
+<option value="3">3 stars</option>
+<option value="2">2 stars</option>
+<option value="1">1 star</option>
+</select>
 <label>Your review</label><textarea name="comment" required maxlength="1500"></textarea>
 <button>Submit Review</button>
 </form>
@@ -279,6 +303,8 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <h3>Manage Services & Pricing</h3>
 <form id="serviceForm">
 <input type="hidden" id="serviceId">
+<label>Portfolio image URL (first)</label>
+<input id="serviceImage" type="url" placeholder="https://example.com/portfolio-image.jpg">
 <label>Service name</label><input id="serviceName" required maxlength="120">
 <label>Description</label><textarea id="serviceDescription" maxlength="1000"></textarea>
 <label>Price (PKR)</label><input id="servicePrice" type="number" min="0" step=".01" required>
@@ -336,7 +362,11 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <label>Hero text</label><textarea id="settingHeroText"></textarea>
 <label>WhatsApp number (international format, digits only)</label><input id="settingWhatsapp">
 <label>Logo image URL</label><input id="settingLogo" type="url">
-<label>Theme</label><select id="settingTheme"><option value="light">Light</option><option value="dark">Dark</option></select>
+<label>Theme</label>
+<select id="settingTheme">
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
 <label><input type="checkbox" id="settingMaintenance" style="width:auto"> Enable maintenance mode for visitors</label>
 <button>Save Website Settings</button>
 </form>
@@ -379,15 +409,23 @@ const $=id=>document.getElementById(id);
 let currentUser=null,mode="login",services=[],adminVerified=false,siteSettings={};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"PKR "+Number(n||0).toLocaleString();
-const tables=["profiles","services","orders","payments","inquiries","newsletter","announcements","reviews","activity_logs","portfolio","site_settings"];
 
 function notice(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
 function clearNotice(id){$(id).classList.add("hidden")}
 function toast(text){$("toast").textContent=text;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3500)}
 function setMode(m){mode=m;$("authSubmit").textContent=m==="login"?"Login":"Create Account";clearNotice("authMsg")}
 function loggedOut(){currentUser=null;adminVerified=false;$("authArea").classList.remove("hidden");$("userPanel").classList.add("hidden");$("adminPanel").classList.add("hidden")}
-function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function csv(rows){if(!rows?.length)return "";const keys=Object.keys(rows[0]);return [keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n")}
+function downloadFile(name,content,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function csv(rows){
+ if(!rows?.length)return "";
+ const keys=Object.keys(rows[0]);
+ return [keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n");
+}
 
 $("year").textContent=new Date().getFullYear();
 $("themeBtn").onclick=()=>{document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"};
@@ -477,8 +515,14 @@ async function loadServices(){
  const {data,error}=await db.from("services").select("*").eq("active",true).order("created_at",{ascending:false});
  if(error){console.warn(error.message);return}
  services=data||[];
- $("publicServices").innerHTML=services.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="muted">${esc(s.description)}</p></div>`).join("")||"<p>No services available.</p>";
- $("pricingGrid").innerHTML=services.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="price">${money(s.price)}</p><p>${esc(s.description)}</p><a class="btn" href="#account">Order Now</a></div>`).join("")||"<p>Contact us for a custom package.</p>";
+ $("publicServices").innerHTML=services.map(s=>`<div class="card">
+  ${s.image_url?`<img src="${esc(s.image_url)}" alt="${esc(s.name)} portfolio" style="width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin-bottom:10px">`:""}
+  <h3>${esc(s.name)}</h3><p class="muted">${esc(s.description||"")}</p><p class="price">${money(s.price)}</p>
+  </div>`).join("")||"<p>No services available.</p>";
+ $("pricingGrid").innerHTML=services.map(s=>`<div class="card">
+  ${s.image_url?`<img src="${esc(s.image_url)}" alt="${esc(s.name)} portfolio" style="width:100%;max-height:220px;object-fit:cover;border-radius:9px;margin-bottom:10px">`:""}
+  <h3>${esc(s.name)}</h3><p>${esc(s.description||"")}</p><p class="price">${money(s.price)}</p><a class="btn" href="#account">Order Now</a>
+  </div>`).join("")||"<p>Contact us for a custom package.</p>";
  $("orderService").innerHTML=services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — ${money(s.price)}</option>`).join("");
 }
 
@@ -493,8 +537,12 @@ async function loadPublicContent(){
   db.from("announcements").select("title,body").eq("active",true).order("created_at",{ascending:false}),
   db.from("reviews").select("name,rating,comment").eq("approved",true).order("created_at",{ascending:false}).limit(8)
  ]);
- $("publicAnnouncements").innerHTML=(a.data||[]).map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join("")||"<p>No current announcements.</p>";
- $("reviewsGrid").innerHTML=(r.data||[]).map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${"★".repeat(Number(x.rating)||5)}</p><p>${esc(x.comment)}</p></div>`).join("")||"<p>No approved reviews yet.</p>";
+ $("publicAnnouncements").innerHTML=a.error
+  ? `<p class="notice">Announcements load nahi huay: ${esc(a.error.message)}</p>`
+  : (a.data||[]).map(x=>`<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join("")||"<p>No current announcements.</p>";
+ $("reviewsGrid").innerHTML=r.error
+  ? `<p class="notice">Reviews load nahi huay: ${esc(r.error.message)}</p>`
+  : (r.data||[]).map(x=>`<div class="card"><b>${esc(x.name)}</b><p>${"★".repeat(Number(x.rating)||5)}</p><p>${esc(x.comment)}</p></div>`).join("")||"<p>No approved reviews yet.</p>";
 }
 
 $("contactForm").onsubmit=async e=>{
@@ -503,6 +551,7 @@ $("contactForm").onsubmit=async e=>{
  $("contactMsg").textContent=error?"Message failed: "+error.message:"Message sent successfully.";
  if(!error)e.target.reset();
 };
+
 $("newsletterForm").onsubmit=async e=>{
  e.preventDefault();const f=new FormData(e.target);
  const {error}=await db.from("newsletter").insert({email:f.get("email")});
@@ -586,6 +635,7 @@ async function adminGuard(){
 }
 
 const adminSections=["overview","users","orders","payments","services","portfolio","messages","reviews","announcements","settings","logs","backup"];
+
 async function adminTab(tab){
  if(!await adminGuard())return;
  adminSections.forEach(x=>$("admin"+x[0].toUpperCase()+x.slice(1)).classList.toggle("hidden",x!==tab));
@@ -606,6 +656,7 @@ async function countTable(table){
  const {count,error}=await db.from(table).select("*",{count:"exact",head:true});
  if(error)throw error;return count||0;
 }
+
 async function loadStats(){
  try{
   $("statUsers").textContent=await countTable("profiles");
@@ -617,7 +668,11 @@ async function loadStats(){
   $("statPending").textContent=await countPendingPayments();
  }catch(e){notice("adminMsg","Statistics error: "+e.message)}
 }
-async function countPendingPayments(){const {count,error}=await db.from("payments").select("*",{count:"exact",head:true}).eq("status","pending");if(error)throw error;return count||0}
+
+async function countPendingPayments(){
+ const {count,error}=await db.from("payments").select("*",{count:"exact",head:true}).eq("status","pending");
+ if(error)throw error;return count||0;
+}
 
 async function loadUsers(){
  const {data,error}=await db.from("profiles").select("email,role,created_at").order("created_at",{ascending:false});
@@ -686,6 +741,7 @@ $("serviceForm").onsubmit=async e=>{
  e.preventDefault();if(!await adminGuard())return;
  const id=$("serviceId").value;
  const payload={
+  image_url:$("serviceImage").value.trim()||null,
   name:$("serviceName").value.trim(),
   description:$("serviceDescription").value.trim(),
   price:Number($("servicePrice").value),
@@ -697,7 +753,12 @@ $("serviceForm").onsubmit=async e=>{
  await logAction(id?"service_updated":"service_created",{name:payload.name});
  toast("Service saved.");clearServiceForm();await loadAdminServices();await loadServices();
 };
-function clearServiceForm(){$("serviceId").value="";$("serviceName").value="";$("serviceDescription").value="";$("servicePrice").value="";$("serviceActive").checked=true}
+
+function clearServiceForm(){
+ $("serviceId").value="";$("serviceImage").value="";$("serviceName").value="";
+ $("serviceDescription").value="";$("servicePrice").value="";$("serviceActive").checked=true;
+}
+
 async function loadAdminServices(){
  const {data,error}=await db.from("services").select("*").order("created_at",{ascending:false});
  if(error){$("servicesAdminList").textContent=error.message;return}
@@ -709,56 +770,84 @@ async function loadAdminServices(){
  <button class="danger" onclick="deleteService('${s.id}')">Delete</button>
  </div>`).join("");
 }
+
 async function editService(id){
  const {data}=await db.from("services").select("*").eq("id",id).single();if(!data)return;
- $("serviceId").value=data.id;$("serviceName").value=data.name;$("serviceDescription").value=data.description||"";
+ $("serviceId").value=data.id;$("serviceImage").value=data.image_url||"";
+ $("serviceName").value=data.name;$("serviceDescription").value=data.description||"";
  $("servicePrice").value=data.price;$("serviceActive").checked=!!data.active;
  $("serviceForm").scrollIntoView({behavior:"smooth"});
 }
+
 async function toggleService(id,active){
  if(!await adminGuard())return;
  const {error}=await db.from("services").update({active}).eq("id",id);
  if(error){toast(error.message);return}
- await logAction("service_visibility_changed",{id,active});await loadAdminServices();await loadServices();
+ await logAction("service_visibility_changed",{id,active});
+ await loadAdminServices();await loadServices();
 }
+
 async function deleteService(id){
  if(!await adminGuard()||!confirm("Delete this service?"))return;
  const {error}=await db.from("services").delete().eq("id",id);
  if(error){toast(error.message);return}
- await logAction("service_deleted",{id});await loadAdminServices();await loadServices();
+ await logAction("service_deleted",{id});
+ await loadAdminServices();await loadServices();
 }
 
 $("portfolioForm").onsubmit=async e=>{
  e.preventDefault();if(!await adminGuard())return;
  const id=$("portfolioId").value;
- const payload={title:$("portfolioTitle").value.trim(),description:$("portfolioDescription").value.trim(),image_url:$("portfolioImage").value.trim(),active:$("portfolioActive").checked};
+ const payload={
+  title:$("portfolioTitle").value.trim(),
+  description:$("portfolioDescription").value.trim(),
+  image_url:$("portfolioImage").value.trim(),
+  active:$("portfolioActive").checked
+ };
  const q=id?db.from("portfolio").update(payload).eq("id",id):db.from("portfolio").insert(payload);
  const {error}=await q;if(error){toast(error.message);return}
  await logAction(id?"portfolio_updated":"portfolio_created",{title:payload.title});
  clearPortfolioForm();await loadAdminPortfolio();await loadPortfolio();toast("Portfolio saved.");
 };
-function clearPortfolioForm(){$("portfolioId").value="";$("portfolioTitle").value="";$("portfolioDescription").value="";$("portfolioImage").value="";$("portfolioActive").checked=true}
+
+function clearPortfolioForm(){
+ $("portfolioId").value="";$("portfolioTitle").value="";
+ $("portfolioDescription").value="";$("portfolioImage").value="";
+ $("portfolioActive").checked=true;
+}
+
 async function loadAdminPortfolio(){
  const {data,error}=await db.from("portfolio").select("*").order("created_at",{ascending:false});
  if(error){$("portfolioAdminList").textContent=error.message;return}
- $("portfolioAdminList").innerHTML=(data||[]).map(p=>`<div class="card"><b>${esc(p.title)}</b> — ${p.active?"Visible":"Hidden"}<p>${esc(p.description)}</p>
+ $("portfolioAdminList").innerHTML=(data||[]).map(p=>`<div class="card">
+ <b>${esc(p.title)}</b> — ${p.active?"Visible":"Hidden"}<p>${esc(p.description)}</p>
  <button onclick="editPortfolio('${p.id}')">Edit</button>
  <button class="secondary" onclick="togglePortfolio('${p.id}',${!p.active})">Toggle</button>
  <button class="danger" onclick="deletePortfolio('${p.id}')">Delete</button></div>`).join("");
 }
+
 async function editPortfolio(id){
  const {data}=await db.from("portfolio").select("*").eq("id",id).single();if(!data)return;
- $("portfolioId").value=data.id;$("portfolioTitle").value=data.title;$("portfolioDescription").value=data.description||"";
- $("portfolioImage").value=data.image_url||"";$("portfolioActive").checked=!!data.active;
+ $("portfolioId").value=data.id;$("portfolioTitle").value=data.title;
+ $("portfolioDescription").value=data.description||"";
+ $("portfolioImage").value=data.image_url||"";
+ $("portfolioActive").checked=!!data.active;
 }
+
 async function togglePortfolio(id,active){
- if(!await adminGuard())return;const {error}=await db.from("portfolio").update({active}).eq("id",id);
- if(error){toast(error.message);return}await logAction("portfolio_visibility_changed",{id,active});await loadAdminPortfolio();await loadPortfolio();
+ if(!await adminGuard())return;
+ const {error}=await db.from("portfolio").update({active}).eq("id",id);
+ if(error){toast(error.message);return}
+ await logAction("portfolio_visibility_changed",{id,active});
+ await loadAdminPortfolio();await loadPortfolio();
 }
+
 async function deletePortfolio(id){
  if(!await adminGuard()||!confirm("Delete this portfolio item?"))return;
  const {error}=await db.from("portfolio").delete().eq("id",id);
- if(error){toast(error.message);return}await logAction("portfolio_deleted",{id});await loadAdminPortfolio();await loadPortfolio();
+ if(error){toast(error.message);return}
+ await logAction("portfolio_deleted",{id});
+ await loadAdminPortfolio();await loadPortfolio();
 }
 
 async function loadMessages(){
@@ -766,8 +855,12 @@ async function loadMessages(){
   db.from("inquiries").select("*").order("created_at",{ascending:false}),
   db.from("newsletter").select("*").order("created_at",{ascending:false})
  ]);
- $("messagesTable").innerHTML=m.error?esc(m.error.message):`<table><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>${(m.data||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.message)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
- $("newsletterTable").innerHTML=n.error?esc(n.error.message):`<table><tr><th>Email</th><th>Date</th></tr>${(n.data||[]).map(x=>`<tr><td>${esc(x.email)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
+ $("messagesTable").innerHTML=m.error?esc(m.error.message):`<table>
+ <tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>
+ ${(m.data||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.message)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
+ $("newsletterTable").innerHTML=n.error?esc(n.error.message):`<table>
+ <tr><th>Email</th><th>Date</th></tr>
+ ${(n.data||[]).map(x=>`<tr><td>${esc(x.email)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
 }
 
 async function loadAdminReviews(){
@@ -781,59 +874,101 @@ async function loadAdminReviews(){
  <button class="danger" onclick="deleteReview('${r.id}')">Delete</button></p>
  </div>`).join("");
 }
+
 async function moderateReview(id,approved){
  if(!await adminGuard())return;
  const {error}=await db.from("reviews").update({approved}).eq("id",id);
  if(error){toast(error.message);return}
- await logAction("review_moderated",{id,approved});await loadAdminReviews();await loadPublicContent();
+ await logAction("review_moderated",{id,approved});
+ await loadAdminReviews();await loadPublicContent();
 }
+
 async function deleteReview(id){
  if(!await adminGuard()||!confirm("Delete review?"))return;
  const {error}=await db.from("reviews").delete().eq("id",id);
  if(error){toast(error.message);return}
- await logAction("review_deleted",{id});await loadAdminReviews();await loadPublicContent();
+ await logAction("review_deleted",{id});
+ await loadAdminReviews();await loadPublicContent();
 }
-$("reviewForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const {error}=await db.from("reviews").insert({
-  user_id:currentUser.id,name:f.get("name"),rating:Number(f.get("rating")),
-  comment:f.get("comment"),approved:false
- });
- $("reviewMsg").textContent=error?error.message:"Review submitted for approval.";
- if(!error)e.target.reset();
-};
+
+async function saveReviewForm(e,messageId){
+ e.preventDefault();
+ const f=new FormData(e.currentTarget);
+ const payload={
+  user_id:currentUser?.id||null,
+  name:String(f.get("name")||"").trim(),
+  rating:Number(f.get("rating")),
+  comment:String(f.get("comment")||"").trim(),
+  approved:false
+ };
+ const {error}=await db.from("reviews").insert(payload);
+ $(messageId).textContent=error
+  ? "Feedback submit nahi hua: "+error.message
+  : "Thank you! Your feedback has been submitted and will appear after admin approval.";
+ if(!error)e.currentTarget.reset();
+}
+
+$("reviewForm").onsubmit=e=>saveReviewForm(e,"reviewMsg");
+$("publicReviewForm").onsubmit=e=>saveReviewForm(e,"publicReviewMsg");
 
 $("announcementForm").onsubmit=async e=>{
  e.preventDefault();if(!await adminGuard())return;
  const id=$("announcementId").value;
- const payload={title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),active:$("announcementActive").checked};
+ const payload={
+  title:$("announcementTitle").value.trim(),
+  body:$("announcementBody").value.trim(),
+  active:$("announcementActive").checked
+ };
  const q=id?db.from("announcements").update(payload).eq("id",id):db.from("announcements").insert(payload);
- const {error}=await q;if(error){toast(error.message);return}
+ const {error}=await q;
+ if(error){
+  notice("adminMsg","Announcement save nahi hui: "+error.message);
+  toast("Announcement save failed.");return;
+ }
+ clearNotice("adminMsg");
  await logAction(id?"announcement_updated":"announcement_created",{title:payload.title});
- clearAnnouncementForm();await loadAdminAnnouncements();await loadPublicContent();toast("Announcement saved.");
+ clearAnnouncementForm();
+ await loadAdminAnnouncements();await loadPublicContent();
+ toast("Announcement saved and public page refreshed.");
 };
-function clearAnnouncementForm(){$("announcementId").value="";$("announcementTitle").value="";$("announcementBody").value="";$("announcementActive").checked=true}
+
+function clearAnnouncementForm(){
+ $("announcementId").value="";$("announcementTitle").value="";
+ $("announcementBody").value="";$("announcementActive").checked=true;
+}
+
 async function loadAdminAnnouncements(){
  const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
  if(error){$("announcementsAdminList").textContent=error.message;return}
- $("announcementsAdminList").innerHTML=(data||[]).map(a=>`<div class="card"><b>${esc(a.title)}</b> — ${a.active?"Published":"Hidden"}<p>${esc(a.body)}</p>
+ $("announcementsAdminList").innerHTML=(data||[]).map(a=>`<div class="card">
+ <b>${esc(a.title)}</b> — ${a.active?"Published":"Hidden"}<p>${esc(a.body)}</p>
  <button onclick="editAnnouncement('${a.id}')">Edit</button>
  <button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.active})">Toggle</button>
- <button class="danger" onclick="deleteAnnouncement('${a.id}')">Delete</button></div>`).join("");
+ <button class="danger" onclick="deleteAnnouncement('${a.id}')">Delete</button></div>`).join("")||"<p>No announcements created yet.</p>";
 }
+
 async function editAnnouncement(id){
  const {data}=await db.from("announcements").select("*").eq("id",id).single();if(!data)return;
- $("announcementId").value=data.id;$("announcementTitle").value=data.title;$("announcementBody").value=data.body||"";
+ $("announcementId").value=data.id;
+ $("announcementTitle").value=data.title;
+ $("announcementBody").value=data.body||"";
  $("announcementActive").checked=!!data.active;
 }
+
 async function toggleAnnouncement(id,active){
- if(!await adminGuard())return;const {error}=await db.from("announcements").update({active}).eq("id",id);
- if(error){toast(error.message);return}await logAction("announcement_visibility_changed",{id,active});await loadAdminAnnouncements();await loadPublicContent();
+ if(!await adminGuard())return;
+ const {error}=await db.from("announcements").update({active}).eq("id",id);
+ if(error){toast(error.message);return}
+ await logAction("announcement_visibility_changed",{id,active});
+ await loadAdminAnnouncements();await loadPublicContent();
 }
+
 async function deleteAnnouncement(id){
  if(!await adminGuard()||!confirm("Delete announcement?"))return;
  const {error}=await db.from("announcements").delete().eq("id",id);
- if(error){toast(error.message);return}await logAction("announcement_deleted",{id});await loadAdminAnnouncements();await loadPublicContent();
+ if(error){toast(error.message);return}
+ await logAction("announcement_deleted",{id});
+ await loadAdminAnnouncements();await loadPublicContent();
 }
 
 async function loadAdminSettings(){
@@ -848,6 +983,7 @@ async function loadAdminSettings(){
  $("settingTheme").value=v.theme||"light";
  $("settingMaintenance").checked=!!v.maintenance;
 }
+
 $("settingsForm").onsubmit=async e=>{
  e.preventDefault();if(!await adminGuard())return;
  const value={
@@ -859,7 +995,9 @@ $("settingsForm").onsubmit=async e=>{
   theme:$("settingTheme").value,
   maintenance:$("settingMaintenance").checked
  };
- const {error}=await db.from("site_settings").upsert({key:"main",value,updated_at:new Date().toISOString()});
+ const {error}=await db.from("site_settings").upsert({
+  key:"main",value,updated_at:new Date().toISOString()
+ });
  if(error){toast(error.message);return}
  await logAction("website_settings_updated",{maintenance:value.maintenance});
  toast("Website settings saved.");
@@ -869,7 +1007,8 @@ $("settingsForm").onsubmit=async e=>{
 async function loadLogs(){
  const {data,error}=await db.from("activity_logs").select("*").order("created_at",{ascending:false}).limit(200);
  if(error){$("logsTable").textContent=error.message;return}
- $("logsTable").innerHTML=`<table><tr><th>Action</th><th>Details</th><th>Date</th></tr>${(data||[]).map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(JSON.stringify(x.details))}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():"—"}</td></tr>`).join("")}</table>`;
+ $("logsTable").innerHTML=`<table><tr><th>Action</th><th>Details</th><th>Date</th></tr>
+ ${(data||[]).map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(JSON.stringify(x.details))}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():"—"}</td></tr>`).join("")}</table>`;
 }
 
 async function backupJSON(){
@@ -883,6 +1022,7 @@ async function backupJSON(){
  downloadFile("bilal-digital-agency-backup.json",JSON.stringify(backup,null,2),"application/json");
  await logAction("json_backup_downloaded",{});
 }
+
 async function exportTableCSV(table,name){
  if(!await adminGuard())return;
  const {data,error}=await db.from(table).select("*");
@@ -890,6 +1030,7 @@ async function exportTableCSV(table,name){
  downloadFile(name+".csv",csv(data||[]),"text/csv;charset=utf-8");
  await logAction("csv_exported",{table});
 }
+
 function exportOrdersCSV(){return exportTableCSV("orders","orders")}
 function exportUsersCSV(){return exportTableCSV("profiles","users")}
 function exportPaymentsCSV(){return exportTableCSV("payments","payments")}
@@ -914,7 +1055,7 @@ db.auth.onAuthStateChange((_event,session)=>{
 
 let userRefresh=null;
 setInterval(()=>{
- if(currentUser&&!adminVerified&& !$("userPanel").classList.contains("hidden"))loadMyOrders();
+ if(currentUser&&!adminVerified&&!$("userPanel").classList.contains("hidden"))loadMyOrders();
 },10000);
 </script>
 </body>
