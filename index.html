@@ -1,258 +1,184 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilal Digital Agency</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f3f5fb;--card:#fff;--text:#172033;--muted:#687386;--line:#dfe4ed;--brand:#5558df}
-[data-theme="dark"]{--bg:#101522;--card:#1b2538;--text:#fff;--muted:#b4bfd0;--line:#354158}
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#667085;--brand:#5b5ce2;--line:#e5e7eb}
+[data-theme=dark]{--bg:#101522;--card:#192235;--ink:#f3f5fb;--muted:#aab4c5;--line:#303b50}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px Arial;line-height:1.6}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav,.wrap{max-width:1100px;margin:auto;padding:15px 20px}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-nav a{color:var(--text);text-decoration:none;margin:5px}
-.brand{font-weight:bold;color:var(--brand);font-size:20px}
-button,.btn{background:var(--brand);color:white;border:0;padding:11px 16px;border-radius:8px;cursor:pointer}
-.secondary{background:var(--line);color:var(--text)}
-.danger{background:#c0394b}
-.card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:13px;margin:15px 0}
-.hero{padding:65px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:25px;align-items:center}
-.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-section{padding:22px 0}
-input,textarea,select{width:100%;padding:12px;margin:6px 0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
-textarea{min-height:90px}
-label{font-weight:bold;display:block}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.hidden{display:none!important}
+body{margin:0;font:16px/1.55 system-ui,Arial;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:4}
+nav,.wrap{max-width:1120px;margin:auto;padding:14px 20px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;margin:0 7px}
+.brand{font-weight:800;color:var(--brand);font-size:20px}
+button,.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--brand);color:white;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:var(--line);color:var(--ink)}
+button.danger{background:#c0394b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{padding:70px 0;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
 .muted{color:var(--muted)}
-.msg{padding:12px;background:var(--line);border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+section{padding:28px 0}
+h2{font-size:28px;margin:0 0 14px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);margin:5px 0 12px;font:inherit}
+textarea{min-height:95px}
+label{font-weight:650;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hidden{display:none!important}
+.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:var(--line);font-size:12px}
+footer{border-top:1px solid var(--line);padding:25px;color:var(--muted);text-align:center}
+.notice{padding:12px;border-radius:10px;background:var(--line);margin:10px 0}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tablewrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:650px}
-td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
-footer{text-align:center;padding:25px;color:var(--muted)}
-@media(max-width:700px){.hero,.row{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:40px 0}.row{grid-template-columns:1fr}nav{align-items:flex-start}}
 </style>
 </head>
 <body>
-
 <header>
 <nav>
 <a class="brand" href="#">BILAL DIGITAL AGENCY</a>
 <div>
 <a href="#services">Services</a>
-<a href="#portfolio">Portfolio</a>
+<a href="#about">About</a>
 <a href="#contact">Contact</a>
-<button class="secondary" id="themeBtn">Dark Mode</button>
+<button class="secondary" id="themeBtn">Dark mode</button>
 <button id="accountBtn">Account</button>
 </div>
 </nav>
 </header>
 
 <main class="wrap">
-
 <section class="hero">
 <div>
-<p>CREATIVE • DIGITAL • PROFESSIONAL</p>
-<h1>Grow Your Business With Digital Solutions</h1>
-<p class="muted">Websites, logos, CVs and digital design services.</p>
-<a class="btn" href="#services">Explore Services</a>
+<span class="pill">Creative • Digital • Reliable</span>
+<h1>Grow your business with smart digital solutions.</h1>
+<p class="muted">Professional design, websites and digital support for businesses and individuals.</p>
+<a class="btn" href="#services">Explore services</a>
 </div>
 <div class="card">
-<h2>Let's Work Together</h2>
-<p>Choose a service and place your order online.</p>
-<button onclick="goAccount()">Get Started</button>
+<h2>Let's build something great.</h2>
+<p class="muted">Choose a service, submit your request and track it from your account.</p>
+<button onclick="showAccount()">Get started</button>
 </div>
 </section>
 
 <section id="services">
 <h2>Our Services</h2>
-<div id="servicesList" class="grid">Loading...</div>
-</section>
-
-<section id="portfolio">
-<h2>Our Portfolio</h2>
-<div id="portfolioList" class="grid">Loading...</div>
+<div id="servicesList" class="grid">Loading services…</div>
 </section>
 
 <section id="about">
 <h2>About Us</h2>
-<div class="card">Bilal Digital Agency provides professional digital services and creative solutions.</div>
-</section>
-
-<section id="announcements" class="hidden">
-<h2>Announcements</h2>
-<div id="announcementList" class="grid"></div>
-</section>
-
-<section id="reviews">
-<h2>Customer Reviews</h2>
-<div id="reviewList" class="grid"></div>
+<div class="card">
+<p>Bilal Digital Agency provides practical digital services with a focus on clear communication, useful design and dependable support.</p>
+</div>
 </section>
 
 <section id="contact">
 <h2>Contact Us</h2>
 <div class="card">
 <form id="contactForm">
-<label>Name</label><input name="name" required maxlength="100">
-<label>Email</label><input name="email" type="email" required>
-<label>Message</label><textarea name="message" required maxlength="4000"></textarea>
-<button>Send Message</button>
+<label>Your name</label><input name="name" required maxlength="100">
+<label>Email</label><input name="email" type="email" required maxlength="200">
+<label>Message</label><textarea name="message" required maxlength="3000"></textarea>
+<button>Send message</button>
 </form>
+<p id="contactMsg" class="muted"></p>
 </div>
 </section>
 
 <section id="account">
 <h2>Account</h2>
-
-<div id="authCard" class="card">
+<div class="card" id="authCard">
 <div class="row">
 <div>
 <h3>Login</h3>
 <form id="loginForm">
-<label>Email</label>
-<input name="email" type="email" required autocomplete="email">
-<label>Password</label>
-<input name="password" type="password" required autocomplete="current-password">
-<button id="loginBtn">Login</button>
+<label>Email</label><input name="email" type="email" required>
+<label>Password</label><input name="password" type="password" required>
+<button>Login</button>
 </form>
-<button class="secondary" id="forgotBtn">Forgot Password?</button>
+<button class="secondary" id="resetBtn" type="button">Forgot password</button>
 </div>
-
 <div>
-<h3>Create Account</h3>
+<h3>Create account</h3>
 <form id="signupForm">
-<label>Full Name</label>
-<input name="full_name" required maxlength="100" autocomplete="name">
-<label>Email</label>
-<input name="email" type="email" required autocomplete="email">
-<label>Password (minimum 8 characters)</label>
-<input name="password" type="password" minlength="8" required autocomplete="new-password">
-<button id="signupBtn">Create Account</button>
+<label>Name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Password (min 8)</label><input name="password" type="password" minlength="8" required>
+<button>Create account</button>
 </form>
 </div>
 </div>
-<div id="authMsg" class="msg hidden" role="status"></div>
+<p id="authMsg" class="muted"></p>
 </div>
 
 <div id="userPanel" class="hidden">
 <div class="card">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
-<h3 id="welcome">My Account</h3>
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<h3 id="welcome"></h3>
 <button class="secondary" id="logoutBtn">Logout</button>
 </div>
-<h3>My Profile</h3>
-<form id="profileForm">
-<label>Full Name</label><input name="full_name" required>
-<label>Phone</label><input name="phone">
-<button class="secondary">Save Profile</button>
-</form>
-</div>
-
-<div class="card">
-<h3>Place an Order</h3>
+<h3>Place an order</h3>
 <form id="orderForm">
-<label>Choose Service</label>
-<select name="service_id" id="serviceSelect" required></select>
-<label>Order Details</label>
-<textarea name="details" required></textarea>
-<button>Submit Order</button>
+<label>Service</label><select name="service_id" id="serviceSelect" required></select>
+<label>Details</label><textarea name="details" required placeholder="Describe what you need"></textarea>
+<button>Submit order</button>
 </form>
+<p id="orderMsg" class="muted"></p>
 </div>
 
 <div class="card">
-<h3>My Orders and Payments</h3>
-<div id="myOrders"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h3>My orders & payments</h3>
+<button class="secondary" type="button" onclick="loadMyOrders()">Refresh Status</button>
 </div>
-
-<div class="card">
-<h3>Submit Review</h3>
-<form id="reviewForm">
-<label>Your Name</label><input name="name" required>
-<label>Rating</label>
-<select name="rating">
-<option value="5">5 - Excellent</option>
-<option value="4">4 - Very Good</option>
-<option value="3">3 - Good</option>
-<option value="2">2 - Fair</option>
-<option value="1">1 - Poor</option>
-</select>
-<label>Review</label><textarea name="comment" required></textarea>
-<button>Submit Review</button>
-</form>
+<p class="muted">Your order and payment status update automatically.</p>
+<div id="myOrders">Loading…</div>
 </div>
 </div>
 
 <div id="adminPanel" class="hidden">
 <div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <h2>Private Admin Dashboard</h2>
+<span class="pill">Admin access</span>
+</div>
+<p class="muted">Admin access is checked by Supabase database policies.</p>
 <div class="tabs">
-<button data-tab="adminOrders">Orders & Payments</button>
+<button data-tab="adminOrders">Orders & payments</button>
 <button data-tab="adminServices">Services</button>
-<button data-tab="adminPortfolio">Portfolio</button>
-<button data-tab="adminUsers">Customers</button>
 <button data-tab="adminMessages">Messages</button>
-<button data-tab="adminReviews">Reviews</button>
-<button data-tab="adminNews">Announcements</button>
 </div>
 
 <div id="adminOrders">
-<h3>Orders and Payments</h3>
-<div id="allOrders"></div>
+<h3>Orders</h3>
+<div id="allOrders">Loading…</div>
 </div>
 
 <div id="adminServices" class="hidden">
-<h3>Manage Services</h3>
+<h3>Add service</h3>
 <form id="serviceForm">
-<input type="hidden" name="id">
-<label>Service Name</label><input name="name" required>
+<label>Service name</label><input name="name" required>
 <label>Description</label><textarea name="description"></textarea>
-<label>Price PKR</label><input name="price" type="number" min="0" required>
-<label><input type="checkbox" name="active" checked style="width:auto"> Active</label>
-<button>Save Service</button>
+<label>Price (PKR)</label><input name="price" type="number" min="0" step="1" required>
+<button>Add service</button>
 </form>
-<div id="serviceAdminList"></div>
-</div>
-
-<div id="adminPortfolio" class="hidden">
-<h3>Manage Portfolio</h3>
-<form id="portfolioForm">
-<input type="hidden" name="id">
-<label>Title</label><input name="title" required>
-<label>Description</label><textarea name="description"></textarea>
-<label>Image URL</label><input name="image_url" type="url">
-<label><input type="checkbox" name="active" checked style="width:auto"> Active</label>
-<button>Save Portfolio</button>
-</form>
-<div id="portfolioAdminList"></div>
-</div>
-
-<div id="adminUsers" class="hidden">
-<h3>Customers</h3><div id="userList"></div>
+<div id="adminServiceList"></div>
 </div>
 
 <div id="adminMessages" class="hidden">
-<h3>Messages</h3><div id="messageList"></div>
-</div>
-
-<div id="adminReviews" class="hidden">
-<h3>Review Moderation</h3><div id="reviewAdminList"></div>
-</div>
-
-<div id="adminNews" class="hidden">
-<h3>Announcements</h3>
-<form id="newsForm">
-<label>Title</label><input name="title" required>
-<label>Message</label><textarea name="body" required></textarea>
-<label><input type="checkbox" name="active" checked style="width:auto"> Active</label>
-<button>Publish</button>
-</form>
-<div id="newsAdminList"></div>
+<h3>Customer messages</h3>
+<div id="allMessages"></div>
 </div>
 </div>
 </div>
@@ -262,526 +188,475 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 <footer>© <span id="year"></span> Bilal Digital Agency</footer>
 
 <script>
-"use strict";
-
 const SUPABASE_URL="https://ehmjjlhjxodutsxmdoxn.supabase.co";
-const SUPABASE_KEY="sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
+const SUPABASE_ANON_KEY="sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
+const ADMIN_EMAIL="bilalchaudhery7@gmail.com";
 const EASYPAISA_NUMBER="03492617599";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentUser=null;
+let services=[];
+let refreshTimer=null;
 
 const $=id=>document.getElementById(id);
-let currentUser=null;
-let isAdmin=false;
-let services=[];
-let serviceData=[];
-let portfolioData=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function money(n){return "PKR "+Number(n||0).toLocaleString()}
-function formValues(f){return Object.fromEntries(new FormData(f).entries())}
-function goAccount(){$("account").scrollIntoView({behavior:"smooth"})}
-function message(id,text){
- $(id).textContent=text;
- $(id).classList.remove("hidden");
-}
-function hideMessage(id){$(id).classList.add("hidden")}
+function msg(id,t){$(id).textContent=t}
+function showAccount(){$("account").scrollIntoView({behavior:"smooth"})}
 
+$("accountBtn").onclick=showAccount;
 $("year").textContent=new Date().getFullYear();
-$("accountBtn").onclick=goAccount;
 
 $("themeBtn").onclick=()=>{
  const dark=document.documentElement.dataset.theme!=="dark";
  document.documentElement.dataset.theme=dark?"dark":"light";
- $("themeBtn").textContent=dark?"Light Mode":"Dark Mode";
+ $("themeBtn").textContent=dark?"Light mode":"Dark mode";
 };
 
-async function loadPublic(){
- const [s,p,n,r]=await Promise.all([
-  db.from("bda_services").select("*").eq("active",true),
-  db.from("bda_portfolio").select("*").eq("active",true),
-  db.from("bda_announcements").select("*").eq("active",true),
-  db.from("bda_reviews").select("*").eq("approved",true)
- ]);
+function isAdmin(){
+ return currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+}
 
- if(s.error){$("servicesList").textContent=s.error.message}
- else{
-  services=s.data||[];
-  $("servicesList").innerHTML=services.map(x=>`
-   <div class="card">
-    <h3>${esc(x.name)}</h3><p>${esc(x.description)}</p>
-    <h3>${money(x.price)}</h3>
-    <button onclick="chooseService('${x.id}')">Order Now</button>
-   </div>`).join("")||"No services available.";
-  $("serviceSelect").innerHTML=services.map(x=>
-   `<option value="${x.id}">${esc(x.name)} - ${money(x.price)}</option>`
-  ).join("");
+async function loadServices(){
+ const {data,error}=await db.from("bda_services")
+  .select("*").eq("active",true).order("created_at",{ascending:false});
+
+ if(error){
+  $("servicesList").textContent="Services could not load: "+error.message;
+  return;
  }
 
- $("portfolioList").innerHTML=p.error?esc(p.error.message):(p.data||[]).map(x=>`
-  <div class="card">
-   ${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.title)}" style="width:100%;max-height:190px;object-fit:cover">`:""}
-   <h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>
-  </div>`).join("")||"Portfolio coming soon.";
+ services=data||[];
 
- $("announcementList").innerHTML=(n.data||[]).map(x=>`
-  <div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join("");
- $("announcements").classList.toggle("hidden",!(n.data||[]).length);
+ $("servicesList").innerHTML=services.length
+ ?services.map(s=>`
+  <article class="card">
+   <h3>${esc(s.name)}</h3>
+   <p class="muted">${esc(s.description||"")}</p>
+   <b>PKR ${Number(s.price).toLocaleString()}</b>
+   <p><button onclick="chooseService('${s.id}')">Order service</button></p>
+  </article>`).join("")
+ :'<p class="muted">No active services yet.</p>';
 
- $("reviewList").innerHTML=(r.data||[]).map(x=>`
-  <div class="card"><b>${esc(x.name)}</b><p>${"★".repeat(x.rating)}</p><p>${esc(x.comment)}</p></div>`
- ).join("")||"No reviews yet.";
+ $("serviceSelect").innerHTML=services.map(s=>
+  `<option value="${s.id}">${esc(s.name)} — PKR ${Number(s.price).toLocaleString()}</option>`
+ ).join("");
 }
 
 window.chooseService=id=>{
- goAccount();
- if(!currentUser){message("authMsg","Please login first, then place your order.");return}
+ showAccount();
  $("serviceSelect").value=id;
 };
 
-async function checkAdmin(){
- isAdmin=false;
- if(!currentUser)return;
- const {data,error}=await db.from("bda_admins")
-  .select("user_id").eq("user_id",currentUser.id).maybeSingle();
- isAdmin=!error&&!!data;
+async function refreshSession(){
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ await renderAccount();
 }
 
-async function render(){
+async function renderAccount(){
  const logged=!!currentUser;
  $("authCard").classList.toggle("hidden",logged);
  $("userPanel").classList.toggle("hidden",!logged);
- $("adminPanel").classList.toggle("hidden",!isAdmin);
+ $("adminPanel").classList.toggle("hidden",!logged||!isAdmin());
+
+ if(refreshTimer){
+  clearInterval(refreshTimer);
+  refreshTimer=null;
+ }
+
  if(!logged)return;
 
- $("welcome").textContent="Welcome "+(currentUser.user_metadata?.full_name||currentUser.email);
- await loadProfile();
+ $("welcome").textContent="Welcome, "+
+  (currentUser.user_metadata?.name||currentUser.email);
+
  await loadMyOrders();
- if(isAdmin)await loadAdmin();
+
+ if(isAdmin()){
+  await loadAdminOrders();
+  await loadAdminServices();
+  await loadAdminMessages();
+ }else{
+  // User dashboard refreshes every 10 seconds.
+  refreshTimer=setInterval(()=>{
+   if(currentUser&&!isAdmin())loadMyOrders();
+  },10000);
+ }
 }
 
 $("signupForm").onsubmit=async e=>{
  e.preventDefault();
- hideMessage("authMsg");
- const f=formValues(e.target);
- $("signupBtn").disabled=true;
- $("signupBtn").textContent="Creating Account...";
+ const f=new FormData(e.target);
+ const {data,error}=await db.auth.signUp({
+  email:f.get("email"),
+  password:f.get("password"),
+  options:{data:{name:f.get("name")}}
+ });
 
- try{
-  const {data,error}=await db.auth.signUp({
-   email:f.email.trim(),
-   password:f.password,
-   options:{data:{full_name:f.full_name.trim()}}
-  });
-  if(error)throw error;
-
-  if(data.session){
-   currentUser=data.user;
-   await checkAdmin();
-   await render();
-   message("authMsg","Account created and logged in successfully.");
-  }else{
-   message("authMsg","Account created. Please check your email and verify your account before logging in.");
-  }
-  e.target.reset();
- }catch(err){
-  message("authMsg","Signup error: "+(err.message||"Unknown error"));
- }finally{
-  $("signupBtn").disabled=false;
-  $("signupBtn").textContent="Create Account";
- }
+ msg("authMsg",error?.message||
+  (data.session?"Account created. You are logged in.":"Account created. If confirmation is enabled, check your email."));
 };
 
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
- hideMessage("authMsg");
- const f=formValues(e.target);
- $("loginBtn").disabled=true;
- $("loginBtn").textContent="Logging in...";
-
- try{
-  const {data,error}=await db.auth.signInWithPassword({
-   email:f.email.trim(),
-   password:f.password
-  });
-  if(error)throw error;
+ const f=new FormData(e.target);
+ const {data,error}=await db.auth.signInWithPassword({
+  email:f.get("email"),
+  password:f.get("password")
+ });
+ msg("authMsg",error?.message||"Login successful.");
+ if(!error){
   currentUser=data.user;
-  await checkAdmin();
-  await render();
-  message("authMsg","Login successful.");
-  $("userPanel").scrollIntoView({behavior:"smooth"});
- }catch(err){
-  let m=err.message||"Login failed";
-  if(m.toLowerCase().includes("email not confirmed")){
-   m="Your email is not verified. Please open the verification email first.";
-  }else if(m.toLowerCase().includes("invalid login credentials")){
-   m="Email or password is incorrect. Check both and try again.";
-  }
-  message("authMsg","Login error: "+m);
- }finally{
-  $("loginBtn").disabled=false;
-  $("loginBtn").textContent="Login";
+  await renderAccount();
  }
 };
 
-$("forgotBtn").onclick=async()=>{
+$("resetBtn").onclick=async()=>{
  const email=$("loginForm").elements.email.value.trim();
- if(!email){message("authMsg","Enter your email in the Login box first.");return}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});
- message("authMsg",error?"Reset error: "+error.message:"Password reset email sent. Check your inbox.");
+ if(!email)return msg("authMsg","Enter your email in the login email field first.");
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
+ });
+ msg("authMsg",error?.message||"Password reset email sent.");
 };
 
 $("logoutBtn").onclick=async()=>{
+ if(refreshTimer)clearInterval(refreshTimer);
  await db.auth.signOut();
- currentUser=null;isAdmin=false;
- await render();
-};
-
-async function loadProfile(){
- const {data,error}=await db.from("bda_profiles")
-  .select("*").eq("user_id",currentUser.id).maybeSingle();
- if(error){notify(error.message);return}
- $("profileForm").elements.full_name.value=data?.full_name||"";
- $("profileForm").elements.phone.value=data?.phone||"";
-}
-
-function notify(s){alert(s)}
-
-$("profileForm").onsubmit=async e=>{
- e.preventDefault();
- const f=formValues(e.target);
- const {error}=await db.from("bda_profiles")
-  .update({full_name:f.full_name,phone:f.phone})
-  .eq("user_id",currentUser.id);
- notify(error?.message||"Profile updated.");
+ currentUser=null;
+ await renderAccount();
 };
 
 $("contactForm").onsubmit=async e=>{
  e.preventDefault();
- const f=formValues(e.target);
+ const f=new FormData(e.target);
  const {error}=await db.from("bda_inquiries").insert({
-  name:f.name,email:f.email,message:f.message
+  name:f.get("name"),
+  email:f.get("email"),
+  message:f.get("message")
  });
- notify(error?.message||"Message sent.");
+ msg("contactMsg",error?.message||"Message sent. Thank you!");
  if(!error)e.target.reset();
 };
 
 $("orderForm").onsubmit=async e=>{
  e.preventDefault();
- const f=formValues(e.target);
- const service=services.find(x=>x.id===f.service_id);
- if(!service){notify("Please select a service.");return}
+ if(!currentUser)return msg("orderMsg","Please log in first.");
+
+ const f=new FormData(e.target);
+ const s=services.find(x=>x.id===f.get("service_id"));
+ if(!s)return msg("orderMsg","Please select a service.");
+
  const {error}=await db.from("bda_orders").insert({
-  user_id:currentUser.id,service_id:service.id,
-  service_name:service.name,amount:service.price,details:f.details
+  user_id:currentUser.id,
+  service_id:s.id,
+  service_name:s.name,
+  amount:s.price,
+  details:f.get("details"),
+  status:"pending"
  });
- notify(error?.message||"Order submitted.");
- if(!error){e.target.reset();await loadMyOrders()}
+
+ msg("orderMsg",error?.message||"Order submitted successfully.");
+ if(!error){
+  e.target.reset();
+  await loadMyOrders();
+ }
 };
 
+function orderStatusLabel(status){
+ const labels={
+  pending:"Pending",
+  in_progress:"In Progress",
+  completed:"Order Completed",
+  cancelled:"Cancelled"
+ };
+ return labels[status]||status;
+}
+
+function paymentStatusLabel(status){
+ const labels={
+  pending:"Waiting for Admin Confirmation",
+  approved:"Payment Confirmed",
+  rejected:"Payment Rejected"
+ };
+ return labels[status]||status;
+}
+
 async function loadMyOrders(){
+ if(!currentUser)return;
+
  const {data,error}=await db.from("bda_orders")
   .select("*,bda_payments(*)")
   .eq("user_id",currentUser.id)
   .order("created_at",{ascending:false});
- if(error){$("myOrders").textContent=error.message;return}
 
- $("myOrders").innerHTML=(data||[]).map(o=>`
- <div class="card">
-  <h3>${esc(o.service_name)}</h3>
-  <b>${money(o.amount)}</b>
-  <p>${esc(o.details)}</p>
-  <p>Order Status: ${esc(o.status)}</p>
-  <p>Send payment to Easypaisa: <b>${EASYPAISA_NUMBER}</b></p>
-  <p class="muted">Please verify the account title in your Easypaisa app before sending money.</p>
-  <form class="paymentForm" data-id="${o.id}" data-amount="${o.amount}">
-   <label>Transaction ID</label>
-   <input name="transaction_id" required maxlength="150">
-   <label>Payment Proof Picture Only</label>
-   <input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
-   <small class="muted">JPG, JPEG, PNG or WEBP. Maximum 5 MB.</small><br><br>
-   <button>Submit Payment</button>
-  </form>
-  ${(o.bda_payments||[]).map(p=>`
-   <p>Payment Status: <b>${esc(p.status)}</b></p>
-   ${p.admin_note?`<p>Admin Note: ${esc(p.admin_note)}</p>`:""}
-  `).join("")}
- </div>`).join("")||"No orders yet.";
-
- document.querySelectorAll(".paymentForm").forEach(f=>{
-  f.onsubmit=submitPayment;
- });
-}
-
-async function submitPayment(e){
- e.preventDefault();
- const f=e.target;
- const file=f.elements.proof.files[0];
-
- if(!file){notify("Please select your payment picture.");return}
- if(file.size>5242880){notify("Picture must be 5 MB or smaller.");return}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  notify("Only JPG, PNG or WEBP pictures are allowed.");return;
+ if(error){
+  $("myOrders").textContent="Orders could not load: "+error.message;
+  return;
  }
 
- const ext=file.type==="image/jpeg"?"jpg":file.type.split("/")[1];
- const path=`${currentUser.id}/${f.dataset.id}/${crypto.randomUUID()}.${ext}`;
+ if(!data?.length){
+  $("myOrders").innerHTML='<p class="muted">No orders yet.</p>';
+  return;
+ }
 
- const {error:uploadError}=await db.storage
-  .from("bda-payment-proofs")
-  .upload(path,file,{contentType:file.type});
+ $("myOrders").innerHTML=data.map(o=>`
+  <div class="card">
+   <b>${esc(o.service_name)}</b>
+   <p>Amount: <strong>PKR ${Number(o.amount).toLocaleString()}</strong></p>
+   <p>Order Status:
+    <span class="pill">${esc(orderStatusLabel(o.status))}</span>
+   </p>
+   <p>${esc(o.details)}</p>
+   <h4>Manual Easypaisa payment</h4>
+   <p>Send exact amount to <b>${EASYPAISA_NUMBER}</b>.</p>
+   <p class="muted">Verify the account title inside your Easypaisa app before sending.</p>
 
- if(uploadError){notify("Picture upload error: "+uploadError.message);return}
+   ${(o.bda_payments||[]).map(p=>`
+    <div class="notice">
+     <strong>${esc(paymentStatusLabel(p.status))}</strong>
+     <p>Transaction ID: ${esc(p.transaction_id)}</p>
+     ${p.admin_note?`<p>Admin note: ${esc(p.admin_note)}</p>`:""}
+    </div>
+   `).join("")}
 
- const {error}=await db.from("bda_payments").insert({
-  order_id:f.dataset.id,user_id:currentUser.id,
-  amount:Number(f.dataset.amount),
-  transaction_id:f.elements.transaction_id.value.trim(),
-  proof_path:path
- });
-
- notify(error?.message||"Payment picture submitted for admin verification.");
- if(!error)await loadMyOrders();
+   ${o.status!=="completed"&&o.status!=="cancelled"?`
+    <form onsubmit="submitPayment(event,'${o.id}',${Number(o.amount)})">
+     <label>Transaction ID</label>
+     <input name="transaction_id" required maxlength="100">
+     <label>Proof image URL (optional)</label>
+     <input name="proof_url" type="url" placeholder="Paste image URL if available">
+     <button>Submit payment details</button>
+    </form>
+   `:""}
+  </div>
+ `).join("");
 }
 
-$("reviewForm").onsubmit=async e=>{
+window.submitPayment=async(e,orderId,amount)=>{
  e.preventDefault();
- const f=formValues(e.target);
- const {error}=await db.from("bda_reviews").insert({
-  user_id:currentUser.id,name:f.name,rating:Number(f.rating),
-  comment:f.comment,approved:false
+ if(!currentUser)return;
+
+ const f=new FormData(e.target);
+ const {error}=await db.from("bda_payments").insert({
+  order_id:orderId,
+  user_id:currentUser.id,
+  amount:amount,
+  transaction_id:f.get("transaction_id"),
+  proof_url:f.get("proof_url")||null,
+  status:"pending"
  });
- notify(error?.message||"Review submitted for approval.");
- if(!error)e.target.reset();
+
+ if(error){
+  alert("Payment submission failed: "+error.message);
+  return;
+ }
+
+ alert("Payment details submitted for admin review.");
+ await loadMyOrders();
 };
 
-document.querySelectorAll("[data-tab]").forEach(btn=>{
- btn.onclick=()=>{
-  ["adminOrders","adminServices","adminPortfolio","adminUsers","adminMessages","adminReviews","adminNews"].forEach(id=>{
-   $(id).classList.toggle("hidden",id!==btn.dataset.tab);
-  });
- };
-});
-
-async function loadAdmin(){
- if(!isAdmin)return;
- await Promise.all([
-  loadAdminOrders(),loadAdminServices(),loadAdminPortfolio(),
-  loadAdminUsers(),loadAdminMessages(),loadAdminReviews(),loadAdminNews()
- ]);
+async function adminCheck(){
+ if(!currentUser||!isAdmin()){
+  alert("Admin permission denied.");
+  return false;
+ }
+ return true;
 }
 
 async function loadAdminOrders(){
- const {data,error}=await db.from("bda_orders")
-  .select("*,bda_payments(*)").order("created_at",{ascending:false});
- if(error){$("allOrders").textContent=error.message;return}
+ if(!await adminCheck())return;
 
- $("allOrders").innerHTML=`<div class="tablewrap"><table>
- <tr><th>Order</th><th>User ID</th><th>Amount</th><th>Status</th><th>Payments</th></tr>
- ${(data||[]).map(o=>`<tr>
- <td><b>${esc(o.service_name)}</b><br>${esc(o.details)}</td>
- <td>${esc(o.user_id)}</td><td>${money(o.amount)}</td>
- <td>
- <select id="status-${o.id}">
- ${["pending","in_progress","completed","cancelled"].map(x=>
- `<option value="${x}" ${o.status===x?"selected":""}>${x}</option>`).join("")}
- </select>
- <button onclick="updateOrder('${o.id}')">Save</button>
- </td>
- <td>${(o.bda_payments||[]).map(p=>`
- <div class="card">
- <b>Transaction:</b> ${esc(p.transaction_id)}
- <p>Status: ${esc(p.status)}</p>
- ${p.proof_path?`<button onclick="viewProof('${esc(p.proof_path)}')">View Picture</button>`:""}
- <input id="note-${p.id}" placeholder="Admin note" value="${esc(p.admin_note||"")}">
- <button onclick="reviewPayment('${p.id}','approved')">Approve</button>
- <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject</button>
- </div>`).join("")||"No payment"}
- </td></tr>`).join("")}</table></div>`;
+ const {data,error}=await db.from("bda_orders")
+  .select("*,bda_payments(*)")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("allOrders").textContent="Could not load orders: "+error.message;
+  return;
+ }
+
+ if(!data?.length){
+  $("allOrders").textContent="No orders yet.";
+  return;
+ }
+
+ $("allOrders").innerHTML=`
+ <div class="tablewrap">
+ <table>
+ <tr>
+  <th>Order</th><th>User ID</th><th>Amount</th>
+  <th>Order Status</th><th>Payments</th><th>Actions</th>
+ </tr>
+ ${data.map(o=>`
+  <tr>
+   <td>${esc(o.service_name)}<br>${esc(o.details)}</td>
+   <td>${esc(o.user_id)}</td>
+   <td>PKR ${Number(o.amount).toLocaleString()}</td>
+   <td>${esc(orderStatusLabel(o.status))}</td>
+   <td>
+    ${(o.bda_payments||[]).map(p=>`
+     <div class="notice">
+      ${esc(p.transaction_id)}<br>
+      ${esc(paymentStatusLabel(p.status))}
+      ${p.admin_note?`<br>${esc(p.admin_note)}`:""}
+     </div>
+    `).join("")||"No payment submitted"}
+   </td>
+   <td>
+    <select id="st-${o.id}">
+     <option value="pending" ${o.status==="pending"?"selected":""}>Pending</option>
+     <option value="in_progress" ${o.status==="in_progress"?"selected":""}>In Progress</option>
+     <option value="completed" ${o.status==="completed"?"selected":""}>Completed</option>
+     <option value="cancelled" ${o.status==="cancelled"?"selected":""}>Cancelled</option>
+    </select>
+    <button onclick="updateOrder('${o.id}')">Save Order Status</button>
+    ${(o.bda_payments||[]).filter(p=>p.status==="pending").map(p=>`
+     <button onclick="reviewPayment('${p.id}','approved')">Confirm Payment</button>
+     <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject Payment</button>
+    `).join("")}
+   </td>
+  </tr>
+ `).join("")}
+ </table>
+ </div>`;
 }
 
 window.updateOrder=async id=>{
+ if(!await adminCheck())return;
+
+ const status=$("st-"+id).value;
  const {error}=await db.from("bda_orders")
-  .update({status:$("status-"+id).value}).eq("id",id);
- notify(error?.message||"Order updated.");
- if(!error)await loadAdminOrders();
+  .update({status})
+  .eq("id",id);
+
+ if(error){
+  alert("Could not update order: "+error.message);
+  return;
+ }
+
+ alert("Order status updated. Customer will see the new status.");
+ await loadAdminOrders();
 };
 
 window.reviewPayment=async(id,status)=>{
- const {error}=await db.from("bda_payments").update({
-  status,admin_note:$("note-"+id).value,
-  reviewed_at:new Date().toISOString()
- }).eq("id",id);
- notify(error?.message||"Payment reviewed.");
- if(!error){await loadAdminOrders();await loadMyOrders()}
-};
+ if(!await adminCheck())return;
 
-window.viewProof=async path=>{
- const {data,error}=await db.storage
-  .from("bda-payment-proofs").createSignedUrl(path,90);
- if(error){notify(error.message);return}
- window.open(data.signedUrl,"_blank","noopener,noreferrer");
+ const note=prompt("Admin note (optional):")||"";
+ const {error}=await db.from("bda_payments")
+  .update({
+   status,
+   admin_note:note,
+   reviewed_at:new Date().toISOString()
+  })
+  .eq("id",id);
+
+ if(error){
+  alert("Payment update failed: "+error.message);
+  return;
+ }
+
+ alert(status==="approved"?"Payment confirmed.":"Payment rejected.");
+ await loadAdminOrders();
 };
 
 $("serviceForm").onsubmit=async e=>{
  e.preventDefault();
- const f=formValues(e.target);
- const payload={
-  name:f.name,description:f.description,
-  price:Number(f.price),active:e.target.elements.active.checked
- };
- const q=f.id?
-  db.from("bda_services").update(payload).eq("id",f.id):
-  db.from("bda_services").insert(payload);
- const {error}=await q;
- notify(error?.message||"Service saved.");
- if(!error){e.target.reset();await loadAdminServices();await loadPublic()}
+ if(!await adminCheck())return;
+
+ const f=new FormData(e.target);
+ const {error}=await db.from("bda_services").insert({
+  name:f.get("name"),
+  description:f.get("description"),
+  price:Number(f.get("price"))
+ });
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ alert("Service added.");
+ e.target.reset();
+ await loadServices();
+ await loadAdminServices();
 };
 
 async function loadAdminServices(){
- const {data,error}=await db.from("bda_services").select("*").order("created_at",{ascending:false});
- if(error){$("serviceAdminList").textContent=error.message;return}
- serviceData=data||[];
- $("serviceAdminList").innerHTML=serviceData.map(s=>`
- <div class="card"><b>${esc(s.name)}</b> — ${money(s.price)}
- (${s.active?"Active":"Hidden"})
- <button onclick="editService('${s.id}')">Edit</button>
- <button class="danger" onclick="deleteService('${s.id}')">Delete</button></div>
+ if(!await adminCheck())return;
+
+ const {data,error}=await db.from("bda_services")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  $("adminServiceList").textContent=error.message;
+  return;
+ }
+
+ $("adminServiceList").innerHTML=(data||[]).map(s=>`
+  <div class="card">
+   <b>${esc(s.name)}</b> — PKR ${Number(s.price)}
+   <span class="pill">${s.active?"Active":"Hidden"}</span>
+   <button class="secondary" onclick="toggleService('${s.id}',${!s.active})">
+    ${s.active?"Hide":"Activate"}
+   </button>
+   <button class="danger" onclick="deleteService('${s.id}')">Delete</button>
+  </div>
  `).join("");
 }
 
-window.editService=id=>{
- const s=serviceData.find(x=>x.id===id),f=$("serviceForm");
- f.elements.id.value=s.id;f.elements.name.value=s.name;
- f.elements.description.value=s.description;f.elements.price.value=s.price;
- f.elements.active.checked=s.active;
+window.toggleService=async(id,active)=>{
+ if(!await adminCheck())return;
+ const {error}=await db.from("bda_services").update({active}).eq("id",id);
+ if(error){alert(error.message);return}
+ await loadServices();
+ await loadAdminServices();
 };
+
 window.deleteService=async id=>{
- if(!confirm("Delete this service?"))return;
+ if(!await adminCheck()||!confirm("Delete this service?"))return;
  const {error}=await db.from("bda_services").delete().eq("id",id);
- notify(error?.message||"Deleted.");
- if(!error){await loadAdminServices();await loadPublic()}
+ if(error){alert(error.message);return}
+ await loadServices();
+ await loadAdminServices();
 };
-
-$("portfolioForm").onsubmit=async e=>{
- e.preventDefault();
- const f=formValues(e.target);
- const payload={
-  title:f.title,description:f.description,
-  image_url:f.image_url||"",active:e.target.elements.active.checked
- };
- const q=f.id?
-  db.from("bda_portfolio").update(payload).eq("id",f.id):
-  db.from("bda_portfolio").insert(payload);
- const {error}=await q;
- notify(error?.message||"Portfolio saved.");
- if(!error){e.target.reset();await loadAdminPortfolio();await loadPublic()}
-};
-
-async function loadAdminPortfolio(){
- const {data,error}=await db.from("bda_portfolio").select("*").order("created_at",{ascending:false});
- if(error){$("portfolioAdminList").textContent=error.message;return}
- portfolioData=data||[];
- $("portfolioAdminList").innerHTML=portfolioData.map(x=>`
- <div class="card"><b>${esc(x.title)}</b>
- <button onclick="editPortfolio('${x.id}')">Edit</button>
- <button class="danger" onclick="deletePortfolio('${x.id}')">Delete</button></div>
- `).join("");
-}
-window.editPortfolio=id=>{
- const x=portfolioData.find(z=>z.id===id),f=$("portfolioForm");
- f.elements.id.value=x.id;f.elements.title.value=x.title;
- f.elements.description.value=x.description;
- f.elements.image_url.value=x.image_url;
- f.elements.active.checked=x.active;
-};
-window.deletePortfolio=async id=>{
- if(!confirm("Delete portfolio item?"))return;
- const {error}=await db.from("bda_portfolio").delete().eq("id",id);
- notify(error?.message||"Deleted.");
- if(!error){await loadAdminPortfolio();await loadPublic()}
-};
-
-async function loadAdminUsers(){
- const {data,error}=await db.from("bda_profiles").select("*").order("created_at",{ascending:false});
- $("userList").innerHTML=error?esc(error.message):
- `<div class="tablewrap"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>User ID</th></tr>
- ${(data||[]).map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email)}</td><td>${esc(x.phone)}</td><td>${esc(x.user_id)}</td></tr>`).join("")}</table></div>`;
-}
 
 async function loadAdminMessages(){
- const {data,error}=await db.from("bda_inquiries").select("*").order("created_at",{ascending:false});
- $("messageList").innerHTML=error?esc(error.message):(data||[]).map(x=>`
- <div class="card"><b>${esc(x.name)}</b> — ${esc(x.email)}
- <p>${esc(x.message)}</p></div>`).join("")||"No messages.";
+ if(!await adminCheck())return;
+
+ const {data,error}=await db.from("bda_inquiries")
+  .select("*").order("created_at",{ascending:false});
+
+ $("allMessages").innerHTML=error
+  ?esc(error.message)
+  :(data||[]).map(x=>`
+   <div class="card">
+    <b>${esc(x.name)}</b> (${esc(x.email)})
+    <p>${esc(x.message)}</p>
+   </div>
+  `).join("")||"No messages.";
 }
 
-async function loadAdminReviews(){
- const {data,error}=await db.from("bda_reviews").select("*").order("created_at",{ascending:false});
- if(error){$("reviewAdminList").textContent=error.message;return}
- $("reviewAdminList").innerHTML=(data||[]).map(x=>`
- <div class="card"><b>${esc(x.name)}</b> (${x.rating}/5)
- <p>${esc(x.comment)}</p><p>${x.approved?"Approved":"Pending"}</p>
- <button onclick="approveReview('${x.id}',true)">Approve</button>
- <button class="secondary" onclick="approveReview('${x.id}',false)">Hide</button>
- <button class="danger" onclick="deleteReview('${x.id}')">Delete</button></div>
- `).join("");
-}
-window.approveReview=async(id,approved)=>{
- const {error}=await db.from("bda_reviews").update({approved}).eq("id",id);
- notify(error?.message||"Review updated.");
- if(!error){await loadAdminReviews();await loadPublic()}
-};
-window.deleteReview=async id=>{
- if(!confirm("Delete review?"))return;
- const {error}=await db.from("bda_reviews").delete().eq("id",id);
- notify(error?.message||"Deleted.");
- if(!error){await loadAdminReviews();await loadPublic()}
-};
-
-$("newsForm").onsubmit=async e=>{
- e.preventDefault();const f=formValues(e.target);
- const {error}=await db.from("bda_announcements").insert({
-  title:f.title,body:f.body,active:e.target.elements.active.checked
- });
- notify(error?.message||"Announcement published.");
- if(!error){e.target.reset();await loadAdminNews();await loadPublic()}
-};
-
-async function loadAdminNews(){
- const {data,error}=await db.from("bda_announcements").select("*").order("created_at",{ascending:false});
- $("newsAdminList").innerHTML=error?esc(error.message):(data||[]).map(x=>`
- <div class="card"><b>${esc(x.title)}</b><p>${esc(x.body)}</p>
- <button class="danger" onclick="deleteNews('${x.id}')">Delete</button></div>
- `).join("");
-}
-window.deleteNews=async id=>{
- if(!confirm("Delete announcement?"))return;
- const {error}=await db.from("bda_announcements").delete().eq("id",id);
- notify(error?.message||"Deleted.");
- if(!error){await loadAdminNews();await loadPublic()}
-};
+document.querySelectorAll("[data-tab]").forEach(b=>{
+ b.onclick=()=>{
+  ["adminOrders","adminServices","adminMessages"].forEach(id=>{
+   $(id).classList.toggle("hidden",id!==b.dataset.tab);
+  });
+  if(b.dataset.tab==="adminOrders")loadAdminOrders();
+  if(b.dataset.tab==="adminServices")loadAdminServices();
+  if(b.dataset.tab==="adminMessages")loadAdminMessages();
+ };
+});
 
 db.auth.onAuthStateChange((_event,session)=>{
  currentUser=session?.user||null;
- setTimeout(async()=>{
-  await checkAdmin();
-  await render();
- },0);
+ setTimeout(renderAccount,0);
 });
 
-async function start(){
- await loadPublic();
- const {data,error}=await db.auth.getSession();
- if(error){message("authMsg","Session error: "+error.message);return}
- currentUser=data.session?.user||null;
- await checkAdmin();
- await render();
-}
-start();
+loadServices();
+refreshSession();
 </script>
 </body>
 </html>
