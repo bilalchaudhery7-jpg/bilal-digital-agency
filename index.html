@@ -7,261 +7,486 @@
     <title>Bilal Digital Agency</title>
 
     <style>
-        body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
             font-family: Arial, sans-serif;
-            background-color: #f4f6fa;
+            background: #f5f8ff;
+            color: #17243b;
+            line-height: 1.6;
+            transition: 0.3s;
         }
 
-        header {
-            background-color: #101b35;
-            color: white;
-            padding: 25px;
-            text-align: center;
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
         }
 
-        nav {
-            background-color: #24375b;
-            padding: 15px;
-            text-align: center;
+        .logo {
+            color: #087cf0;
+            font-size: 25px;
         }
 
-        nav a {
-            color: white;
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .menu a {
             text-decoration: none;
-            margin: 12px;
+            color: #17243b;
+            font-weight: bold;
+            transition: 0.3s;
         }
+
+        .menu a:hover {
+            color: #087cf0;
+        }
+
+        /* BUTTONS */
+
+        button, .btn {
+            background: #087cf0;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        button:hover, .btn:hover {
+            background: #0056b3;
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* HERO */
 
         .hero {
+            min-height: 500px;
+            padding: 110px 8%;
             text-align: center;
-            padding: 60px 20px;
+            background: linear-gradient(135deg, #087cf0, #172e64);
+            color: white;
         }
 
         .hero h1 {
-            color: #101b35;
-            font-size: 36px;
-            animation: appear 2s ease;
+            font-size: 48px;
+            margin-bottom: 18px;
         }
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 25px;
+            font-size: 18px;
         }
 
-        .hero img {
-            width: 80%;
-            max-width: 600px;
-            border-radius: 15px;
-        }
-
-        .service {
+        .hero .btn {
             background: white;
-            padding: 25px;
-            margin: 20px auto;
-            max-width: 400px;
-            border-radius: 10px;
+            color: #087cf0;
+            font-weight: bold;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 35px;
+            color: #087cf0;
+        }
+
+        .about {
             text-align: center;
         }
 
-        button {
-            background: #087cf0;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
         }
+
+        /* SERVICE CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #087cf0;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+        }
+
+        /* PORTFOLIO */
+
+        .portfolio {
+            background: #eaf2ff;
+        }
+
+        /* REVIEWS */
+
+        .review {
+            border-left: 4px solid #087cf0;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 550px;
+            margin: auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact input,
+        .contact textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .contact textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
 
         footer {
-            background: #101b35;
+            background: #17243b;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 25px;
         }
 
-        @media (max-width: 600px) {
+        /* DARK MODE */
+
+        body.dark-mode {
+            background: #121826;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .navbar,
+        body.dark-mode .card {
+            background: #202b3d;
+            color: white;
+        }
+
+        body.dark-mode .menu a {
+            color: white;
+        }
+
+        body.dark-mode .menu a:hover {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .section-title,
+        body.dark-mode .card h3 {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .portfolio {
+            background: #182235;
+        }
+
+        body.dark-mode .contact input,
+        body.dark-mode .contact textarea {
+            background: #202b3d;
+            color: white;
+            border-color: #526078;
+        }
+
+        body.dark-mode .contact input::placeholder,
+        body.dark-mode .contact textarea::placeholder {
+            color: #cbd5e1;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 75px 6%;
+            }
+
             .hero h1 {
-                font-size: 26px;
+                font-size: 34px;
             }
 
-            nav a {
-                display: inline-block;
-                margin: 7px;
+            .cards {
+                grid-template-columns: 1fr;
             }
 
-            .service {
-                width: 85%;
+            section {
+                padding: 55px 6%;
             }
         }
-        
-.navbar {
-    background-color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 30px;
-}
-
-.logo {
-    color: #087cf0;
-}
-
-.menu a {
-    color: #101b35;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
-}
-
-.menu a:hover {
-    color: #087cf0;
-}
-        button {
-    background-color: #087cf0;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-button:hover {
-    background-color: #0056b3;
-    transform: translateY(-4px);
-    box-shadow: 0 5px 15px #999;
-    cursor: pointer;
-}
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-}
-        html {
-    scroll-behavior: smooth;
-}
-        .dark-mode {
-    background-color: #121212;
-    color: white;
-}
-
-.dark-mode {
-    background-color: #121212;
-    color: white;
-}
-
-.dark-mode h1,
-.dark-mode h2,
-.dark-mode h3,
-.dark-mode p,
-.dark-mode a {
-    color: white;
-}
-
-body.dark-mode {
-
-
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3,
-body.dark-mode p,
-body.dark-mode a {
-    color: white !important;
-}
-
-body.dark-mode .card {
-    background: #252525 !important;
-    color: white !important;
-} 
-        </style>
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Bilal Digital Agency</h1>
-    <p>We Build Your Digital Future</p>
-</header>
+    <!-- NAVBAR -->
 
+    <nav class="navbar">
+        <h2 class="logo">Bilal Digital</h2>
 
-<nav class="navbar">
-    <h2 class="logo">Bilal Digital</h2>
+        <div class="menu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+            <button onclick="darkMode()">🌙 Dark Mode</button>
+        </div>
+    </nav>
 
-    <div class="menu">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
+    <!-- HOME -->
 
+    <section class="hero" id="home">
+        <h1>Grow Your Business Online</h1>
 
-<section class="hero" id="home">
-    <h1>Welcome to Our Website</h1>
-    <p>We create modern websites and professional designs.</p>
+        <p>
+            Welcome to Bilal Digital Agency.
+            We create modern websites and creative digital
+            solutions to help your business grow.
+        </p>
 
-    <img
-        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
-        alt="Web Design">
+        <a href="#services" class="btn">Explore Services</a>
+    </section>
 
-    <br><br>
-    <button onclick="showMessage()">Get Started</button>
-</section>
+    <!-- ABOUT -->
 
-<section id="about" class="service">
-    <h2>About Us</h2>
-    <p>We help businesses grow online.</p>
-</section>
+    <section class="about" id="about">
+        <h2 class="section-title">About Us</h2>
 
-<section id="services">
-    <h2 style="text-align:center;">Our Services</h2>
+        <p>
+            Bilal Digital Agency is focused on providing
+            modern digital services. Our goal is to help
+            businesses build a strong online presence
+            through professional design and technology.
+        </p>
+    </section>
 
-    <div class="service">
-        <h2>Website Design</h2>
-        <p>Modern and responsive websites.</p>
-    </div>
+    <!-- SERVICES -->
 
-    <div class="service">
-        <h2>Logo Design</h2>
-        <p>Professional business logos.</p>
-    </div>
-</section>
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
 
-<section id="contact" class="service">
-    <h2>Contact Us</h2>
-    <p>Let's work together!</p>
+        <div class="cards">
 
-    <a href="https://wa.me/923476258925">
-        <button>WhatsApp Us</button>
-    </a>
-</section>
+            <div class="card">
+                <h3>Website Design</h3>
+                <p>
+                    Professional and responsive websites
+                    for your business.
+                </p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
 
-<footer>
-    <p>© 2026 Bilal Digital Agency</p>
-</footer>
+            <div class="card">
+                <h3>Logo Design</h3>
+                <p>
+                    Creative and modern logos
+                    for your brand.
+                </p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
 
-<script>
-    function showMessage() {
-        alert("Welcome! Let's start a project.");
-    }
-    
-}
-    function darkMode() {
-    document.body.classList.toggle("dark-mode");
-}
-</script>
-    <button onclick="darkMode()">🌙 Dark / Light Mode</button>
+            <div class="card">
+                <h3>Digital Marketing</h3>
+                <p>
+                    Digital solutions to improve
+                    your online presence.
+                </p>
+                <a href="#contact" class="btn">Get Started</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Our Portfolio</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Business Website</h3>
+                <p>Modern business website concept.</p>
+            </div>
+
+            <div class="card">
+                <h3>Creative Logo</h3>
+                <p>Professional logo design concept.</p>
+            </div>
+
+            <div class="card">
+                <h3>Agency Website</h3>
+                <p>Creative agency website concept.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+
+    <section>
+        <h2 class="section-title">Customer Reviews</h2>
+
+        <div class="cards">
+
+            <div class="card review">
+                <h3>Great Design</h3>
+                <p>Professional design and clean layout.</p>
+            </div>
+
+            <div class="card review">
+                <h3>Good Experience</h3>
+                <p>Simple and modern digital solutions.</p>
+            </div>
+
+            <div class="card review">
+                <h3>Excellent Work</h3>
+                <p>Creative ideas for online businesses.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+
+        <p>Send us a message to discuss your project.</p>
+
+        <br>
+
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text" id="name"
+                placeholder="Your Name" required>
+
+            <input type="email" id="email"
+                placeholder="Your Email" required>
+
+            <textarea id="message"
+                placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message on WhatsApp</button>
+
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Bilal Digital Agency. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function darkMode() {
+            document.body.classList.toggle("dark-mode");
+
+            const button = document.querySelector(
+                ".navbar button"
+            );
+
+            if (document.body.classList.contains("dark-mode")) {
+                button.innerHTML = "☀️ Light Mode";
+            } else {
+                button.innerHTML = "🌙 Dark Mode";
+            }
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+
+            let text = "Hello Bilal Digital Agency!" +
+                "%0AName: " + encodeURIComponent(name) +
+                "%0AEmail: " + encodeURIComponent(email) +
+                "%0AMessage: " + encodeURIComponent(message);
+
+            let whatsappURL =
+                "https://wa.me/923476258925?text=" + text;
+
+            window.open(whatsappURL, "_blank");
+        }
+
+    </script>
+
 </body>
 </html>
+
