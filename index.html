@@ -99,6 +99,30 @@
                 width: 85%;
             }
         }
+        
+.navbar {
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.logo {
+    color: #087cf0;
+}
+
+.menu a {
+    color: #101b35;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #087cf0;
+}
+
     </style>
 </head>
 
@@ -109,12 +133,18 @@
     <p>We Build Your Digital Future</p>
 </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+
+<nav class="navbar">
+    <h2 class="logo">Bilal Digital</h2>
+
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
+
 
 <section class="hero" id="home">
     <h1>Welcome to Our Website</h1>
