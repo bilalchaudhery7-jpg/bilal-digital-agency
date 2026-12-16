@@ -1,518 +1,288 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bilal Digital Agency | Professional Digital Solutions</title>
-<meta name="description" content="Professional website design, logo design and digital solutions.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilal Digital Agency</title>
+<meta name="description" content="Professional digital services, websites, branding and creative solutions.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--primary:#2563eb;--border:#e2e8f0;--navy:#0f172a}
-body.dark{--bg:#0b1220;--card:#111c30;--text:#f1f5f9;--muted:#a5b4c8;--primary:#60a5fa;--border:#29364b;--navy:#080e19}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f7fc;--card:#fff;--ink:#172033;--muted:#65738b;--line:#e2e8f0;--brand:#2459d3;--brand2:#102d68;--good:#087443;--bad:#b42318}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{text-decoration:none;color:inherit}
-header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:800;color:var(--primary)}
-.navlinks{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.navlinks a{font-size:14px;font-weight:700}
-button,.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--primary);color:white;font-weight:700;cursor:pointer}
-button:hover,.btn:hover{opacity:.88}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
-.container{max-width:1100px;margin:auto;padding:60px 22px}
-.hero{background:linear-gradient(120deg,#102a63,#2563eb);color:white;padding:90px 22px}
-.hero-inner{max-width:1100px;margin:auto}
-.hero h1{font-size:clamp(35px,6vw,58px);line-height:1.12;max-width:720px;margin-bottom:20px}
-.hero p{font-size:18px;max-width:620px;color:#e1eaff;margin-bottom:28px}
-.hero .btn{background:white;color:#1d4ed8;display:inline-block}
-.section-title{text-align:center;font-size:32px;margin-bottom:12px}
-.section-sub{text-align:center;color:var(--muted);margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:23px;box-shadow:0 5px 20px #00000008}
-.card h3{margin:8px 0}
-.card p{color:var(--muted)}
-.icon{font-size:30px}
+body{margin:0;font:16px/1.6 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+body.dark{--bg:#0b1220;--card:#121d30;--ink:#eef3fb;--muted:#a8b4c8;--line:#29364b;--brand:#78a6ff;--brand2:#101d35}
+a{color:inherit;text-decoration:none}
+button,.btn{border:0;border-radius:10px;background:var(--brand);color:white;padding:11px 16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.outline{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.danger{background:#b42318}
+.wrap{max-width:1150px;margin:auto;padding:55px 22px}
+.top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.nav{max-width:1150px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:900;color:var(--brand)}
+.links{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:700}
+.hero{background:linear-gradient(120deg,var(--brand2),#2867df);color:white;padding:95px 22px}
+.hero>div{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.08;max-width:760px;margin:0 0 18px}
+.hero p{max-width:650px;color:#e1eaff;font-size:18px}
+.hero .btn{display:inline-block;background:white;color:#1646a4;margin-top:14px}
+.section-title{text-align:center;font-size:32px;margin:0 0 8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 20px #00000008}
+.card h3{margin:5px 0 9px}
+.muted{color:var(--muted)}
+.price{font-size:25px;font-weight:900;color:var(--brand)}
+.center{text-align:center}
 .alt{background:var(--card)}
-.about{max-width:760px;margin:auto;text-align:center}
-.about p{color:var(--muted);margin-top:15px}
-.price{font-size:25px;color:var(--primary);font-weight:800;margin:10px 0}
-footer{background:var(--navy);color:#cbd5e1;text-align:center;padding:30px 15px}
-.hidden{display:none!important}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);margin:7px 0 14px;font:inherit}
-textarea{min-height:90px;resize:vertical}
-label{font-weight:700;font-size:14px}
-.formbox{max-width:520px;margin:22px auto}
-.tabs,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.form{max-width:560px;margin:18px auto}
+.field{margin:10px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+.field textarea{min-height:95px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
 .tabs button{flex:1}
-.message{padding:12px;border-radius:8px;background:var(--bg);margin:12px 0;color:var(--text);font-size:14px;border:1px solid var(--border)}
-.dashboard{border:2px solid var(--primary);margin:22px 0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--primary)}
-.small{font-size:13px;color:var(--muted)}
-.paybox{border:1px dashed var(--primary);padding:15px;border-radius:10px;margin:14px 0}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-@media(max-width:650px){nav{justify-content:center}.navlinks{justify-content:center}.container{padding:45px 16px}.hero{padding:65px 18px}}
+.hidden{display:none!important}
+.notice{padding:11px;border-radius:9px;background:var(--bg);border:1px solid var(--line);margin:12px 0;white-space:pre-wrap}
+.small{font-size:12px;color:var(--muted)}
+.dashboard{border:2px solid var(--brand)}
+.tablewrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--brand)}
+.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:#dce9ff;color:#163f91;font-size:12px;font-weight:700}
+.money{font-weight:800;color:var(--brand)}
+footer{background:#0d1930;color:#d5deec;padding:35px 20px;text-align:center}
+.footerlinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.toast{position:fixed;right:15px;bottom:15px;max-width:360px;background:var(--card);border:1px solid var(--line);padding:14px;border-radius:12px;box-shadow:0 8px 30px #0002;z-index:20}
+@media(max-width:700px){
+.nav{justify-content:center}
+.links{justify-content:center}
+.wrap{padding:42px 15px}
+.hero{padding:70px 18px}
+.split{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-
-<header><nav>
-<a class="logo" href="#home">Bilal Digital Agency</a>
-<div class="navlinks">
-<a href="#home">Home</a><a href="#about">About</a>
-<a href="#services">Services</a><a href="#pricing">Pricing</a>
-<a href="#contact">Contact</a><a href="#account">Account</a>
-<button class="secondary" id="themeBtn" onclick="toggleTheme()">🌙</button>
+<header class="top">
+<nav class="nav">
+<a class="brand" href="#home">Bilal Digital Agency</a>
+<div class="links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+<a href="#account">Account</a>
+<button class="outline" id="themeBtn" type="button">🌙</button>
 </div>
-</nav></header>
-
-<section class="hero" id="home"><div class="hero-inner">
+</nav>
+</header>
+<main>
+<section class="hero" id="home">
+<div>
 <h1>Build Your Digital Future With Us</h1>
-<p>We create modern websites, professional logos and digital solutions to help businesses grow online.</p>
-<a class="btn" href="#services">Explore Our Services</a>
-</div></section>
-
-<section class="container" id="about"><div class="about">
-<h2 class="section-title">About Our Agency</h2>
-<p>Bilal Digital Agency helps businesses build a strong online presence through creative design and modern digital solutions.</p>
-<p>Our goal is to provide professional, affordable and reliable digital services.</p>
-</div></section>
-
-<section class="container alt" id="services">
-<h2 class="section-title">Our Services</h2>
-<p class="section-sub">Digital services for your business growth</p>
-<div class="grid" id="publicServices">
-<div class="card"><div class="icon">🌐</div><h3>Website Design</h3><p>Modern, responsive business websites.</p></div>
-<div class="card"><div class="icon">🎨</div><h3>Logo Design</h3><p>Creative logos for your brand.</p></div>
-<div class="card"><div class="icon">📱</div><h3>Social Media Design</h3><p>Professional social media graphics.</p></div>
-<div class="card"><div class="icon">💼</div><h3>Business Solutions</h3><p>Digital support for your business.</p></div>
-</div></section>
-
-<section class="container" id="pricing">
-<h2 class="section-title">Our Pricing</h2>
-<p class="section-sub">Choose a service and submit your order.</p>
-<div class="grid" id="pricingGrid">
-<div class="card"><h3>Custom Package</h3><p>Contact us for pricing.</p></div>
+<p>Modern websites, creative branding and practical digital solutions for growing businesses.</p>
+<a class="btn" href="#services">Explore Services</a>
 </div>
 </section>
 
-<section class="container alt">
+<section class="wrap" id="about">
+<div class="center">
+<h2 class="section-title">About Our Agency</h2>
+<p class="sub">Creative thinking. Professional delivery. Reliable support.</p>
+</div>
+<div class="card">
+<p class="center">Bilal Digital Agency helps individuals and businesses build a strong online presence through modern design and digital services. Our focus is quality, clear communication and customer satisfaction.</p>
+</div>
+</section>
+
+<section class="wrap alt" id="services">
+<h2 class="section-title">Our Services</h2>
+<p class="sub">Solutions to help your business grow</p>
+<div id="publicServices" class="grid">
+<article class="card"><h3>Website Design</h3><p class="muted">Responsive business websites.</p></article>
+<article class="card"><h3>Logo & Branding</h3><p class="muted">Modern brand identity and logo design.</p></article>
+<article class="card"><h3>Social Media Design</h3><p class="muted">Professional posts and banners.</p></article>
+<article class="card"><h3>Business Solutions</h3><p class="muted">Digital support for your business.</p></article>
+</div>
+</section>
+
+<section class="wrap" id="portfolio">
+<h2 class="section-title">Portfolio</h2>
+<p class="sub">Selected work and creative projects</p>
+<div id="portfolioGrid" class="grid">
+<div class="card"><h3>Website Projects</h3><p class="muted">Portfolio items can be published from the admin workspace when configured.</p></div>
+<div class="card"><h3>Brand Identity</h3><p class="muted">Logo and visual identity concepts.</p></div>
+<div class="card"><h3>Social Media</h3><p class="muted">Campaign graphics and promotional designs.</p></div>
+</div>
+</section>
+
+<section class="wrap alt" id="pricing">
+<h2 class="section-title">Pricing & Packages</h2>
+<p class="sub">Current active packages</p>
+<div id="pricingGrid" class="grid">
+<div class="card"><h3>Custom Package</h3><p class="muted">Contact us for a quote.</p></div>
+</div>
+</section>
+
+<section class="wrap">
 <h2 class="section-title">Why Choose Us?</h2>
 <div class="grid">
-<div class="card"><h3>✔ Modern Design</h3><p>Clean and professional designs.</p></div>
-<div class="card"><h3>✔ Responsive</h3><p>Works on mobile and desktop.</p></div>
-<div class="card"><h3>✔ Customer Support</h3><p>Helpful project communication.</p></div>
-</div></section>
-
-<section class="container" id="contact" style="text-align:center">
-<h2 class="section-title">Contact Us</h2>
-<p class="section-sub">Let's discuss your next project.</p>
-<a class="btn" href="https://wa.me/923476258925" target="_blank" rel="noopener">Contact on WhatsApp</a>
+<div class="card"><h3>Modern Design</h3><p class="muted">Clean and professional work.</p></div>
+<div class="card"><h3>Responsive</h3><p class="muted">Designed for mobile and desktop.</p></div>
+<div class="card"><h3>Clear Communication</h3><p class="muted">Updates throughout your project.</p></div>
+<div class="card"><h3>Customer Support</h3><p class="muted">Help when you need it.</p></div>
+</div>
 </section>
 
-<section class="container alt" id="account">
-<h2 class="section-title">Your Account</h2>
-<p class="section-sub">Create an account or log in to access your dashboard.</p>
+<section class="wrap alt" id="reviews">
+<h2 class="section-title">Customer Reviews</h2>
+<p class="sub">Feedback from our customers</p>
+<div id="reviewsGrid" class="grid">
+<div class="card"><p class="muted">Customer reviews will appear here after approval.</p></div>
+</div>
+</section>
 
-<div id="authArea" class="card formbox">
+<section class="wrap" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p class="sub">Tell us about your project</p>
+<div class="split">
+<div class="card">
+<h3>Let's work together</h3>
+<p class="muted">Send a message and our team will get back to you.</p>
+<p><a class="btn" href="https://wa.me/923476258925" target="_blank" rel="noopener">WhatsApp Us</a></p>
+<p class="small">Only contact through the official links you recognize.</p>
+</div>
+<form class="card" id="contactForm">
+<div class="field"><label>Your name</label><input name="name" required maxlength="100"></div>
+<div class="field"><label>Email</label><input name="email" type="email" required maxlength="200"></div>
+<div class="field"><label>Message</label><textarea name="message" required maxlength="3000"></textarea></div>
+<button>Send Message</button>
+<div id="contactMsg" class="notice hidden"></div>
+</form>
+</div>
+</section>
+
+<section class="wrap alt" id="account">
+<h2 class="section-title">Your Account</h2>
+<p class="sub">Sign in to manage your orders and account</p>
+<div id="authArea" class="card form">
 <div class="tabs">
-<button id="loginTab" onclick="setMode('login')">Login</button>
-<button class="secondary" id="signupTab" onclick="setMode('signup')">Sign Up</button>
+<button id="loginTab" type="button" onclick="setMode('login')">Login</button>
+<button id="signupTab" type="button" class="outline" onclick="setMode('signup')">Create Account</button>
 </div>
 <form id="authForm">
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Enter your email" required>
-<label>Password</label>
-<input type="password" id="password" placeholder="At least 6 characters" minlength="6" required>
-<button id="authSubmit" type="submit" style="width:100%">Login</button>
+<div class="field"><label>Email address</label><input id="email" type="email" required autocomplete="email"></div>
+<div class="field"><label>Password</label><input id="password" type="password" minlength="6" required autocomplete="current-password"></div>
+<button id="authSubmit" style="width:100%">Login</button>
 </form>
-<p class="small" style="margin-top:12px">
-<a href="#" onclick="resetPassword();return false;">Forgot password?</a>
-</p>
-<div id="authMessage" class="message hidden"></div>
+<p class="small" style="margin-top:12px"><a href="#" onclick="resetPassword();return false">Forgot password?</a></p>
+<div id="authMsg" class="notice hidden"></div>
 </div>
 
 <div id="userPanel" class="hidden">
 <div class="card dashboard">
-<h3>👤 User Dashboard</h3>
-<p id="userEmail" class="small"></p>
-<div class="actions">
-<button class="secondary" onclick="loadMyOrders()">Refresh My Orders</button>
-<button class="secondary" onclick="logout()">Logout</button>
+<div class="row">
+<div><h3>My Dashboard</h3><p id="userEmail" class="small"></p></div>
+<button class="outline" onclick="logout()">Logout</button>
 </div>
-<hr>
-<h3>Place an Order</h3>
-<form id="orderForm">
-<label>Select Service / Package</label>
-<select id="orderService" required></select>
-<label>Project Details</label>
-<textarea id="orderDetails" placeholder="Describe what you need..." required></textarea>
-<button type="submit">Place Order</button>
-</form>
-<div id="userMessage" class="message hidden"></div>
-<hr>
-<h3>My Orders & Payments</h3>
+<div class="tabs">
+<button onclick="userTab('orders')">My Orders</button>
+<button onclick="userTab('neworder')">New Order</button>
+<button onclick="userTab('profile')">Account</button>
+</div>
+<div id="userOrders">
+<h3>My Orders & Payment Status</h3>
 <div id="myOrders"></div>
+</div>
+<div id="userNewOrder" class="hidden">
+<h3>Place New Order</h3>
+<form id="orderForm">
+<div class="field"><label>Service / Package</label><select id="orderService" required></select></div>
+<div class="field"><label>Project details</label><textarea id="orderDetails" required maxlength="3000"></textarea></div>
+<button>Place Order</button>
+</form>
+<div id="orderMsg" class="notice hidden"></div>
+</div>
+<div id="userProfile" class="hidden">
+<h3>Account Information</h3>
+<p class="muted">Your account email is shown above. Contact support if you need help.</p>
+</div>
 </div>
 </div>
 
-<div id="adminPanel" class="card dashboard hidden">
-<h3>🔐 Private Admin Dashboard</h3>
-<p id="adminEmail" class="small"></p>
-<div class="actions">
+<div id="adminPanel" class="hidden">
+<div class="card dashboard">
+<div class="row">
+<div><h2>Private Admin Dashboard</h2><p class="small">Authorized administrator access only</p></div>
+<button class="outline" onclick="logout()">Logout</button>
+</div>
+<div id="adminMsg" class="notice hidden"></div>
+<div class="tabs">
+<button onclick="adminTab('overview')">Overview</button>
 <button onclick="adminTab('users')">Users</button>
 <button onclick="adminTab('orders')">Orders</button>
 <button onclick="adminTab('payments')">Payments</button>
-<button onclick="adminTab('services')">Services & Pricing</button>
-<button class="secondary" onclick="logout()">Logout</button>
+<button onclick="adminTab('services')">Services</button>
+<button onclick="adminTab('messages')">Messages</button>
+<button onclick="adminTab('reviews')">Reviews</button>
+<button onclick="adminTab('announcements')">Announcements</button>
 </div>
-<div id="adminMessage" class="message hidden"></div>
-
-<div id="adminUsers">
-<h3>Registered Users</h3>
-<div class="table-wrap">
-<table><thead><tr><th>Email</th><th>Role</th><th>Created</th></tr></thead>
-<tbody id="usersTable"></tbody></table>
+<div id="adminOverview">
+<h3>Business Overview</h3>
+<div class="grid">
+<div class="card"><p class="muted">Users</p><h2 id="statUsers">—</h2></div>
+<div class="card"><p class="muted">Orders</p><h2 id="statOrders">—</h2></div>
+<div class="card"><p class="muted">Payments</p><h2 id="statPayments">—</h2></div>
+<div class="card"><p class="muted">Messages</p><h2 id="statMessages">—</h2></div>
 </div>
 </div>
-
-<div id="adminOrders" class="hidden">
-<h3>Customer Orders</h3>
-<div id="ordersTable" class="table-wrap"></div>
-</div>
-
-<div id="adminPayments" class="hidden">
-<h3>Easypaisa Payment Requests</h3>
-<div id="paymentsTable" class="table-wrap"></div>
-</div>
-
+<div id="adminUsers" class="hidden"><h3>Registered Accounts</h3><div id="usersTable" class="tablewrap"></div></div>
+<div id="adminOrders" class="hidden"><h3>All Orders</h3><div id="ordersTable" class="tablewrap"></div></div>
+<div id="adminPayments" class="hidden"><h3>Payment Verification</h3><div id="paymentsTable" class="tablewrap"></div></div>
 <div id="adminServices" class="hidden">
 <h3>Manage Services & Prices</h3>
-<form id="serviceForm">
-<input type="hidden" id="serviceId">
-<label>Service / Package Name</label>
-<input id="serviceName" required>
-<label>Description</label>
-<textarea id="serviceDescription"></textarea>
-<label>Price (PKR)</label>
-<input id="servicePrice" type="number" min="0" step="0.01" required>
-<label><input id="serviceActive" type="checkbox" checked style="width:auto;margin-right:7px">Active / visible to customers</label>
-<button type="submit">Save Service</button>
-<button type="button" class="secondary" onclick="clearServiceForm()">Clear</button>
+<form id="serviceForm" class="card">
+<input id="serviceId" type="hidden">
+<div class="field"><label>Service name</label><input id="serviceName" required maxlength="100"></div>
+<div class="field"><label>Description</label><textarea id="serviceDescription" maxlength="1000"></textarea></div>
+<div class="field"><label>Price (PKR)</label><input id="servicePrice" type="number" min="0" step="0.01" required></div>
+<div class="field"><label><input id="serviceActive" type="checkbox" checked> Active / visible</label></div>
+<button>Save Service</button>
+<button type="button" class="outline" onclick="clearServiceForm()">Clear</button>
 </form>
 <div id="servicesAdminList"></div>
+</div>
+<div id="adminMessages" class="hidden"><h3>Customer Messages</h3><div id="messagesTable" class="tablewrap"></div></div>
+<div id="adminReviews" class="hidden"><h3>Reviews</h3><p class="muted">Review moderation is not yet configured in this version.</p></div>
+<div id="adminAnnouncements" class="hidden"><h3>Announcements</h3><p class="muted">Announcement management is not yet configured in this version.</p></div>
 </div>
 </div>
 </section>
 
+<section class="wrap alt">
+<h2 class="section-title">Stay Connected</h2>
+<p class="sub">Subscribe for updates</p>
+<form id="newsletterForm" class="card form">
+<div class="field"><label>Email address</label><input name="email" type="email" required maxlength="200"></div>
+<button>Subscribe</button>
+<div id="newsletterMsg" class="notice hidden"></div>
+</form>
+</section>
+</main>
+
 <footer>
-<p>© 2026 Bilal Digital Agency. All Rights Reserved.</p>
-<p class="small">Easypaisa payments are manually verified by the administrator.</p>
+<strong>Bilal Digital Agency</strong>
+<div class="footerlinks">
+<a href="#home">Home</a><a href="#services">Services</a><a href="#contact">Contact</a><a href="#account">Account</a>
+</div>
+<p class="small">© <span id="year"></span> Bilal Digital Agency. All rights reserved.</p>
 </footer>
-
-<script>
-const SUPABASE_URL = "https://ehmjjlhjxodutsxmdoxn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
-const EASYPAISA_NUMBER = "03492617599";
-const PAYMENT_BUCKET = "payment-proofs";
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-let mode = "login", currentUser = null, servicesCache = [];
-
-function msg(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
-function clearMsg(id){$(id).classList.add("hidden")}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function toggleTheme(){document.body.classList.toggle("dark");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"}
-function setMode(m){
- mode=m;
- $("authSubmit").textContent=m==="login"?"Login":"Create Account";
- $("loginTab").className=m==="login"?"":"secondary";
- $("signupTab").className=m==="signup"?"":"secondary";
- clearMsg("authMessage");
-}
-function showLoggedOut(){
- currentUser=null;
- $("authArea").classList.remove("hidden");
- $("userPanel").classList.add("hidden");
- $("adminPanel").classList.add("hidden");
-}
-async function verifyAdmin(){
- if(!currentUser)return false;
- const {data,error}=await client.from("profiles").select("role").eq("id",currentUser.id).single();
- return !error && data?.role==="admin";
-}
-async function showLoggedIn(user){
- currentUser=user;
- $("authArea").classList.add("hidden");
- $("userPanel").classList.add("hidden");
- $("adminPanel").classList.add("hidden");
- const {data:profile,error}=await client.from("profiles").select("role").eq("id",user.id).single();
- if(error||!profile){
-  showLoggedOut();
-  msg("authMessage","Profile could not be verified. Contact the administrator.");
-  await client.auth.signOut();
-  return;
- }
- if(profile.role==="admin"){
-  $("adminPanel").classList.remove("hidden");
-  $("adminEmail").textContent="Admin account: "+user.email;
-  await adminTab("users");
- }else{
-  $("userPanel").classList.remove("hidden");
-  $("userEmail").textContent="Logged in as: "+user.email;
-  await loadServices();
-  await loadMyOrders();
- }
-}
-$("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg("authMessage");
- $("authSubmit").disabled=true;
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  if(mode==="signup"){
-   const {data,error}=await client.auth.signUp({email,password});
-   if(error)throw error;
-   if(data.session)await showLoggedIn(data.user);
-   else msg("authMessage","Account created. Check your email to confirm, then log in.");
-  }else{
-   const {data,error}=await client.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   await showLoggedIn(data.user);
-  }
- }catch(e){msg("authMessage",e.message||"Authentication failed")}
- finally{$("authSubmit").disabled=false}
-});
-async function resetPassword(){
- const email=$("email").value.trim();
- if(!email){msg("authMessage","Enter your email first.");return}
- const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- if(error)msg("authMessage",error.message);
- else msg("authMessage","Password reset email sent.");
-}
-async function logout(){
- const {error}=await client.auth.signOut();
- if(error)alert(error.message);else showLoggedOut();
-}
-async function loadServices(){
- const {data,error}=await client.from("services").select("id,name,description,price,currency").eq("active",true).order("created_at");
- if(error){console.error(error);return}
- servicesCache=data||[];
- $("pricingGrid").innerHTML=servicesCache.length
- ?servicesCache.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><div class="price">${esc(s.currency)} ${Number(s.price).toLocaleString()}</div><p>${esc(s.description)}</p><a class="btn" href="#account">Order Now</a></div>`).join("")
- :'<div class="card"><h3>Packages coming soon</h3><p>Please contact us for a custom quote.</p></div>';
- $("orderService").innerHTML=servicesCache.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.currency)} ${Number(s.price).toLocaleString()}</option>`).join("");
-}
-$("orderForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!currentUser){msg("userMessage","Please log in first.");return}
- const service=servicesCache.find(s=>s.id===$("orderService").value);
- if(!service){msg("userMessage","No active service available.");return}
- const {error}=await client.from("orders").insert({
-  user_id:currentUser.id,service_id:service.id,package_name:service.name,
-  amount:service.price,currency:service.currency,
-  details:$("orderDetails").value.trim(),status:"pending"
- });
- if(error)msg("userMessage","Order failed: "+error.message);
- else{$("orderDetails").value="";msg("userMessage","Order placed. Now submit your Easypaisa payment from My Orders.");await loadMyOrders()}
-});
-async function loadMyOrders(){
- if(!currentUser)return;
- const {data,error}=await client.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
- if(error){$("myOrders").textContent="Could not load orders: "+error.message;return}
- if(!data?.length){$("myOrders").innerHTML='<p class="small">You have not placed any orders yet.</p>';return}
- $("myOrders").innerHTML=data.map(o=>`
- <div class="card" style="margin:12px 0">
- <h3>${esc(o.package_name)}</h3>
- <p>${esc(o.currency)} ${Number(o.amount).toLocaleString()} · Order: ${esc(o.status)}</p>
- <p class="small">${esc(o.details)}</p>
- <div class="paybox">
- <strong>Easypaisa payment</strong>
- <p>Send exact amount to: <strong>${EASYPAISA_NUMBER}</strong></p>
- <p class="small">Verify the recipient name in your Easypaisa app before sending.</p>
- <form onsubmit="submitPayment(event,'${o.id}',${Number(o.amount)})">
- <label>Transaction ID</label>
- <input name="transaction_id" required maxlength="100" placeholder="Enter transaction ID">
- <label>Payment screenshot</label>
- <input name="proof" type="file" accept="image/png,image/jpeg,image/webp" required>
- <button type="submit">Submit Payment Proof</button>
- </form></div>
- <div id="paymentStatus-${o.id}"></div></div>`).join("");
- for(const o of data){
-  const {data:pays}=await client.from("payments").select("id,transaction_id,amount,status,admin_note,created_at").eq("order_id",o.id).order("created_at",{ascending:false});
-  if(pays?.length){
-   const el=$("paymentStatus-"+o.id);
-   if(el)el.innerHTML=pays.map(p=>`<p class="message">Payment ${esc(p.status)} — Transaction: ${esc(p.transaction_id)} — ${esc(p.admin_note||"")}</p>`).join("");
-  }
- }
-}
-async function submitPayment(event,orderId,amount){
- event.preventDefault();
- const form=event.currentTarget;
- const tx=form.transaction_id.value.trim();
- const file=form.proof.files[0];
- if(!file){alert("Choose a screenshot.");return}
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
-  alert("Use JPG, PNG or WEBP image under 5 MB.");return;
- }
- const path=`${currentUser.id}/${orderId}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
- const {error:upErr}=await client.storage.from(PAYMENT_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
- if(upErr){alert("Screenshot upload failed: "+upErr.message+" — Check Storage bucket and policies.");return}
- const {error}=await client.from("payments").insert({
-  order_id:orderId,user_id:currentUser.id,amount,currency:"PKR",
-  transaction_id:tx,proof_path:path,status:"pending"
- });
- if(error){alert("Payment record failed: "+error.message);return}
- alert("Payment proof submitted. Admin will verify it.");
- await loadMyOrders();
-}
-function adminTab(tab){
- ["users","orders","payments","services"].forEach(t=>
-  $("admin"+t[0].toUpperCase()+t.slice(1)).classList.toggle("hidden",t!==tab)
- );
- if(tab==="users")loadAdminUsers();
- if(tab==="orders")loadAdminOrders();
- if(tab==="payments")loadAdminPayments();
- if(tab==="services")loadAdminServices();
-}
-async function adminCheck(){
- if(!(await verifyAdmin())){
-  msg("adminMessage","Admin permission denied.");
-  $("adminPanel").classList.add("hidden");
-  return false;
- }
- return true;
-}
-async function loadAdminUsers(){
- if(!await adminCheck())return;
- const {data,error}=await client.from("profiles").select("email,role,created_at").order("created_at",{ascending:false});
- if(error){msg("adminMessage","Users could not load: "+error.message);return}
- $("usersTable").innerHTML=(data||[]).map(u=>`
- <tr><td>${esc(u.email)}</td><td>${esc(u.role)}</td>
- <td>${u.created_at?esc(new Date(u.created_at).toLocaleDateString()):"—"}</td></tr>`).join("");
-}
-async function loadAdminOrders(){
- if(!await adminCheck())return;
- const {data,error}=await client.from("orders").select("*").order("created_at",{ascending:false});
- if(error){$("ordersTable").textContent="Could not load orders: "+error.message;return}
- $("ordersTable").innerHTML=`<table><thead><tr><th>Order</th><th>User ID</th><th>Package</th><th>Amount</th><th>Status</th><th>Update</th></tr></thead><tbody>
- ${(data||[]).map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.user_id)}</td><td>${esc(o.package_name)}</td>
- <td>${esc(o.currency)} ${Number(o.amount).toLocaleString()}</td><td>${esc(o.status)}</td>
- <td><select id="ord-${o.id}"><option>pending</option><option>approved</option><option>in_progress</option><option>completed</option><option>rejected</option></select>
- <button onclick="updateOrder('${o.id}')">Save</button></td></tr>`).join("")}
- </tbody></table>`;
- (data||[]).forEach(o=>{const el=$("ord-"+o.id);if(el)el.value=o.status});
-}
-async function updateOrder(id){
- if(!await adminCheck())return;
- const status=$("ord-"+id).value;
- const {error}=await client.from("orders").update({status}).eq("id",id);
- if(error)msg("adminMessage","Order update failed: "+error.message);
- else{msg("adminMessage","Order status updated.");loadAdminOrders()}
-}
-async function loadAdminPayments(){
- if(!await adminCheck())return;
- const {data,error}=await client.from("payments").select("*").order("created_at",{ascending:false});
- if(error){$("paymentsTable").textContent="Could not load payments: "+error.message;return}
- if(!data?.length){$("paymentsTable").innerHTML="<p>No payment submissions yet.</p>";return}
- const rows=[];
- for(const p of data){
-  const {data:file}=await client.storage.from(PAYMENT_BUCKET).createSignedUrl(p.proof_path,300);
-  rows.push(`<tr><td>${esc(p.id)}</td><td>${esc(p.user_id)}</td><td>${esc(p.order_id)}</td>
-  <td>${esc(p.transaction_id)}</td><td>${esc(p.currency)} ${Number(p.amount).toLocaleString()}</td>
-  <td>${esc(p.status)}</td><td>${file?.signedUrl?`<a href="${esc(file.signedUrl)}" target="_blank" rel="noopener">View proof</a>`:"Unavailable"}</td>
-  <td><select id="pay-${p.id}"><option>pending</option><option>approved</option><option>rejected</option></select>
-  <input id="note-${p.id}" placeholder="Admin note"><button onclick="updatePayment('${p.id}')">Save</button></td></tr>`);
- }
- $("paymentsTable").innerHTML=`<table><thead><tr><th>Payment</th><th>User ID</th><th>Order ID</th><th>Transaction ID</th><th>Amount</th><th>Status</th><th>Proof</th><th>Review</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
- data.forEach(p=>{const el=$("pay-"+p.id);if(el)el.value=p.status});
-}
-async function updatePayment(id){
- if(!await adminCheck())return;
- const status=$("pay-"+id).value;
- const note=$("note-"+id).value.trim();
- const {error}=await client.from("payments").update({status,admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id);
- if(error)msg("adminMessage","Payment update failed: "+error.message);
- else{msg("adminMessage","Payment review saved.");loadAdminPayments()}
-}
-async function loadAdminServices(){
- if(!await adminCheck())return;
- const {data,error}=await client.from("services").select("*").order("created_at",{ascending:false});
- if(error){$("servicesAdminList").textContent=error.message;return}
- $("servicesAdminList").innerHTML=(data||[]).map(s=>`
- <div class="card" style="margin:10px 0"><strong>${esc(s.name)}</strong> — ${esc(s.currency)} ${Number(s.price).toLocaleString()} — ${s.active?"Active":"Hidden"}
- <p>${esc(s.description)}</p><div class="actions">
- <button onclick="editService('${s.id}')">Edit</button>
- <button class="secondary" onclick="deleteService('${s.id}')">Delete</button>
- </div></div>`).join("");
- servicesCache=data||[];
-}
-$("serviceForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!await adminCheck())return;
- const id=$("serviceId").value;
- const row={
-  name:$("serviceName").value.trim(),
-  description:$("serviceDescription").value.trim(),
-  price:Number($("servicePrice").value),
-  currency:"PKR",
-  active:$("serviceActive").checked
- };
- const result=id
- ?await client.from("services").update(row).eq("id",id)
- :await client.from("services").insert(row);
- if(result.error)msg("adminMessage","Service save failed: "+result.error.message);
- else{
-  clearServiceForm();
-  msg("adminMessage","Service saved.");
-  await loadAdminServices();
-  await loadServices();
- }
-});
-function editService(id){
- const s=servicesCache.find(x=>x.id===id);
- if(!s)return;
- $("serviceId").value=s.id;
- $("serviceName").value=s.name;
- $("serviceDescription").value=s.description||"";
- $("servicePrice").value=s.price;
- $("serviceActive").checked=s.active;
-}
-function clearServiceForm(){
- $("serviceId").value="";
- $("serviceName").value="";
- $("serviceDescription").value="";
- $("servicePrice").value="";
- $("serviceActive").checked=true;
-}
-async function deleteService(id){
- if(!confirm("Delete this service?"))return;
- if(!await adminCheck())return;
- const {error}=await client.from("services").delete().eq("id",id);
- if(error)msg("adminMessage",error.message);
- else{await loadAdminServices();await loadServices()}
-}
-client.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT")showLoggedOut();
- else if(session?.user){
-  setTimeout(()=>{
-   if(!currentUser||currentUser.id!==session.user.id)showLoggedIn(session.user);
-  },0);
- }
-});
-(async()=>{
- const {data:{session}}=await client.auth.getSession();
- if(session?.user)await showLoggedIn(session.user);
- else showLoggedOut();
- await loadServices();
-})();
-</script>
-</body>
-</html>
+<div id="toast" class="toast hidden"></div>
