@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,7 +57,7 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <div class="links">
 <a href="#home">Home</a><a href="#about">About</a>
 <a href="#services">Services</a><a href="#portfolio">Portfolio</a>
-<a href="#pricing">Pricing</a><a href="#reviews">Reviews</a>
+<a href="#reviews">Reviews</a>
 <a href="#contact">Contact</a><a href="#account">Account</a>
 <button class="secondary" id="themeBtn">🌙</button>
 </div>
@@ -88,11 +87,6 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <h2 class="center">Portfolio</h2>
 <p class="center muted">Selected work and creative projects</p>
 <div id="portfolioGrid" class="grid"></div>
-</section>
-
-<section class="wrap" id="pricing">
-<h2 class="center">Pricing & Packages</h2>
-<div id="pricingGrid" class="grid"></div>
 </section>
 
 <section class="wrap" id="announcements">
@@ -340,13 +334,7 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 </footer>
 <div id="toast" class="toast hidden"></div>
 
-<!-- PART 2 KA JAVASCRIPT YAHAN SE START HOGA -->
-
 <script>
-/* =========================================
-   BILAL DIGITAL AGENCY — SUPABASE CONNECTION
-========================================= */
-
 const SUPABASE_URL = "https://ehmjjlhjxodutsxmdoxn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
 const ADMIN_EMAIL = "bilalchaudhery7@gmail.com";
@@ -364,10 +352,6 @@ let ordersCache = [];
 let paymentsCache = [];
 let portfolioCache = [];
 let settingsCache = {};
-
-/* =========================================
-   BASIC HELPERS
-========================================= */
 
 const $ = id => document.getElementById(id);
 
@@ -408,16 +392,11 @@ function formatDate(value) {
 
 function imageHTML(url, alt = "Image") {
   if (!url) return "";
-  return `<img src="${escapeHTML(url)}" alt="${escapeHTML(alt)}"
-    style="width:100%;height:180px;object-fit:cover;border-radius:10px"
-    onerror="this.style.display='none'">`;
+  return `<img src="${escapeHTML(url)}" alt="${escapeHTML(alt)}" style="width:100%;height:180px;object-fit:cover;border-radius:10px" onerror="this.style.display='none'">`;
 }
 
 function tableHTML(headers, rows) {
-  return `<div class="tablewrap"><table><thead><tr>
-    ${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}
-    </tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}">No records found.</td></tr>`}
-    </tbody></table></div>`;
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h => `<th>${escapeHTML(h)}</th>`).join("")}</tr></thead><tbody>${rows || `<tr><td colspan="${headers.length}">No records found.</td></tr>`}</tbody></table></div>`;
 }
 
 function downloadFile(filename, content, type = "text/plain") {
@@ -437,43 +416,26 @@ function csvEscape(value) {
 async function logActivity(action, details = "") {
   if (!currentUser || !isAdmin) return;
   try {
-    await db.from("activity_logs").insert({
-      actor_id: currentUser.id,
-      action,
-      details
-    });
+    await db.from("activity_logs").insert({actor_id:currentUser.id,action,details});
   } catch (e) {
     console.warn("Activity log:", e.message);
   }
 }
 
-/* =========================================
-   ADMIN VERIFICATION
-========================================= */
-
 async function verifyAdmin(user) {
-  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-    return false;
-  }
+  if (!user || user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return false;
 
-  const {data, error} = await db
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
+  const {data,error} = await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
   if (error) {
-    console.error("Admin verification:", error.message);
+    console.error("Admin verification:",error.message);
     return false;
   }
-
   return data?.role === "admin";
 }
 
 function addAdminNavigation() {
   const links = document.querySelector(".links");
   if (!links || $("adminNavLink")) return;
-
   const link = document.createElement("a");
   link.id = "adminNavLink";
   link.href = "#account";
@@ -481,19 +443,12 @@ function addAdminNavigation() {
   link.style.fontWeight = "bold";
   link.style.color = "var(--brand)";
   links.appendChild(link);
-
-  link.addEventListener("click", () => {
-    $("adminPanel")?.scrollIntoView({behavior:"smooth"});
-  });
+  link.addEventListener("click",() => $("adminPanel")?.scrollIntoView({behavior:"smooth"}));
 }
 
 function removeAdminNavigation() {
   $("adminNavLink")?.remove();
 }
-
-/* =========================================
-   AUTHENTICATION
-========================================= */
 
 function setMode(mode) {
   authMode = mode;
@@ -502,36 +457,26 @@ function setMode(mode) {
   hideMessage("authMsg");
 }
 
-$("authForm").addEventListener("submit", async e => {
+$("authForm").addEventListener("submit",async e => {
   e.preventDefault();
   hideMessage("authMsg");
-
   const email = $("email").value.trim().toLowerCase();
   const password = $("password").value;
-
   $("authSubmit").disabled = true;
-
   try {
     let result;
-
     if (authMode === "signup") {
-      result = await db.auth.signUp({email, password});
-
+      result = await db.auth.signUp({email,password});
       if (result.error) throw result.error;
-
-      showMessage("authMsg",
-        "Account created. If email confirmation is enabled, verify your email before login.");
-
-      if (result.data.user && result.data.session) {
-        await handleLogin(result.data.user);
-      }
+      showMessage("authMsg","Account created. If email confirmation is enabled, verify your email before login.");
+      if (result.data.user && result.data.session) await handleLogin(result.data.user);
     } else {
-      result = await db.auth.signInWithPassword({email, password});
+      result = await db.auth.signInWithPassword({email,password});
       if (result.error) throw result.error;
       await handleLogin(result.data.user);
     }
   } catch (error) {
-    showMessage("authMsg", error.message || "Authentication failed.");
+    showMessage("authMsg",error.message || "Authentication failed.");
   } finally {
     $("authSubmit").disabled = false;
   }
@@ -539,16 +484,8 @@ $("authForm").addEventListener("submit", async e => {
 
 async function resetPassword() {
   const email = $("email").value.trim() || currentUser?.email;
-
-  if (!email) {
-    toast("Please enter your email address first.");
-    return;
-  }
-
-  const {error} = await db.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
-  });
-
+  if (!email) return toast("Please enter your email address first.");
+  const {error} = await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
   if (error) toast(error.message);
   else toast("Password reset email sent. Check your inbox.");
 }
@@ -556,15 +493,12 @@ async function resetPassword() {
 async function handleLogin(user) {
   currentUser = user;
   isAdmin = await verifyAdmin(user);
-
   $("authArea").classList.add("hidden");
-  $("userPanel").classList.toggle("hidden", isAdmin);
-  $("adminPanel").classList.toggle("hidden", !isAdmin);
+  $("userPanel").classList.toggle("hidden",isAdmin);
+  $("adminPanel").classList.toggle("hidden",!isAdmin);
   $("publicSite").classList.remove("hidden");
-
   $("userEmail").textContent = user.email || "";
   $("adminEmail").textContent = user.email || "";
-
   if (isAdmin) {
     addAdminNavigation();
     await loadAdminDashboard();
@@ -576,7 +510,6 @@ async function handleLogin(user) {
     userTab("orders");
     toast("Login successful.");
   }
-
   await loadServices();
 }
 
@@ -584,11 +517,9 @@ async function logout() {
   await db.auth.signOut();
   currentUser = null;
   isAdmin = false;
-
   $("userPanel").classList.add("hidden");
   $("adminPanel").classList.add("hidden");
   $("authArea").classList.remove("hidden");
-
   removeAdminNavigation();
   $("email").value = "";
   $("password").value = "";
@@ -596,11 +527,8 @@ async function logout() {
   toast("Logged out successfully.");
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_IN" && session?.user) {
-    setTimeout(() => handleLogin(session.user), 0);
-  }
-
+db.auth.onAuthStateChange((event,session) => {
+  if (event === "SIGNED_IN" && session?.user) setTimeout(() => handleLogin(session.user),0);
   if (event === "SIGNED_OUT") {
     currentUser = null;
     isAdmin = false;
@@ -611,38 +539,21 @@ db.auth.onAuthStateChange((event, session) => {
   }
 });
 
-/* =========================================
-   CUSTOMER DASHBOARD TABS
-========================================= */
-
 function userTab(tab) {
-  const ids = {
-    orders:"userOrders",
-    neworder:"userNewOrder",
-    messages:"userMessages",
-    review:"userReview",
-    profile:"userProfile"
-  };
-
+  const ids = {orders:"userOrders",neworder:"userNewOrder",messages:"userMessages",review:"userReview",profile:"userProfile"};
   Object.values(ids).forEach(id => $(id)?.classList.add("hidden"));
   $(ids[tab])?.classList.remove("hidden");
-
   if (tab === "orders") loadMyOrders();
   if (tab === "messages") loadCustomerMessages();
   if (tab === "neworder") loadServices();
 }
 
-/* =========================================
-   SERVICES — PUBLIC HOME PAGE
-========================================= */
+/* SERVICES — PUBLIC PAGE
+   Public Pricing & Packages section has been removed.
+   Service prices remain visible on service cards and in admin. */
 
 async function loadServices() {
-  const {data, error} = await db
-    .from("services")
-    .select("*")
-    .eq("active", true)
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("services").select("*").eq("active",true).order("created_at",{ascending:false});
   if (error) {
     console.error(error.message);
     $("publicServices").innerHTML = `<p class="muted">Services could not be loaded. Please check database permissions.</p>`;
@@ -654,32 +565,19 @@ async function loadServices() {
   $("publicServices").innerHTML = servicesCache.length
     ? servicesCache.map(service => `
       <article class="card">
-        ${imageHTML(service.image_url, service.name)}
+        ${imageHTML(service.image_url,service.name)}
         <h3>${escapeHTML(service.name)}</h3>
         <p class="muted">${escapeHTML(service.description)}</p>
-        <div class="price">${money(service.price, service.currency || "PKR")}</div>
+        <div class="price">${money(service.price,service.currency || "PKR")}</div>
         <button onclick="startOrder('${service.id}')">Order Now</button>
       </article>
     `).join("")
     : `<p class="muted">Our services will be displayed here soon.</p>`;
 
-  $("pricingGrid").innerHTML = servicesCache.map(service => `
-    <article class="card">
-      <h3>${escapeHTML(service.name)}</h3>
-      <div class="price">${money(service.price, service.currency || "PKR")}</div>
-      <p>${escapeHTML(service.description)}</p>
-      <button onclick="startOrder('${service.id}')">Choose Package</button>
-    </article>
-  `).join("");
-
   const select = $("orderService");
   if (select) {
     select.innerHTML = `<option value="">Select a service</option>` +
-      servicesCache.map(s => `
-        <option value="${s.id}">
-          ${escapeHTML(s.name)} — ${money(s.price, s.currency || "PKR")}
-        </option>
-      `).join("");
+      servicesCache.map(s => `<option value="${s.id}">${escapeHTML(s.name)} — ${money(s.price,s.currency || "PKR")}</option>`).join("");
   }
 }
 
@@ -689,151 +587,68 @@ function startOrder(serviceId) {
     $("account").scrollIntoView({behavior:"smooth"});
     return;
   }
-
   if (isAdmin) {
     toast("Admin account cannot place customer orders.");
     return;
   }
-
   userTab("neworder");
   $("orderService").value = serviceId;
   $("account").scrollIntoView({behavior:"smooth"});
 }
 
-/* =========================================
-   PORTFOLIO
-========================================= */
-
 async function loadPortfolio() {
-  const {data, error} = await db
-    .from("portfolio")
-    .select("*")
-    .eq("active", true)
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("portfolio").select("*").eq("active",true).order("created_at",{ascending:false});
   if (error) {
     console.error(error.message);
     return;
   }
-
   portfolioCache = data || [];
-
   $("portfolioGrid").innerHTML = portfolioCache.length
-    ? portfolioCache.map(item => `
-      <article class="card">
-        ${imageHTML(item.image_url, item.title)}
-        <h3>${escapeHTML(item.title)}</h3>
-        <p class="muted">${escapeHTML(item.description)}</p>
-      </article>
-    `).join("")
+    ? portfolioCache.map(item => `<article class="card">${imageHTML(item.image_url,item.title)}<h3>${escapeHTML(item.title)}</h3><p class="muted">${escapeHTML(item.description)}</p></article>`).join("")
     : `<p class="muted">Portfolio projects will appear here.</p>`;
 }
 
-/* =========================================
-   PUBLIC ANNOUNCEMENTS AND REVIEWS
-========================================= */
-
 async function loadPublicContent() {
-  const {data: announcements} = await db
-    .from("announcements")
-    .select("*")
-    .eq("active", true)
-    .order("created_at", {ascending:false});
+  const {data:announcements} = await db.from("announcements").select("*").eq("active",true).order("created_at",{ascending:false});
+  $("publicAnnouncements").innerHTML = (announcements || []).map(a => `<div class="card"><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.body)}</p></div>`).join("") || `<p class="muted">No announcements currently.</p>`;
 
-  $("publicAnnouncements").innerHTML = (announcements || []).map(a => `
-    <div class="card">
-      <h3>${escapeHTML(a.title)}</h3>
-      <p>${escapeHTML(a.body)}</p>
-    </div>
-  `).join("") || `<p class="muted">No announcements currently.</p>`;
-
-  const {data: reviews} = await db
-    .from("reviews")
-    .select("*")
-    .eq("approved", true)
-    .order("created_at", {ascending:false});
-
-  $("reviewsGrid").innerHTML = (reviews || []).map(r => `
-    <div class="card">
-      <h3>${escapeHTML(r.name)}</h3>
-      <p>${"⭐".repeat(Math.min(5, Math.max(1, Number(r.rating) || 1)))}</p>
-      <p>${escapeHTML(r.comment)}</p>
-    </div>
-  `).join("") || `<p class="muted">No approved reviews yet.</p>`;
+  const {data:reviews} = await db.from("reviews").select("*").eq("approved",true).order("created_at",{ascending:false});
+  $("reviewsGrid").innerHTML = (reviews || []).map(r => `<div class="card"><h3>${escapeHTML(r.name)}</h3><p>${"⭐".repeat(Math.min(5,Math.max(1,Number(r.rating)||1)))}</p><p>${escapeHTML(r.comment)}</p></div>`).join("") || `<p class="muted">No approved reviews yet.</p>`;
 }
 
-/* =========================================
-   CONTACT FORM
-========================================= */
-
-$("contactForm").addEventListener("submit", async e => {
+$("contactForm").addEventListener("submit",async e => {
   e.preventDefault();
   const form = new FormData(e.target);
-
-  const {error} = await db.from("inquiries").insert({
-    name:form.get("name"),
-    email:form.get("email"),
-    message:form.get("message")
-  });
-
-  $("contactMsg").textContent = error
-    ? error.message
-    : "Your message has been sent successfully.";
-
+  const {error} = await db.from("inquiries").insert({name:form.get("name"),email:form.get("email"),message:form.get("message")});
+  $("contactMsg").textContent = error ? error.message : "Your message has been sent successfully.";
   if (!error) e.target.reset();
 });
 
-$("newsletterForm").addEventListener("submit", async e => {
+$("newsletterForm").addEventListener("submit",async e => {
   e.preventDefault();
   const email = new FormData(e.target).get("email");
-
   const {error} = await db.from("newsletter").insert({email});
-
-  $("newsletterMsg").textContent = error
-    ? error.message
-    : "Thank you for subscribing.";
-
+  $("newsletterMsg").textContent = error ? error.message : "Thank you for subscribing.";
   if (!error) e.target.reset();
 });
 
-/* =========================================
-   CUSTOMER ORDER CREATION
-========================================= */
-
-$("orderForm").addEventListener("submit", async e => {
+$("orderForm").addEventListener("submit",async e => {
   e.preventDefault();
-
-  if (!currentUser || isAdmin) {
-    toast("Please login with a customer account.");
-    return;
-  }
-
+  if (!currentUser || isAdmin) return toast("Please login with a customer account.");
   const service = servicesCache.find(s => s.id === $("orderService").value);
   if (!service) {
     $("orderMsg").textContent = "Please select a valid service.";
     return;
   }
-
   const order = {
-    user_id:currentUser.id,
-    service_id:service.id,
-    package_name:service.name,
-    amount:Number(service.price),
-    currency:service.currency || "PKR",
-    customer_name:$("deliveryName").value.trim(),
-    phone_number:$("deliveryPhone").value.trim(),
-    delivery_address:$("deliveryAddress").value.trim(),
-    city:$("deliveryCity").value.trim(),
-    details:$("orderDetails").value.trim(),
-    status:"pending"
+    user_id:currentUser.id,service_id:service.id,package_name:service.name,
+    amount:Number(service.price),currency:service.currency || "PKR",
+    customer_name:$("deliveryName").value.trim(),phone_number:$("deliveryPhone").value.trim(),
+    delivery_address:$("deliveryAddress").value.trim(),city:$("deliveryCity").value.trim(),
+    details:$("orderDetails").value.trim(),status:"pending"
   };
-
   const {error} = await db.from("orders").insert(order);
-
-  $("orderMsg").textContent = error
-    ? error.message
-    : "Your order has been submitted successfully.";
-
+  $("orderMsg").textContent = error ? error.message : "Your order has been submitted successfully.";
   if (!error) {
     e.target.reset();
     await loadMyOrders();
@@ -841,224 +656,109 @@ $("orderForm").addEventListener("submit", async e => {
   }
 });
 
-/* =========================================
-   CUSTOMER ORDERS + PAYMENT SCREENSHOT
-========================================= */
-
 async function loadMyOrders() {
   if (!currentUser || isAdmin) return;
-
-  const {data, error} = await db
-    .from("orders")
-    .select("*,payments(*)")
-    .eq("user_id", currentUser.id)
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("orders").select("*,payments(*)").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if (error) {
     $("myOrders").innerHTML = `<p>${escapeHTML(error.message)}</p>`;
     return;
   }
-
   const orders = data || [];
-
   $("myOrders").innerHTML = orders.length ? orders.map(order => `
     <article class="card">
       <h3>${escapeHTML(order.package_name)}</h3>
       <p><b>Order ID:</b> ${escapeHTML(order.id)}</p>
-      <p><b>Amount:</b> ${money(order.amount, order.currency)}</p>
+      <p><b>Amount:</b> ${money(order.amount,order.currency)}</p>
       <p><b>Status:</b> <span class="pill">${escapeHTML(order.status)}</span></p>
       <p><b>Customer:</b> ${escapeHTML(order.customer_name)}</p>
       <p><b>Phone:</b> ${escapeHTML(order.phone_number)}</p>
       <p><b>Address:</b> ${escapeHTML(order.delivery_address)}, ${escapeHTML(order.city)}</p>
       <p><b>Details:</b> ${escapeHTML(order.details)}</p>
       <p><b>Date:</b> ${formatDate(order.created_at)}</p>
-      <div class="notice">
-        <b>Easypaisa Payment</b>
-        <p>Send payment to: <b>${EASYPaisa_NUMBER}</b></p>
-        <p>After payment, upload your transaction ID and screenshot below.</p>
-      </div>
-      ${order.payments?.map(p => `
-        <p>Payment: <span class="pill">${escapeHTML(p.status)}</span>
-        ${p.admin_note ? " — " + escapeHTML(p.admin_note) : ""}</p>
-      `).join("") || ""}
+      <div class="notice"><b>Easypaisa Payment</b><p>Send payment to: <b>${EASYPaisa_NUMBER}</b></p><p>After payment, upload your transaction ID and screenshot below.</p></div>
+      ${order.payments?.map(p => `<p>Payment: <span class="pill">${escapeHTML(p.status)}</span>${p.admin_note ? " — " + escapeHTML(p.admin_note) : ""}</p>`).join("") || ""}
       ${order.status === "pending" ? `
         <form onsubmit="submitPayment(event,'${order.id}')">
-          <label>Transaction ID</label>
-          <input name="transaction_id" required maxlength="150">
-          <label>Payment screenshot</label>
-          <input name="proof" type="file" accept="image/*" required>
+          <label>Transaction ID</label><input name="transaction_id" required maxlength="150">
+          <label>Payment screenshot</label><input name="proof" type="file" accept="image/*" required>
           <button>Send Payment Proof</button>
-        </form>
-      ` : ""}
+        </form>` : ""}
     </article>
   `).join("") : `<p class="muted">You have not placed any orders yet.</p>`;
 }
 
-async function submitPayment(event, orderId) {
+async function submitPayment(event,orderId) {
   event.preventDefault();
-
   if (!currentUser || isAdmin) return;
-
   const form = event.target;
   const transactionId = form.elements.transaction_id.value.trim();
   const file = form.elements.proof.files[0];
-
-  if (!file || !file.type.startsWith("image/")) {
-    toast("Please select a valid image screenshot.");
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    toast("Screenshot must be smaller than 5 MB.");
-    return;
-  }
+  if (!file || !file.type.startsWith("image/")) return toast("Please select a valid image screenshot.");
+  if (file.size > 5 * 1024 * 1024) return toast("Screenshot must be smaller than 5 MB.");
 
   const path = `${currentUser.id}/${orderId}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+  const {error:uploadError} = await db.storage.from(PAYMENT_BUCKET).upload(path,file,{upsert:false});
+  if (uploadError) return toast("Upload failed: " + uploadError.message);
 
-  const {error:uploadError} = await db.storage
-    .from(PAYMENT_BUCKET)
-    .upload(path, file, {upsert:false});
-
-  if (uploadError) {
-    toast("Upload failed: " + uploadError.message);
-    return;
-  }
-
-  const {data:order, error:orderError} = await db
-    .from("orders")
-    .select("amount,currency")
-    .eq("id", orderId)
-    .eq("user_id", currentUser.id)
-    .single();
-
-  if (orderError) {
-    toast(orderError.message);
-    return;
-  }
+  const {data:order,error:orderError} = await db.from("orders").select("amount,currency").eq("id",orderId).eq("user_id",currentUser.id).single();
+  if (orderError) return toast(orderError.message);
 
   const {error} = await db.from("payments").insert({
-    order_id:orderId,
-    user_id:currentUser.id,
-    amount:order.amount,
-    currency:order.currency || "PKR",
-    transaction_id:transactionId,
-    proof_path:path,
-    status:"pending"
+    order_id:orderId,user_id:currentUser.id,amount:order.amount,
+    currency:order.currency || "PKR",transaction_id:transactionId,
+    proof_path:path,status:"pending"
   });
-
-  if (error) {
-    toast("Payment record failed: " + error.message);
-    return;
-  }
-
+  if (error) return toast("Payment record failed: " + error.message);
   toast("Payment screenshot submitted for verification.");
   await loadMyOrders();
 }
 
-/* =========================================
-   CUSTOMER MESSAGES AND REVIEWS
-========================================= */
-
 async function loadCustomerMessages() {
   if (!currentUser) return;
-
-  const {data, error} = await db
-    .from("customer_messages")
-    .select("*")
-    .eq("customer_id", currentUser.id)
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("customer_messages").select("*").eq("customer_id",currentUser.id).order("created_at",{ascending:false});
   $("customerMessages").innerHTML = error
     ? `<p>${escapeHTML(error.message)}</p>`
-    : (data || []).map(m => `
-      <div class="card">
-        <span class="pill">${escapeHTML(m.sender_role)}</span>
-        <p>${escapeHTML(m.message)}</p>
-        <small class="muted">${formatDate(m.created_at)}</small>
-      </div>
-    `).join("") || `<p class="muted">No messages yet.</p>`;
+    : (data || []).map(m => `<div class="card"><span class="pill">${escapeHTML(m.sender_role)}</span><p>${escapeHTML(m.message)}</p><small class="muted">${formatDate(m.created_at)}</small></div>`).join("") || `<p class="muted">No messages yet.</p>`;
 }
 
 async function submitReviewHandler(event) {
   event.preventDefault();
-
   const form = new FormData(event.target);
-  const review = {
-    name:form.get("name"),
-    rating:Number(form.get("rating")),
-    comment:form.get("comment"),
-    approved:false,
-    user_id:currentUser?.id || null
-  };
-
+  const review = {name:form.get("name"),rating:Number(form.get("rating")),comment:form.get("comment"),approved:false,user_id:currentUser?.id || null};
   const {error} = await db.from("reviews").insert(review);
-
   const msg = event.target.id === "reviewForm" ? "reviewMsg" : "publicReviewMsg";
-  $(msg).textContent = error
-    ? error.message
-    : "Review submitted. It will appear after admin approval.";
-
+  $(msg).textContent = error ? error.message : "Review submitted. It will appear after admin approval.";
   if (!error) {
     event.target.reset();
     await loadPublicContent();
   }
 }
-
-$("reviewForm").addEventListener("submit", submitReviewHandler);
-$("publicReviewForm").addEventListener("submit", submitReviewHandler);
-
-/* =========================================
-   ADMIN TAB NAVIGATION
-========================================= */
+$("reviewForm").addEventListener("submit",submitReviewHandler);
+$("publicReviewForm").addEventListener("submit",submitReviewHandler);
 
 const adminTabIds = {
-  overview:"adminOverview",
-  users:"adminUsers",
-  orders:"adminOrders",
-  payments:"adminPayments",
-  services:"adminServices",
-  portfolio:"adminPortfolio",
-  messages:"adminMessages",
-  reviews:"adminReviews",
-  announcements:"adminAnnouncements",
-  settings:"adminSettings",
-  logs:"adminLogs",
-  backup:"adminBackup"
+  overview:"adminOverview",users:"adminUsers",orders:"adminOrders",payments:"adminPayments",
+  services:"adminServices",portfolio:"adminPortfolio",messages:"adminMessages",
+  reviews:"adminReviews",announcements:"adminAnnouncements",settings:"adminSettings",
+  logs:"adminLogs",backup:"adminBackup"
 };
 
 async function adminTab(tab) {
-  if (!isAdmin) {
-    toast("Admin access required.");
-    return;
-  }
-
+  if (!isAdmin) return toast("Admin access required.");
   Object.values(adminTabIds).forEach(id => $(id)?.classList.add("hidden"));
   $(adminTabIds[tab])?.classList.remove("hidden");
-
   const loaders = {
-    overview:loadAdminStats,
-    users:loadAdminUsers,
-    orders:loadAdminOrders,
-    payments:loadAdminPayments,
-    services:loadAdminServices,
-    portfolio:loadAdminPortfolio,
-    messages:loadAdminMessages,
-    reviews:loadAdminReviews,
-    announcements:loadAdminAnnouncements,
-    settings:loadSettings,
-    logs:loadLogs
+    overview:loadAdminStats,users:loadAdminUsers,orders:loadAdminOrders,
+    payments:loadAdminPayments,services:loadAdminServices,portfolio:loadAdminPortfolio,
+    messages:loadAdminMessages,reviews:loadAdminReviews,
+    announcements:loadAdminAnnouncements,settings:loadSettings,logs:loadLogs
   };
-
   if (loaders[tab]) await loaders[tab]();
 }
 
 function adminError(error) {
-  showMessage("adminMsg", error?.message || "Something went wrong.");
+  showMessage("adminMsg",error?.message || "Something went wrong.");
 }
-
-/* =========================================
-   ADMIN DASHBOARD STATS
-========================================= */
 
 async function loadAdminDashboard() {
   if (!isAdmin) return;
@@ -1067,230 +767,119 @@ async function loadAdminDashboard() {
 
 async function loadAdminStats() {
   if (!isAdmin) return;
-
-  const [users, orders, payments, messages] = await Promise.all([
-    db.from("profiles").select("id", {count:"exact",head:true}),
+  const [users,orders,payments,messages] = await Promise.all([
+    db.from("profiles").select("id",{count:"exact",head:true}),
     db.from("orders").select("*"),
     db.from("payments").select("*"),
-    db.from("inquiries").select("id", {count:"exact",head:true})
+    db.from("inquiries").select("id",{count:"exact",head:true})
   ]);
-
   $("statUsers").textContent = users.count ?? "—";
   $("statOrders").textContent = orders.data?.length ?? "—";
   $("statPayments").textContent = payments.data?.length ?? "—";
   $("statMessages").textContent = messages.count ?? "—";
-
   const allPayments = payments.data || [];
   const approved = allPayments.filter(p => p.status === "approved");
   const pending = allPayments.filter(p => p.status === "pending");
-
-  $("statRevenue").textContent = approved.reduce((sum,p) => sum + Number(p.amount || 0), 0).toLocaleString();
+  $("statRevenue").textContent = approved.reduce((sum,p) => sum + Number(p.amount || 0),0).toLocaleString();
   $("statPending").textContent = pending.length;
 }
 
-/* =========================================
-   ADMIN USERS
-========================================= */
-
 async function loadAdminUsers() {
   if (!isAdmin) return;
-
-  const {data, error} = await db
-    .from("profiles")
-    .select("*")
-    .order("email");
-
+  const {data,error} = await db.from("profiles").select("*").order("email");
   if (error) return adminError(error);
-
   usersCache = data || [];
-
-  $("usersTable").innerHTML = tableHTML(
-    ["Email","User ID","Role"],
-    usersCache.map(u => `
-      <tr>
-        <td>${escapeHTML(u.email)}</td>
-        <td>${escapeHTML(u.id)}</td>
-        <td><span class="pill">${escapeHTML(u.role)}</span></td>
-      </tr>
-    `).join("")
-  );
-
-  $("messageCustomer").innerHTML =
-    `<option value="">Select customer</option>` +
-    usersCache.filter(u => u.role !== "admin").map(u => `
-      <option value="${u.id}">${escapeHTML(u.email)}</option>
-    `).join("");
+  $("usersTable").innerHTML = tableHTML(["Email","User ID","Role"],usersCache.map(u => `<tr><td>${escapeHTML(u.email)}</td><td>${escapeHTML(u.id)}</td><td><span class="pill">${escapeHTML(u.role)}</span></td></tr>`).join(""));
+  $("messageCustomer").innerHTML = `<option value="">Select customer</option>` + usersCache.filter(u => u.role !== "admin").map(u => `<option value="${u.id}">${escapeHTML(u.email)}</option>`).join("");
 }
-
-/* =========================================
-   ADMIN ORDERS
-========================================= */
 
 async function loadAdminOrders() {
   if (!isAdmin) return;
-
-  const {data, error} = await db
-    .from("orders")
-    .select("*")
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("orders").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   ordersCache = data || [];
-
-  $("ordersTable").innerHTML = tableHTML(
-    ["Customer","Service","Amount","Status","Date","Update"],
-    ordersCache.map(o => `
-      <tr>
-        <td>${escapeHTML(o.customer_name)}<br>${escapeHTML(o.phone_number)}</td>
-        <td>${escapeHTML(o.package_name)}</td>
-        <td>${money(o.amount,o.currency)}</td>
-        <td>${escapeHTML(o.status)}</td>
-        <td>${formatDate(o.created_at)}</td>
-        <td>
-          <select id="orderStatus_${o.id}">
-            ${["pending","processing","completed","cancelled"].map(s =>
-              `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
-            ).join("")}
-          </select>
-          <button onclick="updateOrderStatus('${o.id}')">Save</button>
-        </td>
-      </tr>
-    `).join("")
-  );
+  $("ordersTable").innerHTML = tableHTML(["Customer","Service","Amount","Status","Date","Update"],ordersCache.map(o => `
+    <tr>
+      <td>${escapeHTML(o.customer_name)}<br>${escapeHTML(o.phone_number)}</td>
+      <td>${escapeHTML(o.package_name)}</td><td>${money(o.amount,o.currency)}</td>
+      <td>${escapeHTML(o.status)}</td><td>${formatDate(o.created_at)}</td>
+      <td><select id="orderStatus_${o.id}">${["pending","processing","completed","cancelled"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}</select><button onclick="updateOrderStatus('${o.id}')">Save</button></td>
+    </tr>`).join(""));
 }
 
 async function updateOrderStatus(id) {
   if (!isAdmin) return;
-
   const status = $("orderStatus_" + id).value;
   const {error} = await db.from("orders").update({status}).eq("id",id);
-
   if (error) return toast(error.message);
-
-  await logActivity("Updated order status", id + " → " + status);
+  await logActivity("Updated order status",id + " → " + status);
   toast("Order status updated.");
   await loadAdminOrders();
 }
 
-/* =========================================
-   ADMIN PAYMENTS
-========================================= */
-
 async function loadAdminPayments() {
   if (!isAdmin) return;
-
-  const {data, error} = await db
-    .from("payments")
-    .select("*")
-    .order("created_at", {ascending:false});
-
+  const {data,error} = await db.from("payments").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   paymentsCache = data || [];
-
   const rows = [];
-
   for (const p of paymentsCache) {
-    const {data:signed} = await db.storage
-      .from(PAYMENT_BUCKET)
-      .createSignedUrl(p.proof_path, 3600);
-
-    rows.push(`
-      <tr>
-        <td>${escapeHTML(p.user_id)}</td>
-        <td>${escapeHTML(p.order_id)}</td>
-        <td>${money(p.amount,p.currency)}</td>
-        <td>${escapeHTML(p.transaction_id)}</td>
-        <td>${escapeHTML(p.status)}</td>
-        <td>${signed?.signedUrl
-          ? `<a href="${escapeHTML(signed.signedUrl)}" target="_blank" rel="noopener">View Screenshot</a>`
-          : "Image unavailable"}</td>
-        <td>
-          <input id="paymentNote_${p.id}" placeholder="Admin note" value="${escapeHTML(p.admin_note || "")}">
-          <button onclick="reviewPayment('${p.id}','approved')">Approve</button>
-          <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject</button>
-        </td>
-      </tr>
-    `);
+    const {data:signed} = await db.storage.from(PAYMENT_BUCKET).createSignedUrl(p.proof_path,3600);
+    rows.push(`<tr>
+      <td>${escapeHTML(p.user_id)}</td><td>${escapeHTML(p.order_id)}</td>
+      <td>${money(p.amount,p.currency)}</td><td>${escapeHTML(p.transaction_id)}</td>
+      <td>${escapeHTML(p.status)}</td>
+      <td>${signed?.signedUrl ? `<a href="${escapeHTML(signed.signedUrl)}" target="_blank" rel="noopener">View Screenshot</a>` : "Image unavailable"}</td>
+      <td><input id="paymentNote_${p.id}" placeholder="Admin note" value="${escapeHTML(p.admin_note || "")}">
+      <button onclick="reviewPayment('${p.id}','approved')">Approve</button>
+      <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject</button></td>
+    </tr>`);
   }
-
-  $("paymentsTable").innerHTML = tableHTML(
-    ["User ID","Order ID","Amount","Transaction ID","Status","Proof","Action"],
-    rows.join("")
-  );
+  $("paymentsTable").innerHTML = tableHTML(["User ID","Order ID","Amount","Transaction ID","Status","Proof","Action"],rows.join(""));
 }
 
-async function reviewPayment(id, status) {
+async function reviewPayment(id,status) {
   if (!isAdmin) return;
-
   const note = $("paymentNote_" + id)?.value || "";
-
-  const {error} = await db.from("payments").update({
-    status,
-    admin_note:note,
-    reviewed_at:new Date().toISOString()
-  }).eq("id",id);
-
+  const {error} = await db.from("payments").update({status,admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id);
   if (error) return toast(error.message);
-
-  await logActivity("Payment " + status, id);
+  await logActivity("Payment " + status,id);
   toast("Payment " + status + ".");
   await loadAdminPayments();
   await loadAdminStats();
 }
 
-/* =========================================
-   ADMIN SERVICE MANAGEMENT
-========================================= */
-
 async function loadAdminServices() {
   if (!isAdmin) return;
-
-  const {data,error} = await db
-    .from("services")
-    .select("*")
-    .order("created_at",{ascending:false});
-
+  const {data,error} = await db.from("services").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   $("servicesAdminList").innerHTML = (data || []).map(s => `
     <div class="card">
       ${imageHTML(s.image_url,s.name)}
-      <h3>${escapeHTML(s.name)}</h3>
-      <p>${escapeHTML(s.description)}</p>
+      <h3>${escapeHTML(s.name)}</h3><p>${escapeHTML(s.description)}</p>
       <b>${money(s.price,s.currency || "PKR")}</b>
       <p>Status: ${s.active ? "Active" : "Hidden"}</p>
       <button onclick="editService('${s.id}')">Edit</button>
       <button class="secondary" onclick="toggleService('${s.id}',${!s.active})">${s.active?"Hide":"Show"}</button>
       <button class="danger" onclick="deleteService('${s.id}')">Delete</button>
-    </div>
-  `).join("") || "<p>No services added yet.</p>";
-
+    </div>`).join("") || "<p>No services added yet.</p>";
   servicesCache = (data || []).filter(s => s.active);
 }
 
-$("serviceForm").addEventListener("submit", async e => {
+$("serviceForm").addEventListener("submit",async e => {
   e.preventDefault();
   if (!isAdmin) return;
-
   const id = $("serviceId").value;
   const payload = {
     name:$("serviceName").value.trim(),
     description:$("serviceDescription").value.trim(),
     image_url:$("serviceImage").value.trim() || null,
-    price:Number($("servicePrice").value),
-    currency:"PKR",
+    price:Number($("servicePrice").value),currency:"PKR",
     active:$("serviceActive").checked
   };
-
-  const result = id
-    ? await db.from("services").update(payload).eq("id",id)
-    : await db.from("services").insert(payload);
-
+  const result = id ? await db.from("services").update(payload).eq("id",id) : await db.from("services").insert(payload);
   if (result.error) return toast(result.error.message);
-
-  await logActivity(id ? "Edited service" : "Created service", payload.name);
+  await logActivity(id ? "Edited service" : "Created service",payload.name);
   clearServiceForm();
   toast("Service saved.");
   await loadAdminServices();
@@ -1307,7 +896,6 @@ async function editService(id) {
   if (!isAdmin) return;
   const {data,error} = await db.from("services").select("*").eq("id",id).single();
   if (error) return toast(error.message);
-
   $("serviceId").value = data.id;
   $("serviceName").value = data.name || "";
   $("serviceDescription").value = data.description || "";
@@ -1317,7 +905,7 @@ async function editService(id) {
   $("serviceForm").scrollIntoView({behavior:"smooth"});
 }
 
-async function toggleService(id, active) {
+async function toggleService(id,active) {
   if (!isAdmin) return;
   const {error} = await db.from("services").update({active}).eq("id",id);
   if (error) return toast(error.message);
@@ -1335,35 +923,21 @@ async function deleteService(id) {
   toast("Service deleted.");
 }
 
-/* =========================================
-   ADMIN PORTFOLIO MANAGEMENT
-========================================= */
-
 async function loadAdminPortfolio() {
   if (!isAdmin) return;
-
-  const {data,error} = await db.from("portfolio")
-    .select("*").order("created_at",{ascending:false});
-
+  const {data,error} = await db.from("portfolio").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   $("portfolioAdminList").innerHTML = (data || []).map(p => `
-    <div class="card">
-      ${imageHTML(p.image_url,p.title)}
-      <h3>${escapeHTML(p.title)}</h3>
-      <p>${escapeHTML(p.description)}</p>
-      <p>${p.active ? "Visible" : "Hidden"}</p>
-      <button onclick="editPortfolio('${p.id}')">Edit</button>
-      <button class="secondary" onclick="togglePortfolio('${p.id}',${!p.active})">${p.active?"Hide":"Show"}</button>
-      <button class="danger" onclick="deletePortfolio('${p.id}')">Delete</button>
-    </div>
-  `).join("") || "<p>No portfolio projects yet.</p>";
+    <div class="card">${imageHTML(p.image_url,p.title)}<h3>${escapeHTML(p.title)}</h3>
+    <p>${escapeHTML(p.description)}</p><p>${p.active ? "Visible" : "Hidden"}</p>
+    <button onclick="editPortfolio('${p.id}')">Edit</button>
+    <button class="secondary" onclick="togglePortfolio('${p.id}',${!p.active})">${p.active?"Hide":"Show"}</button>
+    <button class="danger" onclick="deletePortfolio('${p.id}')">Delete</button></div>`).join("") || "<p>No portfolio projects yet.</p>";
 }
 
-$("portfolioForm").addEventListener("submit", async e => {
+$("portfolioForm").addEventListener("submit",async e => {
   e.preventDefault();
   if (!isAdmin) return;
-
   const id = $("portfolioId").value;
   const payload = {
     title:$("portfolioTitle").value.trim(),
@@ -1371,13 +945,8 @@ $("portfolioForm").addEventListener("submit", async e => {
     image_url:$("portfolioImage").value.trim() || null,
     active:$("portfolioActive").checked
   };
-
-  const result = id
-    ? await db.from("portfolio").update(payload).eq("id",id)
-    : await db.from("portfolio").insert(payload);
-
+  const result = id ? await db.from("portfolio").update(payload).eq("id",id) : await db.from("portfolio").insert(payload);
   if (result.error) return toast(result.error.message);
-
   clearPortfolioForm();
   await loadAdminPortfolio();
   await loadPortfolio();
@@ -1393,7 +962,6 @@ function clearPortfolioForm() {
 async function editPortfolio(id) {
   const {data,error} = await db.from("portfolio").select("*").eq("id",id).single();
   if (error) return toast(error.message);
-
   $("portfolioId").value = data.id;
   $("portfolioTitle").value = data.title || "";
   $("portfolioDescription").value = data.description || "";
@@ -1417,74 +985,26 @@ async function deletePortfolio(id) {
   await loadPortfolio();
 }
 
-/* =========================================
-   ADMIN MESSAGES + NEWSLETTER
-========================================= */
-
 async function loadAdminMessages() {
   if (!isAdmin) return;
-
   await loadAdminUsers();
-
-  const {data:inquiries,error} = await db
-    .from("inquiries").select("*").order("created_at",{ascending:false});
-
+  const {data:inquiries,error} = await db.from("inquiries").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
-  $("messagesTable").innerHTML = tableHTML(
-    ["Name","Email","Message","Date"],
-    (inquiries || []).map(m => `
-      <tr><td>${escapeHTML(m.name)}</td>
-      <td>${escapeHTML(m.email)}</td>
-      <td>${escapeHTML(m.message)}</td>
-      <td>${formatDate(m.created_at)}</td></tr>
-    `).join("")
-  );
-
-  const {data:subscribers} = await db
-    .from("newsletter").select("*").order("created_at",{ascending:false});
-
-  $("newsletterTable").innerHTML = tableHTML(
-    ["Email","Date"],
-    (subscribers || []).map(s => `
-      <tr><td>${escapeHTML(s.email)}</td><td>${formatDate(s.created_at)}</td></tr>
-    `).join("")
-  );
-
-  const {data:messages} = await db
-    .from("customer_messages").select("*")
-    .order("created_at",{ascending:false});
-
-  $("directMessagesTable").innerHTML = (messages || []).map(m => `
-    <div class="card">
-      <p><b>Customer:</b> ${escapeHTML(m.customer_id)}</p>
-      <p><b>Sender:</b> ${escapeHTML(m.sender_role)}</p>
-      <p>${escapeHTML(m.message)}</p>
-      <small>${formatDate(m.created_at)}</small>
-    </div>
-  `).join("") || "<p>No direct messages yet.</p>";
+  $("messagesTable").innerHTML = tableHTML(["Name","Email","Message","Date"],(inquiries || []).map(m => `<tr><td>${escapeHTML(m.name)}</td><td>${escapeHTML(m.email)}</td><td>${escapeHTML(m.message)}</td><td>${formatDate(m.created_at)}</td></tr>`).join(""));
+  const {data:subscribers} = await db.from("newsletter").select("*").order("created_at",{ascending:false});
+  $("newsletterTable").innerHTML = tableHTML(["Email","Date"],(subscribers || []).map(s => `<tr><td>${escapeHTML(s.email)}</td><td>${formatDate(s.created_at)}</td></tr>`).join(""));
+  const {data:messages} = await db.from("customer_messages").select("*").order("created_at",{ascending:false});
+  $("directMessagesTable").innerHTML = (messages || []).map(m => `<div class="card"><p><b>Customer:</b> ${escapeHTML(m.customer_id)}</p><p><b>Sender:</b> ${escapeHTML(m.sender_role)}</p><p>${escapeHTML(m.message)}</p><small>${formatDate(m.created_at)}</small></div>`).join("") || "<p>No direct messages yet.</p>";
 }
 
-$("directMessageForm").addEventListener("submit", async e => {
+$("directMessageForm").addEventListener("submit",async e => {
   e.preventDefault();
   if (!isAdmin) return;
-
   const customerId = $("messageCustomer").value;
   const message = $("directMessageText").value.trim();
-
   if (!customerId || !message) return;
-
-  const {error} = await db.from("customer_messages").insert({
-    customer_id:customerId,
-    sender_id:currentUser.id,
-    sender_role:"admin",
-    message
-  });
-
-  $("directMessageStatus").textContent = error
-    ? error.message
-    : "Message sent.";
-
+  const {error} = await db.from("customer_messages").insert({customer_id:customerId,sender_id:currentUser.id,sender_role:"admin",message});
+  $("directMessageStatus").textContent = error ? error.message : "Message sent.";
   if (!error) {
     $("directMessageText").value = "";
     await loadAdminMessages();
@@ -1492,28 +1012,16 @@ $("directMessageForm").addEventListener("submit", async e => {
   }
 });
 
-/* =========================================
-   ADMIN REVIEW MODERATION
-========================================= */
-
 async function loadAdminReviews() {
   if (!isAdmin) return;
-
-  const {data,error} = await db.from("reviews")
-    .select("*").order("created_at",{ascending:false});
-
+  const {data,error} = await db.from("reviews").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   $("reviewsAdminList").innerHTML = (data || []).map(r => `
-    <div class="card">
-      <h3>${escapeHTML(r.name)} — ${escapeHTML(r.rating)} ⭐</h3>
-      <p>${escapeHTML(r.comment)}</p>
-      <p>Status: ${r.approved ? "Approved" : "Pending"}</p>
-      <button onclick="approveReview('${r.id}',true)">Approve</button>
-      <button class="secondary" onclick="approveReview('${r.id}',false)">Hide</button>
-      <button class="danger" onclick="deleteReview('${r.id}')">Delete</button>
-    </div>
-  `).join("") || "<p>No reviews found.</p>";
+    <div class="card"><h3>${escapeHTML(r.name)} — ${escapeHTML(r.rating)} ⭐</h3>
+    <p>${escapeHTML(r.comment)}</p><p>Status: ${r.approved ? "Approved" : "Pending"}</p>
+    <button onclick="approveReview('${r.id}',true)">Approve</button>
+    <button class="secondary" onclick="approveReview('${r.id}',false)">Hide</button>
+    <button class="danger" onclick="deleteReview('${r.id}')">Delete</button></div>`).join("") || "<p>No reviews found.</p>";
 }
 
 async function approveReview(id,approved) {
@@ -1532,47 +1040,25 @@ async function deleteReview(id) {
   await loadPublicContent();
 }
 
-/* =========================================
-   ADMIN ANNOUNCEMENTS
-========================================= */
-
 async function loadAdminAnnouncements() {
   if (!isAdmin) return;
-
-  const {data,error} = await db.from("announcements")
-    .select("*").order("created_at",{ascending:false});
-
+  const {data,error} = await db.from("announcements").select("*").order("created_at",{ascending:false});
   if (error) return adminError(error);
-
   $("announcementsAdminList").innerHTML = (data || []).map(a => `
-    <div class="card">
-      <h3>${escapeHTML(a.title)}</h3>
-      <p>${escapeHTML(a.body)}</p>
-      <p>${a.active ? "Published" : "Hidden"}</p>
-      <button onclick="editAnnouncement('${a.id}')">Edit</button>
-      <button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.active})">${a.active?"Hide":"Publish"}</button>
-      <button class="danger" onclick="deleteAnnouncement('${a.id}')">Delete</button>
-    </div>
-  `).join("") || "<p>No announcements.</p>";
+    <div class="card"><h3>${escapeHTML(a.title)}</h3><p>${escapeHTML(a.body)}</p>
+    <p>${a.active ? "Published" : "Hidden"}</p>
+    <button onclick="editAnnouncement('${a.id}')">Edit</button>
+    <button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.active})">${a.active?"Hide":"Publish"}</button>
+    <button class="danger" onclick="deleteAnnouncement('${a.id}')">Delete</button></div>`).join("") || "<p>No announcements.</p>";
 }
 
-$("announcementForm").addEventListener("submit", async e => {
+$("announcementForm").addEventListener("submit",async e => {
   e.preventDefault();
   if (!isAdmin) return;
-
   const id = $("announcementId").value;
-  const payload = {
-    title:$("announcementTitle").value.trim(),
-    body:$("announcementBody").value.trim(),
-    active:$("announcementActive").checked
-  };
-
-  const result = id
-    ? await db.from("announcements").update(payload).eq("id",id)
-    : await db.from("announcements").insert(payload);
-
+  const payload = {title:$("announcementTitle").value.trim(),body:$("announcementBody").value.trim(),active:$("announcementActive").checked};
+  const result = id ? await db.from("announcements").update(payload).eq("id",id) : await db.from("announcements").insert(payload);
   if (result.error) return toast(result.error.message);
-
   clearAnnouncementForm();
   await loadAdminAnnouncements();
   await loadPublicContent();
@@ -1588,7 +1074,6 @@ function clearAnnouncementForm() {
 async function editAnnouncement(id) {
   const {data,error} = await db.from("announcements").select("*").eq("id",id).single();
   if (error) return toast(error.message);
-
   $("announcementId").value = data.id;
   $("announcementTitle").value = data.title || "";
   $("announcementBody").value = data.body || "";
@@ -1611,20 +1096,11 @@ async function deleteAnnouncement(id) {
   await loadPublicContent();
 }
 
-/* =========================================
-   WEBSITE SETTINGS
-========================================= */
-
 async function loadSettings() {
   if (!isAdmin) return;
-
-  const {data,error} = await db.from("site_settings")
-    .select("*").eq("key","main").maybeSingle();
-
+  const {data,error} = await db.from("site_settings").select("*").eq("key","main").maybeSingle();
   if (error) return adminError(error);
-
   settingsCache = data?.value || {};
-
   $("settingTitle").value = settingsCache.title || "Bilal Digital Agency";
   $("settingHero").value = settingsCache.hero || "Build Your Digital Future With Us";
   $("settingHeroText").value = settingsCache.heroText || "";
@@ -1634,28 +1110,17 @@ async function loadSettings() {
   $("settingMaintenance").checked = !!settingsCache.maintenance;
 }
 
-$("settingsForm").addEventListener("submit", async e => {
+$("settingsForm").addEventListener("submit",async e => {
   e.preventDefault();
   if (!isAdmin) return;
-
   const value = {
-    title:$("settingTitle").value.trim(),
-    hero:$("settingHero").value.trim(),
-    heroText:$("settingHeroText").value.trim(),
-    whatsapp:$("settingWhatsapp").value.trim(),
-    logo:$("settingLogo").value.trim(),
-    theme:$("settingTheme").value,
+    title:$("settingTitle").value.trim(),hero:$("settingHero").value.trim(),
+    heroText:$("settingHeroText").value.trim(),whatsapp:$("settingWhatsapp").value.trim(),
+    logo:$("settingLogo").value.trim(),theme:$("settingTheme").value,
     maintenance:$("settingMaintenance").checked
   };
-
-  const {error} = await db.from("site_settings").upsert({
-    key:"main",
-    value,
-    updated_at:new Date().toISOString()
-  },{onConflict:"key"});
-
+  const {error} = await db.from("site_settings").upsert({key:"main",value,updated_at:new Date().toISOString()},{onConflict:"key"});
   if (error) return toast(error.message);
-
   settingsCache = value;
   await applySettings();
   await logActivity("Updated website settings","Main settings");
@@ -1663,75 +1128,33 @@ $("settingsForm").addEventListener("submit", async e => {
 });
 
 async function applySettings() {
-  const {data} = await db.from("site_settings")
-    .select("value").eq("key","main").maybeSingle();
-
+  const {data} = await db.from("site_settings").select("value").eq("key","main").maybeSingle();
   const s = data?.value || {};
-
   if (s.title) {
     document.title = s.title;
     $("brandName").textContent = s.title;
   }
-
   if (s.hero) $("heroTitle").textContent = s.hero;
   if (s.heroText) $("heroText").textContent = s.heroText;
-
-  if (s.whatsapp) {
-    $("whatsappLink").href = "https://wa.me/" + s.whatsapp.replace(/\D/g,"");
-  }
-
+  if (s.whatsapp) $("whatsappLink").href = "https://wa.me/" + s.whatsapp.replace(/\D/g,"");
   if (s.theme === "dark") document.body.classList.add("dark");
   else document.body.classList.remove("dark");
-
   const isMaintenance = !!s.maintenance && !isAdmin;
   $("publicSite").classList.toggle("hidden",isMaintenance);
   $("maintenanceMessage").classList.toggle("hidden",!isMaintenance);
 }
 
-/* =========================================
-   ADMIN ACTIVITY LOGS
-========================================= */
-
 async function loadLogs() {
   if (!isAdmin) return;
-
-  const {data,error} = await db.from("activity_logs")
-    .select("*").order("created_at",{ascending:false}).limit(100);
-
+  const {data,error} = await db.from("activity_logs").select("*").order("created_at",{ascending:false}).limit(100);
   if (error) return adminError(error);
-
-  $("logsTable").innerHTML = tableHTML(
-    ["Action","Details","Actor","Date"],
-    (data || []).map(log => `
-      <tr>
-        <td>${escapeHTML(log.action)}</td>
-        <td>${escapeHTML(log.details)}</td>
-        <td>${escapeHTML(log.actor_id)}</td>
-        <td>${formatDate(log.created_at)}</td>
-      </tr>
-    `).join("")
-  );
+  $("logsTable").innerHTML = tableHTML(["Action","Details","Actor","Date"],(data || []).map(log => `<tr><td>${escapeHTML(log.action)}</td><td>${escapeHTML(log.details)}</td><td>${escapeHTML(log.actor_id)}</td><td>${formatDate(log.created_at)}</td></tr>`).join(""));
 }
-
-/* =========================================
-   BACKUP AND CSV EXPORT
-========================================= */
 
 async function backupJSON() {
   if (!isAdmin) return;
-
-  const tables = [
-    "profiles","services","portfolio","orders","payments",
-    "inquiries","newsletter","announcements","reviews",
-    "activity_logs","customer_messages","site_settings"
-  ];
-
-  const backup = {
-    created_at:new Date().toISOString(),
-    project:"Bilal Digital Agency",
-    data:{}
-  };
-
+  const tables = ["profiles","services","portfolio","orders","payments","inquiries","newsletter","announcements","reviews","activity_logs","customer_messages","site_settings"];
+  const backup = {created_at:new Date().toISOString(),project:"Bilal Digital Agency",data:{}};
   for (const table of tables) {
     const {data,error} = await db.from(table).select("*");
     if (error) {
@@ -1740,13 +1163,7 @@ async function backupJSON() {
     }
     backup.data[table] = data || [];
   }
-
-  downloadFile(
-    "bilal-digital-agency-backup.json",
-    JSON.stringify(backup,null,2),
-    "application/json"
-  );
-
+  downloadFile("bilal-digital-agency-backup.json",JSON.stringify(backup,null,2),"application/json");
   await logActivity("Created JSON backup","Database export");
 }
 
@@ -1773,49 +1190,28 @@ async function exportPaymentsCSV() {
 
 function exportCSV(filename,rows) {
   if (!rows.length) return toast("No data to export.");
-
   const headers = Object.keys(rows[0]);
-  const csv = [
-    headers.map(csvEscape).join(","),
-    ...rows.map(row => headers.map(h => csvEscape(row[h])).join(","))
-  ].join("\n");
-
+  const csv = [headers.map(csvEscape).join(","),...rows.map(row => headers.map(h => csvEscape(row[h])).join(","))].join("\n");
   downloadFile(filename,csv,"text/csv;charset=utf-8");
 }
 
-/* =========================================
-   THEME BUTTON
-========================================= */
-
 $("themeBtn").addEventListener("click",() => {
   document.body.classList.toggle("dark");
-  localStorage.setItem(
-    "bda-theme",
-    document.body.classList.contains("dark") ? "dark" : "light"
-  );
+  localStorage.setItem("bda-theme",document.body.classList.contains("dark") ? "dark" : "light");
 });
 
 if (localStorage.getItem("bda-theme") === "dark") {
   document.body.classList.add("dark");
 }
 
-/* =========================================
-   INITIAL WEBSITE LOAD
-========================================= */
-
 async function initializeWebsite() {
   $("year").textContent = new Date().getFullYear();
-
   await applySettings();
   await loadServices();
   await loadPortfolio();
   await loadPublicContent();
-
   const {data} = await db.auth.getSession();
-
-  if (data?.session?.user) {
-    await handleLogin(data.session.user);
-  }
+  if (data?.session?.user) await handleLogin(data.session.user);
 }
 
 initializeWebsite();
