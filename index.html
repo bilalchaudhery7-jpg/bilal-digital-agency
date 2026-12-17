@@ -3,182 +3,63 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
 <title>Bilal Digital Agency</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
-  --bg:#080b12;
-  --card:#111722;
-  --card2:#171f2d;
-  --gold:#d6ad55;
-  --white:#ffffff;
-  --muted:#aab2c0;
-  --border:#283344;
-  --green:#20b77a;
-  --red:#e65353;
+--bg:#080b12;
+--card:#111722;
+--card2:#192333;
+--gold:#d6ad55;
+--white:#fff;
+--muted:#aab2c0;
+--border:#293548;
+--green:#1ca978;
+--red:#d94b4b;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#0d131e;
-  border-bottom:1px solid var(--border);
-  padding:15px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo{
-  color:var(--gold);
-  font-size:22px;
-  font-weight:bold;
-}
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-button{
-  cursor:pointer;
-  border:0;
-  border-radius:7px;
-  padding:10px 15px;
-  font-weight:bold;
-}
-nav button{
-  background:transparent;
-  color:white;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{background:#0d131e;border-bottom:1px solid var(--border);padding:15px 4%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:bold;color:var(--gold)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+button{border:0;padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:bold}
+nav button{background:transparent;color:white}
 nav button:hover{color:var(--gold)}
-.primary{
-  background:var(--gold);
-  color:#111;
-}
-.secondary{
-  background:var(--card2);
-  color:white;
-  border:1px solid var(--border);
-}
+.primary{background:var(--gold);color:#111}
+.secondary{background:var(--card2);color:white;border:1px solid var(--border)}
 .danger{background:var(--red);color:white}
 .success{background:var(--green);color:white}
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:25px 5%;
-  min-height:75vh;
-}
+main{max-width:1200px;margin:auto;padding:25px 4%;min-height:75vh}
 .page{display:none}
 .page.active{display:block}
-.hero{
-  padding:75px 20px;
-  text-align:center;
-  background:linear-gradient(135deg,#121d2c,#080b12);
-  border:1px solid var(--border);
-  border-radius:18px;
-}
-.hero h1{
-  font-size:clamp(30px,5vw,52px);
-  color:var(--gold);
-}
-.hero p{
-  color:var(--muted);
-  line-height:1.8;
-}
-h2{color:var(--gold)}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:18px;
-  border-radius:12px;
-  margin-bottom:15px;
-}
-.card img{
-  width:100%;
-  height:170px;
-  object-fit:cover;
-  border-radius:8px;
-  background:#202938;
-}
-input,textarea,select{
-  width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  background:#0c121c;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:7px;
-}
+.hero{padding:65px 20px;text-align:center;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,#17263b,#080b12)}
+.hero h1{font-size:clamp(30px,5vw,52px);color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.8}
+h2,h3{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.card{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:12px;margin-bottom:15px}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:8px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;background:#0c121c;color:white;border:1px solid var(--border);border-radius:7px}
 textarea{min-height:100px;resize:vertical}
 label{color:var(--muted)}
+.price{color:var(--gold);font-weight:bold;font-size:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .muted{color:var(--muted)}
-.price{color:var(--gold);font-size:20px;font-weight:bold}
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
 .hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:600px;
-}
-th,td{
-  border-bottom:1px solid var(--border);
-  padding:12px;
-  text-align:left;
-}
+.status{color:var(--gold);background:var(--card2);padding:5px 9px;border-radius:5px}
 .table-wrap{overflow-x:auto}
-#toast{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  background:var(--gold);
-  color:#111;
-  padding:14px 20px;
-  border-radius:8px;
-  display:none;
-  z-index:99;
-  max-width:90%;
-}
-footer{
-  text-align:center;
-  padding:25px;
-  border-top:1px solid var(--border);
-  color:var(--muted);
-}
-.status{
-  display:inline-block;
-  padding:5px 9px;
-  border-radius:5px;
-  background:#263347;
-  color:var(--gold);
-}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid var(--border)}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border)}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#111;padding:14px 20px;border-radius:8px;display:none;z-index:99;max-width:90%}
 @media(max-width:600px){
-  header{position:static}
-  nav{width:100%}
-  nav button{padding:8px}
-  main{padding:18px 4%}
+header{position:static}
+nav{width:100%}
+nav button{padding:8px}
+main{padding:18px 4%}
 }
 </style>
 </head>
@@ -186,1118 +67,939 @@ footer{
 <body>
 
 <header>
-  <div class="logo">Bilal Digital Agency</div>
-  <nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('services')">Services</button>
-    <button onclick="showPage('portfolio')">Portfolio</button>
-    <button onclick="showPage('about')">About</button>
-    <button onclick="showPage('contact')">Contact</button>
-    <button onclick="showPage('login')" id="loginNav">Login</button>
-    <button onclick="showPage('account')" id="accountNav" class="hidden">My Account</button>
-    <button onclick="showPage('admin')" id="adminNav" class="hidden">Admin</button>
-    <button onclick="logoutUser()" id="logoutNav" class="hidden">Logout</button>
-  </nav>
+<div class="logo">Bilal Digital Agency</div>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('services')">Services</button>
+<button onclick="showPage('portfolio')">Portfolio</button>
+<button onclick="showPage('about')">About</button>
+<button onclick="showPage('contact')">Contact</button>
+<button id="loginNav" onclick="showPage('login')">Login</button>
+<button id="accountNav" class="hidden" onclick="showPage('account')">My Profile</button>
+<button id="adminNav" class="hidden" onclick="showPage('admin')">Admin</button>
+<button id="logoutNav" class="hidden" onclick="logoutUser()">Logout</button>
+</nav>
 </header>
 
 <main>
 
 <section id="home" class="page active">
-  <div class="hero">
-    <h1>Welcome to Bilal Digital Agency</h1>
-    <p>Professional Digital Services for Your Business.</p>
-    <button class="primary" onclick="showPage('services')">Explore Services</button>
-    <button class="secondary" onclick="showPage('contact')">Contact Us</button>
-  </div>
-  <h2>Our Services</h2>
-  <div id="homeServices" class="grid"></div>
+<div class="hero">
+<h1>Bilal Digital Agency</h1>
+<p>Professional Digital Services for Your Business.</p>
+<button class="primary" onclick="showPage('services')">Explore Services</button>
+<button class="secondary" onclick="showPage('contact')">Contact Us</button>
+</div>
+<h2>Featured Services</h2>
+<div id="homeServices" class="grid"></div>
 </section>
 
 <section id="services" class="page">
-  <h2>Our Services</h2>
-  <p class="muted">Choose a service and place your order.</p>
-  <div id="servicesList" class="grid">Loading services...</div>
+<h2>Our Services</h2>
+<div id="servicesList" class="grid">Loading...</div>
 </section>
 
 <section id="portfolio" class="page">
-  <h2>Our Portfolio</h2>
-  <div id="portfolioList" class="grid">Loading portfolio...</div>
+<h2>Our Portfolio</h2>
+<div id="portfolioList" class="grid">Loading...</div>
 </section>
 
 <section id="about" class="page">
-  <div class="card">
-    <h2>About Us</h2>
-    <p>Bilal Digital Agency provides digital services to help individuals and businesses grow online.</p>
-    <p class="muted">Our goal is to provide quality work and reliable customer support.</p>
-  </div>
+<div class="card">
+<h2>About Us</h2>
+<p>Bilal Digital Agency provides professional digital services for individuals and businesses.</p>
+</div>
 </section>
 
 <section id="contact" class="page">
-  <div class="card">
-    <h2>Contact Us</h2>
-    <label>Your Name</label>
-    <input id="contactName" placeholder="Enter your name">
-    <label>Email</label>
-    <input id="contactEmail" type="email" placeholder="Enter email">
-    <label>Subject</label>
-    <input id="contactSubject" placeholder="Subject">
-    <label>Message</label>
-    <textarea id="contactMessage" placeholder="Write your message"></textarea>
-    <button class="primary" onclick="sendContact()">Send Message</button>
-    <hr>
-    <p>WhatsApp: <a href="https://wa.me/923476258925" target="_blank" style="color:var(--gold)">Chat with us</a></p>
-  </div>
+<div class="card">
+<h2>Contact Us</h2>
+<label>Name</label>
+<input id="contactName" placeholder="Your name">
+<label>Email</label>
+<input id="contactEmail" type="email" placeholder="Your email">
+<label>Subject</label>
+<input id="contactSubject" placeholder="Subject">
+<label>Message</label>
+<textarea id="contactMessage" placeholder="Your message"></textarea>
+<button class="primary" onclick="sendContact()">Send Message</button>
+<p>WhatsApp: <a href="https://wa.me/923476258925" target="_blank" style="color:var(--gold)">Contact Us</a></p>
+</div>
 </section>
 
 <section id="login" class="page">
-  <div class="card" style="max-width:500px;margin:auto">
-    <h2>Login</h2>
-    <label>Email</label>
-    <input id="authEmail" type="email" placeholder="Email">
-    <label>Password</label>
-    <input id="authPassword" type="password" placeholder="Password">
-    <button class="primary" onclick="loginUser()">Login</button>
-    <button class="secondary" onclick="resetPassword()">Forgot Password?</button>
-    <hr>
-    <h2>Create Account</h2>
-    <input id="authName" placeholder="Full Name">
-    <input id="authPhone" placeholder="Phone Number">
-    <input id="signupEmail" type="email" placeholder="Email">
-    <input id="signupPassword" type="password" placeholder="Create Password">
-    <button class="primary" onclick="signupUser()">Create Account</button>
-  </div>
+<div class="card" style="max-width:500px;margin:auto">
+<h2>Login</h2>
+<label>Email</label>
+<input id="authEmail" type="email" placeholder="Email">
+<label>Password</label>
+<input id="authPassword" type="password" placeholder="Password">
+<button class="primary" onclick="loginUser()">Login</button>
+<button class="secondary" onclick="resetPassword()">Forgot Password</button>
+<hr>
+<h2>Create Account</h2>
+<input id="authName" placeholder="Full Name">
+<input id="authPhone" placeholder="Phone Number">
+<input id="signupEmail" type="email" placeholder="Email">
+<input id="signupPassword" type="password" placeholder="Password">
+<button class="primary" onclick="signupUser()">Create Account</button>
+</div>
 </section>
 
 <section id="account" class="page">
-  <h2>My Account</h2>
-  <div id="accountContent">Please login first.</div>
+<h2>My Account</h2>
+<div id="accountContent"></div>
 </section>
 
 <section id="order" class="page">
-  <h2>Place Your Order</h2>
-  <div id="orderContent"></div>
+<h2>Place Order</h2>
+<div id="orderContent"></div>
 </section>
 
 <section id="payment" class="page">
-  <h2>Payment</h2>
-  <div id="paymentContent"></div>
+<h2>Payment</h2>
+<div id="paymentContent"></div>
 </section>
 
 <section id="admin" class="page">
-  <h2>Admin Dashboard</h2>
-  <div id="adminContent">Loading...</div>
+<h2>Admin Dashboard</h2>
+<div id="adminContent">Verifying admin access...</div>
 </section>
 
 </main>
 
-<footer>
-  © 2026 Bilal Digital Agency. All Rights Reserved.
-</footer>
-
+<footer>© 2026 Bilal Digital Agency. All Rights Reserved.</footer>
 <div id="toast"></div>
 
 <script>
-/* =====================================
-   1. SUPABASE CONNECTION
-===================================== */
+/* ===================================
+   1. CONFIGURATION
+=================================== */
 
-const SUPABASE_URL = "https://ehmjjlhjxodutsxmdoxn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
+const SUPABASE_URL="https://ehmjjlhjxodutsxmdoxn.supabase.co";
+const SUPABASE_KEY="sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
+const ADMIN_EMAIL="bilalchaudhery@gmail.com";
+const PAYMENT_BUCKET="payment-proofs";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let currentUser=null;
+let currentProfile=null;
+let selectedService=null;
 
-const ADMIN_EMAIL = "bilalchaudhery@gmail.com";
-const PAYMENT_BUCKET = "payment-proofs";
-
-let currentUser = null;
-let currentProfile = null;
-let selectedService = null;
-let selectedOrder = null;
-
-/* =====================================
-   2. GENERAL FUNCTIONS
-===================================== */
+/* ===================================
+   2. COMMON FUNCTIONS
+=================================== */
 
 function toast(message){
-  const box = document.getElementById("toast");
-  box.textContent = message;
-  box.style.display = "block";
-  setTimeout(()=>box.style.display="none",3500);
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",3500);
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
 }
 
 function money(value){
-  return "Rs. " + Number(value || 0).toLocaleString("en-PK");
+ return "Rs. "+Number(value||0).toLocaleString("en-PK");
 }
 
 function showPage(page){
-  document.querySelectorAll(".page").forEach(section=>{
-    section.classList.remove("active");
-  });
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(page);
+ if(!target)return toast("Page not found");
+ target.classList.add("active");
 
-  const target = document.getElementById(page);
-  if(!target){
-    toast("Page not found");
-    return;
-  }
-
-  target.classList.add("active");
-
-  if(page==="services") loadServices();
-  if(page==="portfolio") loadPortfolio();
-  if(page==="account") loadAccount();
-  if(page==="admin") loadAdmin();
+ if(page==="services")loadServices();
+ if(page==="portfolio")loadPortfolio();
+ if(page==="account")loadAccount();
+ if(page==="admin")loadAdmin();
 }
 
 function updateNavigation(){
-  document.getElementById("loginNav").classList.toggle("hidden",!!currentUser);
-  document.getElementById("accountNav").classList.toggle("hidden",!currentUser);
-  document.getElementById("logoutNav").classList.toggle("hidden",!currentUser);
-
-  const isAdmin = currentUser &&
-    currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-
-  document.getElementById("adminNav").classList.toggle("hidden",!isAdmin);
+ const logged=!!currentUser;
+ document.getElementById("loginNav").classList.toggle("hidden",logged);
+ document.getElementById("accountNav").classList.toggle("hidden",!logged);
+ document.getElementById("logoutNav").classList.toggle("hidden",!logged);
+ document.getElementById("adminNav").classList.toggle("hidden",!isAdmin());
 }
 
-/* =====================================
-   3. AUTHENTICATION
-===================================== */
+/* ===================================
+   3. ADMIN AUTHENTICATION
+=================================== */
 
-async function signupUser(){
-  const name = document.getElementById("authName").value.trim();
-  const phone = document.getElementById("authPhone").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-
-  if(!name || !email || !password){
-    return toast("Name, email and password are required.");
-  }
-
-  if(password.length < 6){
-    return toast("Password must be at least 6 characters.");
-  }
-
-  const {data,error} = await db.auth.signUp({
-    email,
-    password,
-    options:{
-      data:{full_name:name,phone}
-    }
-  });
-
-  if(error) return toast(error.message);
-
-  if(data.user && data.session){
-    currentUser = data.user;
-    await saveProfile(name,phone);
-    await afterLogin();
-    toast("Account created successfully.");
-  }else{
-    toast("Account created. Check your email to confirm, then login.");
-  }
+function isAdmin(){
+ return !!currentUser &&
+ currentUser.email?.trim().toLowerCase()===ADMIN_EMAIL.toLowerCase();
 }
+
+async function verifyAdmin(){
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user)return false;
+
+ currentUser=data.user;
+ return isAdmin();
+}
+
+/* ===================================
+   4. LOGIN AND SIGNUP
+=================================== */
 
 async function loginUser(){
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
 
-  if(!email || !password) return toast("Enter email and password.");
+ if(!email||!password)return toast("Enter email and password");
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email,password
-  });
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error)return toast(error.message);
 
-  if(error) return toast(error.message);
+ currentUser=data.user;
+ await afterLogin();
+ toast("Login successful");
+ showPage("account");
+}
 
-  currentUser = data.user;
+async function signupUser(){
+ const name=document.getElementById("authName").value.trim();
+ const phone=document.getElementById("authPhone").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+
+ if(!name||!email||!password)return toast("Fill all required fields");
+ if(password.length<6)return toast("Password must be at least 6 characters");
+
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{data:{full_name:name,phone}}
+ });
+
+ if(error)return toast(error.message);
+
+ if(data.session&&data.user){
+  currentUser=data.user;
+  await saveProfile(name,phone);
   await afterLogin();
-  toast("Login successful.");
   showPage("account");
+  toast("Account created");
+ }else{
+  toast("Check your email for confirmation, then login.");
+ }
 }
 
 async function resetPassword(){
-  const email = document.getElementById("authEmail").value.trim();
+ const email=document.getElementById("authEmail").value.trim();
+ if(!email)return toast("Enter your email");
 
-  if(!email) return toast("Enter your email first.");
-
-  const {error} = await db.auth.resetPasswordForEmail(email,{
-    redirectTo:window.location.origin
-  });
-
-  if(error) return toast(error.message);
-  toast("Password reset email sent.");
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin
+ });
+ if(error)return toast(error.message);
+ toast("Password reset email sent");
 }
 
 async function logoutUser(){
-  const {error} = await db.auth.signOut();
-  if(error) return toast(error.message);
-
-  currentUser = null;
-  currentProfile = null;
-  updateNavigation();
-  showPage("home");
-  toast("Logged out.");
+ const {error}=await db.auth.signOut();
+ if(error)return toast(error.message);
+ currentUser=null;
+ currentProfile=null;
+ updateNavigation();
+ showPage("home");
+ toast("Logged out");
 }
 
+/* ===================================
+   5. SESSION
+=================================== */
+
 async function checkSession(){
-  const {data,error} = await db.auth.getSession();
+ const {data,error}=await db.auth.getSession();
+ if(error)console.error(error);
+ currentUser=data.session?.user||null;
 
-  if(error) console.error(error);
-
-  currentUser = data.session?.user || null;
-
-  if(currentUser){
-    await afterLogin();
-  }else{
-    updateNavigation();
-    loadServices();
-  }
+ if(currentUser)await afterLogin();
+ else{
+  updateNavigation();
+  loadServices();
+ }
 }
 
 async function afterLogin(){
-  if(!currentUser) return;
+ const verified=await verifyAdmin();
+ if(!currentUser)return;
 
-  await loadProfile();
+ await loadProfile();
 
-  if(currentProfile?.is_blocked){
-    await db.auth.signOut();
-    currentUser = null;
-    currentProfile = null;
-    updateNavigation();
-    toast("This account is blocked. Contact admin.");
-    return;
-  }
-
+ if(currentProfile?.is_blocked){
+  await db.auth.signOut();
+  currentUser=null;
+  currentProfile=null;
   updateNavigation();
-  await loadServices();
+  toast("Account blocked. Contact admin.");
+  return;
+ }
+
+ updateNavigation();
 }
 
-/* =====================================
-   4. CUSTOMER PROFILE
-===================================== */
+/* ===================================
+   6. PROFILE
+=================================== */
 
 async function loadProfile(){
-  if(!currentUser) return;
+ if(!currentUser)return;
 
-  const {data,error} = await db
-    .from("profiles")
-    .select("*")
-    .eq("id",currentUser.id)
-    .maybeSingle();
+ const {data,error}=await db.from("profiles")
+  .select("*").eq("id",currentUser.id).maybeSingle();
 
-  if(error){
-    console.error(error);
-    return;
-  }
+ if(error){console.error(error);return}
+ currentProfile=data;
 
-  currentProfile = data;
-
-  if(!data){
-    await saveProfile(
-      currentUser.user_metadata?.full_name || "",
-      currentUser.user_metadata?.phone || ""
-    );
-  }
+ if(!data){
+  await saveProfile(
+   currentUser.user_metadata?.full_name||"",
+   currentUser.user_metadata?.phone||""
+  );
+ }
 }
 
 async function saveProfile(name,phone){
-  if(!currentUser) return;
+ if(!currentUser)return;
 
-  const {data,error} = await db
-    .from("profiles")
-    .upsert({
-      id:currentUser.id,
-      email:currentUser.email,
-      full_name:name,
-      phone:phone
-    },{onConflict:"id"})
-    .select()
-    .single();
+ const {data,error}=await db.from("profiles").upsert({
+  id:currentUser.id,
+  email:currentUser.email,
+  full_name:name,
+  phone:phone
+ },{onConflict:"id"}).select().single();
 
-  if(error){
-    console.error(error);
-    toast("Profile save error: "+error.message);
-    return;
-  }
-
-  currentProfile = data;
+ if(error){toast("Profile error: "+error.message);return}
+ currentProfile=data;
 }
 
 async function updateMyProfile(){
-  const name = document.getElementById("profileName").value.trim();
-  const phone = document.getElementById("profilePhone").value.trim();
-  const city = document.getElementById("profileCity").value.trim();
-  const address = document.getElementById("profileAddress").value.trim();
+ if(!currentUser)return toast("Login first");
 
-  if(!name) return toast("Enter your name.");
+ const full_name=document.getElementById("profileName").value.trim();
+ const phone=document.getElementById("profilePhone").value.trim();
+ const city=document.getElementById("profileCity").value.trim();
+ const address=document.getElementById("profileAddress").value.trim();
 
-  const {data,error} = await db
-    .from("profiles")
-    .upsert({
-      id:currentUser.id,
-      email:currentUser.email,
-      full_name:name,
-      phone,
-      city,
-      address
-    },{onConflict:"id"})
-    .select()
-    .single();
+ if(!full_name)return toast("Enter your name");
 
-  if(error) return toast(error.message);
+ const {data,error}=await db.from("profiles").upsert({
+  id:currentUser.id,email:currentUser.email,
+  full_name,phone,city,address
+ },{onConflict:"id"}).select().single();
 
-  currentProfile = data;
-  toast("Profile updated.");
-  loadAccount();
+ if(error)return toast(error.message);
+ currentProfile=data;
+ toast("Profile updated");
+ loadAccount();
 }
 
-/* =====================================
-   5. SERVICES
-===================================== */
+/* ===================================
+   7. SERVICES
+=================================== */
 
 async function loadServices(){
-  const {data,error} = await db
-    .from("services")
-    .select("*")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false});
+ const box=document.getElementById("servicesList");
+ const {data,error}=await db.from("services")
+  .select("*").eq("is_active",true)
+  .order("created_at",{ascending:false});
 
-  if(error){
-    console.error(error);
-    document.getElementById("servicesList").textContent =
-      "Services could not load: "+error.message;
-    return;
-  }
+ if(error){
+  box.textContent="Services error: "+error.message;
+  return;
+ }
 
-  renderServices(data || []);
+ renderServices(data||[]);
 }
 
-function renderServices(services){
-  const html = services.length ? services.map(service=>`
-    <div class="card">
-      ${service.image_url ? `<img src="${escapeHTML(service.image_url)}" alt="Service">` : ""}
-      <h3>${escapeHTML(service.name)}</h3>
-      <p class="muted">${escapeHTML(service.description)}</p>
-      <div class="price">${money(service.price)}</div>
-      <div class="actions">
-        <button class="primary" onclick="startOrder('${service.id}')">Order Now</button>
-        <button class="secondary" onclick="addWishlist('${service.id}')">♡ Wishlist</button>
-      </div>
-    </div>
-  `).join("") : `<p class="muted">No services available right now.</p>`;
+function renderServices(items){
+ const cards=items.map(s=>`
+ <div class="card">
+ ${s.image_url?`<img src="${esc(s.image_url)}" alt="Service">`:""}
+ <h3>${esc(s.name)}</h3>
+ <p>${esc(s.description)}</p>
+ <p class="price">${money(s.price)}</p>
+ <div class="actions">
+ <button class="primary" onclick="startOrder('${s.id}')">Order Now</button>
+ <button class="secondary" onclick="addWishlist('${s.id}')">♡ Wishlist</button>
+ </div></div>`).join("");
 
-  document.getElementById("servicesList").innerHTML = html;
-  document.getElementById("homeServices").innerHTML =
-    services.slice(0,3).map(service=>`
-      <div class="card">
-        <h3>${escapeHTML(service.name)}</h3>
-        <p>${escapeHTML(service.description)}</p>
-        <p class="price">${money(service.price)}</p>
-        <button class="primary" onclick="showPage('services')">View Service</button>
-      </div>
-    `).join("");
+ document.getElementById("servicesList").innerHTML=
+ cards||"<p>No services available.</p>";
+
+ document.getElementById("homeServices").innerHTML=
+ items.slice(0,3).map(s=>`
+ <div class="card">
+ <h3>${esc(s.name)}</h3>
+ <p>${esc(s.description)}</p>
+ <p class="price">${money(s.price)}</p>
+ <button class="primary" onclick="showPage('services')">View Services</button>
+ </div>`).join("");
 }
 
-/* =====================================
-   6. WISHLIST
-===================================== */
+/* ===================================
+   8. WISHLIST
+=================================== */
 
 async function addWishlist(serviceId){
-  if(!currentUser){
-    toast("Please login first.");
-    return showPage("login");
-  }
+ if(!currentUser){
+  toast("Login first");
+  return showPage("login");
+ }
 
-  const {error} = await db.from("wishlist").upsert({
-    user_id:currentUser.id,
-    service_id:serviceId
-  },{onConflict:"user_id,service_id"});
+ const {error}=await db.from("wishlist").upsert({
+  user_id:currentUser.id,service_id:serviceId
+ },{onConflict:"user_id,service_id"});
 
-  if(error) return toast(error.message);
-  toast("Added to wishlist.");
+ if(error)return toast(error.message);
+ toast("Added to wishlist");
 }
 
 async function loadWishlist(){
-  const {data,error} = await db
-    .from("wishlist")
-    .select("id,services(id,name,price)")
-    .eq("user_id",currentUser.id);
+ const {data,error}=await db.from("wishlist")
+ .select("id,services(name,price)")
+ .eq("user_id",currentUser.id);
 
-  if(error) return `<p>${escapeHTML(error.message)}</p>`;
+ if(error)return "<p>"+esc(error.message)+"</p>";
+ if(!data?.length)return "<p>No wishlist items.</p>";
 
-  if(!data?.length) return "<p>No wishlist items yet.</p>";
-
-  return data.map(item=>`
-    <div class="card">
-      <b>${escapeHTML(item.services?.name || "Service")}</b>
-      <p>${money(item.services?.price)}</p>
-      <button class="danger" onclick="removeWishlist('${item.id}')">Remove</button>
-    </div>
-  `).join("");
+ return data.map(w=>`
+ <div class="card">
+ <b>${esc(w.services?.name||"Service")}</b>
+ <p>${money(w.services?.price)}</p>
+ <button class="danger" onclick="removeWishlist('${w.id}')">Remove</button>
+ </div>`).join("");
 }
 
 async function removeWishlist(id){
-  const {error} = await db.from("wishlist").delete().eq("id",id);
-  if(error) return toast(error.message);
-  toast("Removed from wishlist.");
-  loadAccount();
+ const {error}=await db.from("wishlist").delete().eq("id",id);
+ if(error)return toast(error.message);
+ toast("Removed");
+ loadAccount();
 }
 
-/* =====================================
-   7. PORTFOLIO
-===================================== */
+/* ===================================
+   9. PORTFOLIO
+=================================== */
 
 async function loadPortfolio(){
-  const {data,error} = await db
-    .from("portfolio")
-    .select("*")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false});
+ const box=document.getElementById("portfolioList");
+ const {data,error}=await db.from("portfolio")
+ .select("*").eq("is_active",true)
+ .order("created_at",{ascending:false});
 
-  if(error){
-    document.getElementById("portfolioList").textContent=error.message;
-    return;
-  }
+ if(error){box.textContent=error.message;return}
 
-  document.getElementById("portfolioList").innerHTML =
-    data?.length ? data.map(item=>`
-      <div class="card">
-        ${item.image_url ? `<img src="${escapeHTML(item.image_url)}" alt="Portfolio">` : ""}
-        <h3>${escapeHTML(item.title)}</h3>
-        <p>${escapeHTML(item.description)}</p>
-      </div>
-    `).join("") : "<p>No portfolio items available.</p>";
+ box.innerHTML=data?.length?data.map(p=>`
+ <div class="card">
+ ${p.image_url?`<img src="${esc(p.image_url)}" alt="Portfolio">`:""}
+ <h3>${esc(p.title)}</h3>
+ <p>${esc(p.description)}</p>
+ </div>`).join(""):"<p>No portfolio items yet.</p>";
 }
 
-/* =====================================
-   8. CONTACT FORM
-===================================== */
+/* ===================================
+   10. CONTACT
+=================================== */
 
 async function sendContact(){
-  const name = document.getElementById("contactName").value.trim();
-  const email = document.getElementById("contactEmail").value.trim();
-  const subject = document.getElementById("contactSubject").value.trim();
-  const message = document.getElementById("contactMessage").value.trim();
+ const name=document.getElementById("contactName").value.trim();
+ const email=document.getElementById("contactEmail").value.trim();
+ const subject=document.getElementById("contactSubject").value.trim();
+ const message=document.getElementById("contactMessage").value.trim();
 
-  if(!name || !email || !message){
-    return toast("Name, email and message are required.");
-  }
+ if(!name||!email||!message)return toast("Complete the required fields");
 
-  const {error} = await db.from("messages").insert({
-    name,email,subject,message
-  });
+ const {error}=await db.from("messages").insert({
+  name,email,subject,message
+ });
 
-  if(error) return toast(error.message);
+ if(error)return toast(error.message);
 
-  document.getElementById("contactName").value="";
-  document.getElementById("contactEmail").value="";
-  document.getElementById("contactSubject").value="";
-  document.getElementById("contactMessage").value="";
+ ["contactName","contactEmail","contactSubject","contactMessage"]
+ .forEach(id=>document.getElementById(id).value="");
 
-  toast("Message sent successfully.");
+ toast("Message sent");
 }
 
-/* =====================================
-   9. PLACE ORDER
-===================================== */
+/* ===================================
+   11. ORDER
+=================================== */
 
-async function startOrder(serviceId){
-  if(!currentUser){
-    toast("Please login to place an order.");
-    return showPage("login");
-  }
+async function startOrder(id){
+ if(!currentUser){
+  toast("Login before ordering");
+  return showPage("login");
+ }
 
-  const {data,error} = await db
-    .from("services")
-    .select("*")
-    .eq("id",serviceId)
-    .single();
+ const {data,error}=await db.from("services")
+ .select("*").eq("id",id).single();
 
-  if(error) return toast(error.message);
+ if(error)return toast(error.message);
+ selectedService=data;
 
-  selectedService = data;
+ document.getElementById("orderContent").innerHTML=`
+ <div class="card">
+ <h3>${esc(data.name)}</h3>
+ <p>${esc(data.description)}</p>
+ <p class="price">${money(data.price)}</p>
+ <label>Name</label>
+ <input id="orderName" value="${esc(currentProfile?.full_name)}">
+ <label>Phone</label>
+ <input id="orderPhone" value="${esc(currentProfile?.phone)}">
+ <label>City</label>
+ <input id="orderCity" value="${esc(currentProfile?.city)}">
+ <label>Address</label>
+ <input id="orderAddress" value="${esc(currentProfile?.address)}">
+ <label>Project Details</label>
+ <textarea id="orderDetails"></textarea>
+ <button class="primary" onclick="submitOrder()">Confirm Order</button>
+ </div>`;
 
-  document.getElementById("orderContent").innerHTML=`
-    <div class="card">
-      <h3>${escapeHTML(data.name)}</h3>
-      <p>${escapeHTML(data.description)}</p>
-      <p class="price">${money(data.price)}</p>
-
-      <label>Your Name</label>
-      <input id="orderName" value="${escapeHTML(currentProfile?.full_name || "")}">
-
-      <label>Phone</label>
-      <input id="orderPhone" value="${escapeHTML(currentProfile?.phone || "")}">
-
-      <label>City</label>
-      <input id="orderCity" value="${escapeHTML(currentProfile?.city || "")}">
-
-      <label>Address</label>
-      <input id="orderAddress" value="${escapeHTML(currentProfile?.address || "")}">
-
-      <label>Project Details</label>
-      <textarea id="orderDetails" placeholder="Describe your requirements"></textarea>
-
-      <button class="primary" onclick="submitOrder()">Confirm Order</button>
-    </div>
-  `;
-
-  showPage("order");
+ showPage("order");
 }
 
 async function submitOrder(){
-  if(!currentUser || !selectedService) return toast("Please select a service.");
+ if(!selectedService||!currentUser)return toast("Select a service first");
 
-  const customer_name=document.getElementById("orderName").value.trim();
-  const phone=document.getElementById("orderPhone").value.trim();
-  const city=document.getElementById("orderCity").value.trim();
-  const address=document.getElementById("orderAddress").value.trim();
-  const project_details=document.getElementById("orderDetails").value.trim();
+ const customer_name=document.getElementById("orderName").value.trim();
+ const phone=document.getElementById("orderPhone").value.trim();
+ const city=document.getElementById("orderCity").value.trim();
+ const address=document.getElementById("orderAddress").value.trim();
+ const project_details=document.getElementById("orderDetails").value.trim();
 
-  if(!customer_name || !phone || !city){
-    return toast("Name, phone and city are required.");
-  }
+ if(!customer_name||!phone||!city)return toast("Fill name, phone and city");
 
-  const {data,error} = await db.from("orders").insert({
-    user_id:currentUser.id,
-    service_id:selectedService.id,
-    customer_name,
-    phone,
-    city,
-    address,
-    project_details,
-    amount:selectedService.price,
-    status:"pending"
-  }).select().single();
+ const {data,error}=await db.from("orders").insert({
+  user_id:currentUser.id,
+  service_id:selectedService.id,
+  customer_name,phone,city,address,project_details,
+  amount:selectedService.price,
+  status:"pending"
+ }).select().single();
 
-  if(error) return toast(error.message);
+ if(error)return toast(error.message);
 
-  selectedOrder=data;
-  toast("Order placed successfully.");
-  showPayment(data.id);
+ toast("Order placed");
+ showPayment(data.id);
 }
 
-/* =====================================
-   10. PAYMENT SUBMISSION
-===================================== */
+/* ===================================
+   12. PAYMENT
+=================================== */
 
 function showPayment(orderId){
-  selectedOrder={id:orderId};
-
-  document.getElementById("paymentContent").innerHTML=`
-    <div class="card">
-      <h3>Easypaisa Payment</h3>
-      <p>Account Name: <b>M. Bilal Asghar</b></p>
-      <p>Account Number: <b>03492617599</b></p>
-      <p>Send your payment to the above account.</p>
-
-      <label>Transaction ID</label>
-      <input id="transactionId" placeholder="Enter transaction ID">
-
-      <label>Payment Screenshot</label>
-      <input id="paymentScreenshot" type="file" accept="image/*">
-
-      <button class="primary" onclick="submitPayment('${orderId}')">Submit Payment</button>
-    </div>
-  `;
-
-  showPage("payment");
+ document.getElementById("paymentContent").innerHTML=`
+ <div class="card">
+ <h3>Easypaisa Payment</h3>
+ <p>Account Name: <b>M. Bilal Asghar</b></p>
+ <p>Account Number: <b>03492617599</b></p>
+ <label>Transaction ID</label>
+ <input id="transactionId">
+ <label>Payment Screenshot</label>
+ <input id="paymentScreenshot" type="file" accept="image/*">
+ <button class="primary" onclick="submitPayment('${orderId}')">Submit Payment</button>
+ </div>`;
+ showPage("payment");
 }
 
 async function submitPayment(orderId){
-  if(!currentUser) return toast("Please login.");
+ const transactionId=document.getElementById("transactionId").value.trim();
+ const file=document.getElementById("paymentScreenshot").files[0];
 
-  const transactionId=document.getElementById("transactionId").value.trim();
-  const file=document.getElementById("paymentScreenshot").files[0];
+ if(!transactionId||!file)return toast("Enter transaction ID and screenshot");
+ if(!file.type.startsWith("image/"))return toast("Select an image");
+ if(file.size>5*1024*1024)return toast("Image limit is 5 MB");
 
-  if(!transactionId || !file){
-    return toast("Transaction ID and screenshot are required.");
-  }
+ const path=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
 
-  if(!file.type.startsWith("image/")){
-    return toast("Please select an image file.");
-  }
+ const upload=await db.storage.from(PAYMENT_BUCKET).upload(path,file);
+ if(upload.error)return toast(upload.error.message);
 
-  if(file.size > 5*1024*1024){
-    return toast("Image must be smaller than 5 MB.");
-  }
+ const {data:order,error:orderError}=await db.from("orders")
+ .select("amount").eq("id",orderId).single();
 
-  const filePath=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+ if(orderError)return toast(orderError.message);
 
-  const upload=await db.storage
-    .from(PAYMENT_BUCKET)
-    .upload(filePath,file);
+ const {error}=await db.from("payments").insert({
+  order_id:orderId,user_id:currentUser.id,
+  amount:order.amount,transaction_id:transactionId,
+  screenshot_path:path,status:"pending"
+ });
 
-  if(upload.error) return toast(upload.error.message);
-
-  const {data:order,error:orderError}=await db
-    .from("orders")
-    .select("amount")
-    .eq("id",orderId)
-    .single();
-
-  if(orderError) return toast(orderError.message);
-
-  const {error}=await db.from("payments").insert({
-    order_id:orderId,
-    user_id:currentUser.id,
-    amount:order.amount,
-    transaction_id:transactionId,
-    screenshot_path:filePath,
-    status:"pending"
-  });
-
-  if(error) return toast(error.message);
-
-  toast("Payment submitted for admin review.");
-  showPage("account");
+ if(error)return toast(error.message);
+ toast("Payment submitted for review");
+ showPage("account");
 }
 
-/* =====================================
-   11. CUSTOMER ACCOUNT
-===================================== */
+/* ===================================
+   13. CUSTOMER ACCOUNT
+=================================== */
 
 async function loadAccount(){
-  if(!currentUser){
-    document.getElementById("accountContent").innerHTML=
-      '<p>Please login first.</p>';
-    return;
-  }
+ const box=document.getElementById("accountContent");
 
-  await loadProfile();
+ if(!currentUser){
+  box.innerHTML="<p>Please login first.</p>";
+  return;
+ }
 
-  const profile=currentProfile || {};
+ await loadProfile();
+ const p=currentProfile||{};
 
-  const {data:orders,error}=await db
-    .from("orders")
-    .select("*,services(name)")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false});
+ const [ordersResult,paymentsResult,wishlist]=await Promise.all([
+  db.from("orders").select("*,services(name)")
+   .eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("payments").select("*")
+   .eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  loadWishlist()
+ ]);
 
-  const {data:payments}=await db
-    .from("payments")
-    .select("*")
-    .eq("user_id",currentUser.id)
-    .order("created_at",{ascending:false});
+ if(ordersResult.error)return box.textContent=ordersResult.error.message;
+ if(paymentsResult.error)return box.textContent=paymentsResult.error.message;
 
-  const wishlist=await loadWishlist();
+ box.innerHTML=`
+ <div class="card">
+ <h3>My Profile</h3>
+ <label>Name</label><input id="profileName" value="${esc(p.full_name)}">
+ <label>Email</label><input value="${esc(currentUser.email)}" disabled>
+ <label>Phone</label><input id="profilePhone" value="${esc(p.phone)}">
+ <label>City</label><input id="profileCity" value="${esc(p.city)}">
+ <label>Address</label><textarea id="profileAddress">${esc(p.address)}</textarea>
+ <button class="primary" onclick="updateMyProfile()">Save Profile</button>
+ </div>
 
-  if(error){
-    document.getElementById("accountContent").innerHTML=
-      `<p>${escapeHTML(error.message)}</p>`;
-    return;
-  }
+ <h3>My Orders</h3>
+ ${ordersResult.data.map(o=>`
+ <div class="card">
+ <b>${esc(o.services?.name||"Service")}</b>
+ <p>${money(o.amount)}</p>
+ <p>Status: <span class="status">${esc(o.status)}</span></p>
+ ${o.status==="pending"?`<button class="danger" onclick="cancelOrder('${o.id}')">Cancel</button>`:""}
+ <button class="secondary" onclick="showPayment('${o.id}')">Submit Payment</button>
+ </div>`).join("")||"<p>No orders yet.</p>"}
 
-  document.getElementById("accountContent").innerHTML=`
-    <div class="card">
-      <h3>My Profile</h3>
-      <label>Full Name</label>
-      <input id="profileName" value="${escapeHTML(profile.full_name)}">
+ <h3>My Payments</h3>
+ ${paymentsResult.data.map(pay=>`
+ <div class="card">
+ <p>Amount: ${money(pay.amount)}</p>
+ <p>Transaction: ${esc(pay.transaction_id)}</p>
+ <p>Status: ${esc(pay.status)}</p>
+ <p>${esc(pay.admin_note)}</p>
+ </div>`).join("")||"<p>No payments yet.</p>"}
 
-      <label>Email</label>
-      <input value="${escapeHTML(currentUser.email)}" disabled>
-
-      <label>Phone</label>
-      <input id="profilePhone" value="${escapeHTML(profile.phone)}">
-
-      <label>City</label>
-      <input id="profileCity" value="${escapeHTML(profile.city)}">
-
-      <label>Address</label>
-      <textarea id="profileAddress">${escapeHTML(profile.address)}</textarea>
-
-      <button class="primary" onclick="updateMyProfile()">Save Profile</button>
-    </div>
-
-    <h3>My Orders</h3>
-    ${orders?.length ? orders.map(order=>`
-      <div class="card">
-        <b>${escapeHTML(order.services?.name || "Service")}</b>
-        <p>Amount: ${money(order.amount)}</p>
-        <p>Status: <span class="status">${escapeHTML(order.status)}</span></p>
-        <p class="muted">${new Date(order.created_at).toLocaleString()}</p>
-        ${order.status==="pending" ? `<button class="danger" onclick="cancelOrder('${order.id}')">Cancel Order</button>` : ""}
-        <button class="secondary" onclick="showPayment('${order.id}')">Submit Payment</button>
-      </div>
-    `).join("") : "<p>No orders yet.</p>"}
-
-    <h3>My Payments</h3>
-    ${payments?.length ? payments.map(payment=>`
-      <div class="card">
-        <p>Amount: ${money(payment.amount)}</p>
-        <p>Transaction: ${escapeHTML(payment.transaction_id)}</p>
-        <p>Status: <span class="status">${escapeHTML(payment.status)}</span></p>
-        ${payment.admin_note ? `<p>Admin Note: ${escapeHTML(payment.admin_note)}</p>` : ""}
-      </div>
-    `).join("") : "<p>No payments submitted.</p>"}
-
-    <h3>My Wishlist</h3>
-    ${wishlist}
-  `;
+ <h3>My Wishlist</h3>${wishlist}`;
 }
 
 async function cancelOrder(id){
-  if(!confirm("Are you sure you want to cancel this order?")) return;
+ if(!confirm("Cancel this order?"))return;
 
-  const {error}=await db.from("orders")
-    .update({status:"cancelled"})
-    .eq("id",id)
-    .eq("user_id",currentUser.id)
-    .eq("status","pending");
+ const {error}=await db.from("orders").update({status:"cancelled"})
+ .eq("id",id).eq("user_id",currentUser.id).eq("status","pending");
 
-  if(error) return toast(error.message);
-
-  toast("Order cancellation requested.");
-  loadAccount();
+ if(error)return toast(error.message);
+ toast("Order cancelled");
+ loadAccount();
 }
 
-/* =====================================
-   12. ADMIN CHECK
-===================================== */
-
-function isAdmin(){
-  return currentUser &&
-    currentUser.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
-}
+/* ===================================
+   14. ADMIN DASHBOARD
+=================================== */
 
 async function loadAdmin(){
-  const area=document.getElementById("adminContent");
+ const area=document.getElementById("adminContent");
 
-  if(!currentUser || !isAdmin()){
-    area.innerHTML="<p>Admin access denied.</p>";
-    return;
-  }
+ // Verify authenticated user from Supabase again
+ const allowed=await verifyAdmin();
 
-  area.innerHTML="<p>Loading admin dashboard...</p>";
-
-  const [ordersResult,paymentsResult,servicesResult,portfolioResult,messagesResult,usersResult]=await Promise.all([
-    db.from("orders").select("*,services(name)").order("created_at",{ascending:false}),
-    db.from("payments").select("*").order("created_at",{ascending:false}),
-    db.from("services").select("*").order("created_at",{ascending:false}),
-    db.from("portfolio").select("*").order("created_at",{ascending:false}),
-    db.from("messages").select("*").order("created_at",{ascending:false}),
-    db.from("profiles").select("*").order("created_at",{ascending:false})
-  ]);
-
-  const errors=[
-    ordersResult.error,paymentsResult.error,servicesResult.error,
-    portfolioResult.error,messagesResult.error,usersResult.error
-  ].filter(Boolean);
-
-  if(errors.length){
-    area.innerHTML=`<div class="card"><p>Admin data error: ${escapeHTML(errors.map(e=>e.message).join(" | "))}</p></div>`;
-    return;
-  }
-
-  const orders=ordersResult.data || [];
-  const payments=paymentsResult.data || [];
-  const services=servicesResult.data || [];
-  const portfolio=portfolioResult.data || [];
-  const messages=messagesResult.data || [];
-  const users=usersResult.data || [];
-
+ if(!allowed){
   area.innerHTML=`
-    <div class="grid">
-      <div class="card"><h3>Total Orders</h3><h2>${orders.length}</h2></div>
-      <div class="card"><h3>Total Payments</h3><h2>${payments.length}</h2></div>
-      <div class="card"><h3>Customers</h3><h2>${users.length}</h2></div>
-      <div class="card"><h3>Services</h3><h2>${services.length}</h2></div>
-    </div>
+  <div class="card">
+   <h2>Admin Access Denied</h2>
+   <p>Login using ${ADMIN_EMAIL}</p>
+   <button class="primary" onclick="showPage('login')">Go to Login</button>
+  </div>`;
+  return;
+ }
 
-    <div class="card">
-      <h3>Manage Services</h3>
-      <input id="newServiceName" placeholder="Service Name">
-      <textarea id="newServiceDescription" placeholder="Description"></textarea>
-      <input id="newServicePrice" type="number" placeholder="Price">
-      <input id="newServiceImage" placeholder="Image URL (optional)">
-      <button class="primary" onclick="addService()">Add Service</button>
-      <hr>
-      ${services.map(s=>`
-        <p><b>${escapeHTML(s.name)}</b> — ${money(s.price)}
-        <button class="danger" onclick="deleteService('${s.id}')">Delete</button></p>
-      `).join("")}
-    </div>
+ area.innerHTML="<p>Admin verified. Loading dashboard...</p>";
 
-    <div class="card">
-      <h3>Manage Portfolio</h3>
-      <input id="newPortfolioTitle" placeholder="Portfolio Title">
-      <textarea id="newPortfolioDescription" placeholder="Description"></textarea>
-      <input id="newPortfolioImage" placeholder="Image URL">
-      <button class="primary" onclick="addPortfolio()">Add Portfolio Item</button>
-      <hr>
-      ${portfolio.map(p=>`
-        <p>${escapeHTML(p.title)}
-        <button class="danger" onclick="deletePortfolio('${p.id}')">Delete</button></p>
-      `).join("")}
-    </div>
+ const results=await Promise.all([
+  db.from("orders").select("*,services(name)").order("created_at",{ascending:false}),
+  db.from("payments").select("*").order("created_at",{ascending:false}),
+  db.from("services").select("*").order("created_at",{ascending:false}),
+  db.from("portfolio").select("*").order("created_at",{ascending:false}),
+  db.from("messages").select("*").order("created_at",{ascending:false}),
+  db.from("profiles").select("*").order("created_at",{ascending:false})
+ ]);
 
-    <div class="card">
-      <h3>All Orders</h3>
-      <div class="table-wrap">
-      <table>
-        <tr><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>Action</th></tr>
-        ${orders.map(o=>`
-          <tr>
-            <td>${escapeHTML(o.customer_name)}</td>
-            <td>${escapeHTML(o.services?.name || "")}</td>
-            <td>${money(o.amount)}</td>
-            <td>${escapeHTML(o.status)}</td>
-            <td>
-              <select id="orderStatus-${o.id}">
-                ${["pending","processing","completed","cancelled"].map(s=>
-                  `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`
-                ).join("")}
-              </select>
-              <button class="primary" onclick="updateOrderStatus('${o.id}')">Save</button>
-            </td>
-          </tr>
-        `).join("")}
-      </table>
-      </div>
-    </div>
+ const error=results.find(r=>r.error)?.error;
+ if(error){
+  area.innerHTML=`<div class="card"><h3>Database Error</h3><p>${esc(error.message)}</p></div>`;
+  return;
+ }
 
-    <div class="card">
-      <h3>Payment Requests</h3>
-      ${payments.map(p=>`
-        <div class="card">
-          <p>Amount: ${money(p.amount)}</p>
-          <p>Transaction ID: ${escapeHTML(p.transaction_id)}</p>
-          <p>Status: ${escapeHTML(p.status)}</p>
-          <p>Screenshot: ${escapeHTML(p.screenshot_path)}</p>
-          <input id="note-${p.id}" placeholder="Admin note">
-          <button class="success" onclick="reviewPayment('${p.id}','approved')">Approve</button>
-          <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject</button>
-        </div>
-      `).join("")}
-    </div>
+ const [or,pr,sr,por,mr,ur]=results;
+ const orders=or.data||[];
+ const payments=pr.data||[];
+ const services=sr.data||[];
+ const portfolio=por.data||[];
+ const messages=mr.data||[];
+ const users=ur.data||[];
 
-    <div class="card">
-      <h3>Customers</h3>
-      ${users.map(u=>`
-        <p>${escapeHTML(u.full_name)} — ${escapeHTML(u.email)}
-        ${u.is_blocked ? "(Blocked)" : ""}
-        <button class="secondary" onclick="toggleBlock('${u.id}',${!u.is_blocked})">
-          ${u.is_blocked?"Unblock":"Block"}
-        </button></p>
-      `).join("")}
-    </div>
+ area.innerHTML=`
+ <div class="grid">
+ <div class="card"><h3>Total Orders</h3><h2>${orders.length}</h2></div>
+ <div class="card"><h3>Payments</h3><h2>${payments.length}</h2></div>
+ <div class="card"><h3>Customers</h3><h2>${users.length}</h2></div>
+ <div class="card"><h3>Services</h3><h2>${services.length}</h2></div>
+ </div>
 
-    <div class="card">
-      <h3>Contact Messages</h3>
-      ${messages.map(m=>`
-        <p><b>${escapeHTML(m.name)}</b> (${escapeHTML(m.email)})</p>
-        <p>${escapeHTML(m.subject)}</p>
-        <p>${escapeHTML(m.message)}</p><hr>
-      `).join("")}
-    </div>
+ <div class="card">
+ <h3>Add New Service</h3>
+ <input id="newServiceName" placeholder="Service Name">
+ <textarea id="newServiceDescription" placeholder="Description"></textarea>
+ <input id="newServicePrice" type="number" placeholder="Price">
+ <input id="newServiceImage" placeholder="Image URL">
+ <button class="primary" onclick="addService()">Add Service</button>
+ <hr>
+ ${services.map(s=>`<p>${esc(s.name)} — ${money(s.price)}
+ <button class="danger" onclick="deleteService('${s.id}')">Delete</button></p>`).join("")}
+ </div>
 
-    <button class="secondary" onclick="exportBackup()">Download Database Backup</button>
-    <button class="secondary" onclick="loadAdmin()">Refresh Dashboard</button>
-  `;
+ <div class="card">
+ <h3>Add Portfolio Item</h3>
+ <input id="newPortfolioTitle" placeholder="Title">
+ <textarea id="newPortfolioDescription" placeholder="Description"></textarea>
+ <input id="newPortfolioImage" placeholder="Image URL">
+ <button class="primary" onclick="addPortfolio()">Add Portfolio</button>
+ <hr>
+ ${portfolio.map(p=>`<p>${esc(p.title)}
+ <button class="danger" onclick="deletePortfolio('${p.id}')">Delete</button></p>`).join("")}
+ </div>
+
+ <div class="card">
+ <h3>Manage Orders</h3>
+ <div class="table-wrap"><table>
+ <tr><th>Customer</th><th>Service</th><th>Amount</th><th>Status</th><th>Update</th></tr>
+ ${orders.map(o=>`
+ <tr>
+ <td>${esc(o.customer_name)}</td>
+ <td>${esc(o.services?.name)}</td>
+ <td>${money(o.amount)}</td>
+ <td>${esc(o.status)}</td>
+ <td>
+ <select id="orderStatus-${o.id}">
+ ${["pending","processing","completed","cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <button class="primary" onclick="updateOrderStatus('${o.id}')">Save</button>
+ </td></tr>`).join("")}
+ </table></div>
+ </div>
+
+ <div class="card">
+ <h3>Payment Requests</h3>
+ ${payments.map(p=>`
+ <div class="card">
+ <p>Amount: ${money(p.amount)}</p>
+ <p>Transaction ID: ${esc(p.transaction_id)}</p>
+ <p>Status: ${esc(p.status)}</p>
+ <input id="note-${p.id}" placeholder="Admin note">
+ <button class="success" onclick="reviewPayment('${p.id}','approved')">Approve</button>
+ <button class="danger" onclick="reviewPayment('${p.id}','rejected')">Reject</button>
+ </div>`).join("")||"<p>No payments.</p>"}
+ </div>
+
+ <div class="card">
+ <h3>Customer Management</h3>
+ ${users.map(u=>`
+ <p>${esc(u.full_name)} — ${esc(u.email)}
+ <span class="status">${u.is_blocked?"Blocked":"Active"}</span>
+ <button class="secondary" onclick="toggleBlock('${u.id}',${!u.is_blocked})">${u.is_blocked?"Unblock":"Block"}</button>
+ </p>`).join("")}
+ </div>
+
+ <div class="card">
+ <h3>Contact Messages</h3>
+ ${messages.map(m=>`
+ <p><b>${esc(m.name)}</b> (${esc(m.email)})</p>
+ <p>${esc(m.subject)}</p><p>${esc(m.message)}</p><hr>
+ `).join("")||"<p>No messages.</p>"}
+ </div>
+
+ <button class="secondary" onclick="exportBackup()">Download Backup</button>
+ <button class="primary" onclick="loadAdmin()">Refresh Dashboard</button>
+ `;
 }
 
-/* =====================================
-   13. ADMIN SERVICE MANAGEMENT
-===================================== */
+/* ===================================
+   15. ADMIN SERVICES
+=================================== */
 
 async function addService(){
-  if(!isAdmin()) return toast("Admin only.");
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const name=document.getElementById("newServiceName").value.trim();
-  const description=document.getElementById("newServiceDescription").value.trim();
-  const price=Number(document.getElementById("newServicePrice").value);
-  const image_url=document.getElementById("newServiceImage").value.trim();
+ const name=document.getElementById("newServiceName").value.trim();
+ const description=document.getElementById("newServiceDescription").value.trim();
+ const price=Number(document.getElementById("newServicePrice").value);
+ const image_url=document.getElementById("newServiceImage").value.trim();
 
-  if(!name || !Number.isFinite(price) || price<0){
-    return toast("Enter a service name and valid price.");
-  }
+ if(!name||!Number.isFinite(price)||price<0)return toast("Enter valid service details");
 
-  const {error}=await db.from("services").insert({
-    name,description,price,image_url,is_active:true
-  });
+ const {error}=await db.from("services").insert({
+ name,description,price,image_url,is_active:true
+ });
 
-  if(error) return toast(error.message);
-
-  toast("Service added.");
-  loadAdmin();
-  loadServices();
+ if(error)return toast(error.message);
+ toast("Service added");
+ loadAdmin();
+ loadServices();
 }
 
 async function deleteService(id){
-  if(!isAdmin() || !confirm("Delete this service?")) return;
+ if(!await verifyAdmin())return toast("Admin access denied");
+ if(!confirm("Delete service?"))return;
 
-  const {error}=await db.from("services").delete().eq("id",id);
-  if(error) return toast(error.message);
-
-  toast("Service deleted.");
-  loadAdmin();
-  loadServices();
+ const {error}=await db.from("services").delete().eq("id",id);
+ if(error)return toast(error.message);
+ toast("Service deleted");
+ loadAdmin();
+ loadServices();
 }
 
-/* =====================================
-   14. ADMIN PORTFOLIO MANAGEMENT
-===================================== */
+/* ===================================
+   16. ADMIN PORTFOLIO
+=================================== */
 
 async function addPortfolio(){
-  if(!isAdmin()) return toast("Admin only.");
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const title=document.getElementById("newPortfolioTitle").value.trim();
-  const description=document.getElementById("newPortfolioDescription").value.trim();
-  const image_url=document.getElementById("newPortfolioImage").value.trim();
+ const title=document.getElementById("newPortfolioTitle").value.trim();
+ const description=document.getElementById("newPortfolioDescription").value.trim();
+ const image_url=document.getElementById("newPortfolioImage").value.trim();
 
-  if(!title) return toast("Enter portfolio title.");
+ if(!title)return toast("Enter title");
 
-  const {error}=await db.from("portfolio").insert({
-    title,description,image_url,is_active:true
-  });
+ const {error}=await db.from("portfolio").insert({
+ title,description,image_url,is_active:true
+ });
 
-  if(error) return toast(error.message);
-
-  toast("Portfolio item added.");
-  loadAdmin();
-  loadPortfolio();
+ if(error)return toast(error.message);
+ toast("Portfolio added");
+ loadAdmin();
+ loadPortfolio();
 }
 
 async function deletePortfolio(id){
-  if(!isAdmin() || !confirm("Delete portfolio item?")) return;
+ if(!await verifyAdmin())return toast("Admin access denied");
+ if(!confirm("Delete portfolio item?"))return;
 
-  const {error}=await db.from("portfolio").delete().eq("id",id);
-  if(error) return toast(error.message);
-
-  toast("Portfolio item deleted.");
-  loadAdmin();
-  loadPortfolio();
+ const {error}=await db.from("portfolio").delete().eq("id",id);
+ if(error)return toast(error.message);
+ toast("Portfolio deleted");
+ loadAdmin();
+ loadPortfolio();
 }
 
-/* =====================================
-   15. ADMIN ORDER MANAGEMENT
-===================================== */
+/* ===================================
+   17. ADMIN ORDER STATUS
+=================================== */
 
 async function updateOrderStatus(id){
-  if(!isAdmin()) return toast("Admin only.");
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const status=document.getElementById("orderStatus-"+id).value;
+ const status=document.getElementById("orderStatus-"+id).value;
+ const {error}=await db.from("orders").update({status}).eq("id",id);
 
-  const {error}=await db.from("orders")
-    .update({status})
-    .eq("id",id);
-
-  if(error) return toast(error.message);
-
-  toast("Order status updated.");
-  loadAdmin();
+ if(error)return toast(error.message);
+ toast("Order status updated");
+ loadAdmin();
 }
 
-/* =====================================
-   16. ADMIN PAYMENT REVIEW
-===================================== */
+/* ===================================
+   18. ADMIN PAYMENT APPROVAL
+=================================== */
 
 async function reviewPayment(id,status){
-  if(!isAdmin()) return toast("Admin only.");
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const note=document.getElementById("note-"+id).value.trim();
+ const note=document.getElementById("note-"+id).value.trim();
 
-  const {error}=await db.from("payments")
-    .update({
-      status,
-      admin_note:note,
-      reviewed_at:new Date().toISOString()
-    })
-    .eq("id",id);
+ const {error}=await db.from("payments").update({
+ status,admin_note:note,reviewed_at:new Date().toISOString()
+ }).eq("id",id);
 
-  if(error) return toast(error.message);
-
-  toast("Payment "+status+".");
-  loadAdmin();
+ if(error)return toast(error.message);
+ toast("Payment "+status);
+ loadAdmin();
 }
 
-/* =====================================
-   17. CUSTOMER BLOCK / UNBLOCK
-===================================== */
+/* ===================================
+   19. ADMIN BLOCK CUSTOMER
+=================================== */
 
-async function toggleBlock(userId,blocked){
-  if(!isAdmin()) return toast("Admin only.");
+async function toggleBlock(id,blocked){
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const {error}=await db.from("profiles")
-    .update({is_blocked:blocked})
-    .eq("id",userId);
+ const {error}=await db.from("profiles")
+ .update({is_blocked:blocked}).eq("id",id);
 
-  if(error) return toast(error.message);
-
-  toast(blocked ? "Customer marked blocked." : "Customer unblocked.");
-  loadAdmin();
+ if(error)return toast(error.message);
+ toast(blocked?"Customer marked blocked":"Customer unblocked");
+ loadAdmin();
 }
 
-/* =====================================
-   18. BACKUP EXPORT
-===================================== */
+/* ===================================
+   20. BACKUP
+=================================== */
 
 async function exportBackup(){
-  if(!isAdmin()) return toast("Admin only.");
+ if(!await verifyAdmin())return toast("Admin access denied");
 
-  const tables=["profiles","services","portfolio","orders","payments","messages","wishlist"];
+ const names=["profiles","services","portfolio","orders","payments","messages","wishlist"];
+ const backup={created_at:new Date().toISOString(),data:{}};
 
-  const backup={created_at:new Date().toISOString(),data:{}};
+ for(const name of names){
+  const {data,error}=await db.from(name).select("*");
+  if(error)return toast("Backup error: "+error.message);
+  backup.data[name]=data;
+ }
 
-  for(const table of tables){
-    const {data,error}=await db.from(table).select("*");
-
-    if(error){
-      return toast("Backup error in "+table+": "+error.message);
-    }
-
-    backup.data[table]=data;
-  }
-
-  const blob=new Blob([JSON.stringify(backup,null,2)],{
-    type:"application/json"
-  });
-
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-  link.href=url;
-  link.download="bilal-digital-agency-backup.json";
-  link.click();
-  URL.revokeObjectURL(url);
-
-  toast("Backup downloaded.");
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="bilal-digital-agency-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ toast("Backup downloaded");
 }
 
-/* =====================================
-   19. START WEBSITE
-===================================== */
+/* ===================================
+   21. START WEBSITE
+=================================== */
 
 document.addEventListener("DOMContentLoaded",async()=>{
-  await checkSession();
-  await loadServices();
+ await checkSession();
 
-  db.auth.onAuthStateChange((event,session)=>{
-    currentUser=session?.user || null;
-
-    setTimeout(async()=>{
-      if(currentUser){
-        await afterLogin();
-      }else{
-        currentProfile=null;
-        updateNavigation();
-      }
-    },0);
-  });
+ db.auth.onAuthStateChange((event,session)=>{
+  currentUser=session?.user||null;
+  setTimeout(async()=>{
+   if(currentUser)await afterLogin();
+   else{
+    currentProfile=null;
+    updateNavigation();
+   }
+  },0);
+ });
 });
 </script>
-
 </body>
 </html>
