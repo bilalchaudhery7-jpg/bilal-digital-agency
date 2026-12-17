@@ -50,54 +50,21 @@ h3{margin:5px 0 10px}
 .card:hover{transform:translateY(-5px);border-color:#f5d78e99}
 .hidden{display:none!important}
 .notice{background:#0b111b;border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0;white-space:pre-wrap}
-
-/* PAYMENT CARD DESIGN */
-.payment-box{
- background:linear-gradient(145deg,#151e2b,#0d131d);
- border:1px solid #d6ad5570;
- border-radius:18px;
- padding:20px;
- margin:18px 0;
- box-shadow:0 8px 25px #0004;
- color:#f7f2e8;
-}
-.payment-box h3{color:#f5d78e;margin:0 0 15px}
+.payment-box,.payment-status-card{background:linear-gradient(145deg,#151e2b,#0d131d);border:1px solid #d6ad5570;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 25px #0004;color:#f7f2e8}
+.payment-box h3,.payment-status-card h3{color:#f5d78e;margin:0 0 15px}
 .payment-box p{color:#f7f2e8;margin:10px 0;overflow-wrap:anywhere}
 .payment-box b{color:#f5d78e}
-.payment-box .payment-info{
- background:#080b12;
- border:1px solid #d6ad5540;
- border-radius:10px;
- padding:12px;
- margin:10px 0;
-}
-.payment-box .payment-info span{
- display:block;color:#a6a6a6;font-size:12px;margin-bottom:4px;
-}
+.payment-box .payment-info{background:#080b12;border:1px solid #d6ad5540;border-radius:10px;padding:12px;margin:10px 0}
+.payment-box .payment-info span{display:block;color:#a6a6a6;font-size:12px;margin-bottom:4px}
 .payment-box .payment-info strong{color:#f5d78e;font-size:16px}
-.payment-box button{
- background:linear-gradient(135deg,#b78a36,#f5d78e);
- color:#111;border:0;border-radius:30px;padding:11px 20px;font-weight:800;
-}
 .payment-box .payment-note{color:#aaa;font-size:13px;margin-top:14px}
-.payment-status{
- display:inline-block;padding:6px 13px;border-radius:20px;
- background:#d6ad5526;color:#f5d78e;font-weight:800;font-size:12px;
-}
-.complete-box{
- background:linear-gradient(145deg,#123c2b,#176b45);
- border:1px solid #35d18a;
- color:#fff;padding:24px;border-radius:18px;
- text-align:center;margin:15px 0;
- box-shadow:0 8px 25px #0004;
-}
-.complete-box h2{color:#75f0ae;margin:0 0 8px}
-.complete-box p{color:#fff;margin:5px 0}
-.payment-thumb{
- width:105px;height:85px;object-fit:cover;
- border-radius:9px;border:1px solid #d6ad55;
- cursor:pointer;background:#080b12;display:block;
-}
+.payment-status-card{margin:15px 0}
+.payment-pending{color:#f5d78e;font-weight:900}
+.payment-approved{color:#35d18a;font-weight:900}
+.payment-rejected{color:#ff7777;font-weight:900}
+.payment-thumb{width:100px;height:85px;object-fit:cover;border-radius:9px;border:1px solid #d6ad55;cursor:pointer}
+.complete-box{background:linear-gradient(135deg,#123c2b,#176b45);border:1px solid #35d18a;color:white;padding:22px;border-radius:15px;text-align:center;margin:15px 0}
+.complete-box h2{color:#75f0ae;margin:0}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .tabs button{flex:1;min-width:100px}
 .tablewrap{overflow:auto}
@@ -141,7 +108,7 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
  #publicServices h3{font-size:15px;overflow-wrap:anywhere}
  #publicServices .price{font-size:17px}
  #publicServices p{overflow-wrap:anywhere;font-size:13px}
- .payment-box{padding:15px}
+ .payment-box,.payment-status-card{padding:15px}
  .payment-box .payment-info strong{font-size:14px}
 }
 @media(max-width:350px){#publicServices{grid-template-columns:1fr!important}}
@@ -598,16 +565,24 @@ function userTab(tab){
  if(tab==="orders")loadMyOrders();
 }
 
-/* CUSTOMER PAYMENT DETAILS */
+/* CUSTOMER ORDERS AND PAYMENT DISPLAY */
 async function loadMyOrders(){
  if(!currentUser)return;
 
  const {data,error}=await db.from("orders")
-  .select("*").eq("user_id",currentUser.id)
+  .select("*")
+  .eq("user_id",currentUser.id)
   .order("created_at",{ascending:false});
 
- if(error){$("myOrders").textContent=error.message;return;}
- if(!data?.length){$("myOrders").innerHTML="<p>No orders yet.</p>";return;}
+ if(error){
+  $("myOrders").textContent=error.message;
+  return;
+ }
+
+ if(!data?.length){
+  $("myOrders").innerHTML="<p>No orders yet.</p>";
+  return;
+ }
 
  const results=await Promise.all(data.map(o=>
   db.from("payments")
@@ -618,73 +593,81 @@ async function loadMyOrders(){
 
  $("myOrders").innerHTML=data.map((o,i)=>{
   const payments=results[i].data||[];
+  const latest=payments[0];
+  const hasApproved=payments.some(p=>p.status==="approved");
 
-  /* APPROVED PAYMENT + COMPLETED ORDER */
-  const paymentApproved=payments.some(p=>p.status==="approved");
-  const orderCompleted=String(o.status).toLowerCase()==="completed";
-
-  if(paymentApproved&&orderCompleted){
+  // Payment approved AND order completed
+  if(o.status==="completed" && hasApproved){
    return `
     <div class="complete-box">
      <h2>✓ ORDER COMPLETE</h2>
      <h3>${esc(o.package_name)}</h3>
-     <p>Your payment has been approved.</p>
      <p>Your order has been successfully completed.</p>
-    </div>
-   `;
+    </div>`;
   }
 
+  // Payment has been submitted and is not rejected
+  if(latest && latest.status!=="rejected"){
+   const approved=latest.status==="approved";
+   return `
+    <div class="card">
+     <h3>${esc(o.package_name)}</h3>
+     <p class="price">${money(o.amount)}</p>
+
+     <div class="payment-status-card">
+      <h3>Payment Status</h3>
+      <h2 class="${approved?"payment-approved":"payment-pending"}">
+       ${approved?"✓ PAYMENT APPROVED":"⏳ PAYMENT PENDING"}
+      </h2>
+      <p>${approved
+       ?"Your payment has been approved. Your order is being processed."
+       :"Your payment proof has been received. Please wait for admin approval."}
+      </p>
+     </div>
+
+     <p>Order Status: <span class="pill">${esc(o.status)}</span></p>
+    </div>`;
+  }
+
+  // Payment not submitted yet, or latest payment rejected
   return `
    <div class="card">
     <h3>${esc(o.package_name)}</h3>
     <p class="price">${money(o.amount)}</p>
-    <p>Order status: <span class="pill">${esc(o.status)}</span></p>
+    <p>Order Status: <span class="pill">${esc(o.status)}</span></p>
     <p>${esc(o.details)}</p>
 
-    <div class="payment-box">
-     <h3>💳 Easypaisa Payment Details</h3>
-
-     <div class="payment-info">
-      <span>Account Name</span>
-      <strong>${esc(EASYPAISA_NAME)}</strong>
-     </div>
-
-     <div class="payment-info">
-      <span>Account Number</span>
-      <strong>${esc(EASYPAISA_NUMBER)}</strong>
-     </div>
-
-     <div class="payment-info">
-      <span>Order Amount</span>
-      <strong>${money(o.amount)}</strong>
-     </div>
-
-     <button type="button" onclick="copyEasypaisa()">Copy Account Number</button>
-
-     <p class="payment-note">
-      Please send the exact order amount to this account and submit your transaction ID and screenshot below.
-     </p>
-    </div>
-
-    <h4>Payment Status</h4>
-    ${payments.length?payments.map(p=>`
+    ${latest?.status==="rejected"?`
      <div class="notice">
-      <b>Payment <span class="payment-status">${esc(p.status)}</span></b>
-      <p>Transaction ID: ${esc(p.transaction_id)}</p>
-      ${p.admin_note?`<p>Admin note: ${esc(p.admin_note)}</p>`:""}
-     </div>
-    `).join(""):`<p class="muted">No payment submitted yet.</p>`}
+      <b class="payment-rejected">Payment Rejected</b>
+      <p>${esc(latest.admin_note||"Please submit your payment again.")}</p>
+     </div>`:""}
 
-    ${o.status!=="completed"&&o.status!=="cancelled"?`
+    ${o.status!=="cancelled"?`
+     <div class="payment-box">
+      <h3>💳 Easypaisa Payment Details</h3>
+      <div class="payment-info">
+       <span>Account Name</span>
+       <strong>${esc(EASYPAISA_NAME)}</strong>
+      </div>
+      <div class="payment-info">
+       <span>Account Number</span>
+       <strong>${esc(EASYPAISA_NUMBER)}</strong>
+      </div>
+      <button type="button" onclick="copyEasypaisa()">Copy Account Number</button>
+      <p class="payment-note">
+       Send ${money(o.amount)} to this account and submit your payment screenshot.
+      </p>
+     </div>
+
      <form onsubmit="submitPayment(event,'${esc(o.id)}',${Number(o.amount)})">
       <label>Transaction ID</label>
       <input name="tx" required maxlength="100">
-      <label>Payment screenshot (JPG/PNG/WEBP, max 5 MB)</label>
+      <label>Payment Screenshot</label>
       <input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
-      <button>Submit Payment Proof</button>
+      <button>Submit Payment</button>
      </form>`:""}
-   </div>
-  `;
+   </div>`;
  }).join("");
 }
 
@@ -693,28 +676,41 @@ async function copyEasypaisa(){
   await navigator.clipboard.writeText(EASYPAISA_NUMBER);
   toast("Easypaisa number copied.");
  }catch(error){
-  toast("Copy not available. Please copy the number manually: "+EASYPAISA_NUMBER);
+  toast("Copy not available. Please copy manually: "+EASYPAISA_NUMBER);
  }
 }
 
+/* SUBMIT PAYMENT PROOF */
 async function submitPayment(e,orderId,amount){
  e.preventDefault();
  const f=e.currentTarget;
  const file=f.elements.proof.files[0];
  const tx=f.elements.tx.value.trim();
 
- if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
-  toast("Select JPG, PNG or WEBP under 5 MB.");return;
+ if(!file){
+  toast("Please select a payment screenshot.");
+  return;
  }
 
- const extension=file.name.split(".").pop().replace(/[^a-z0-9]/gi,"");
+ // Only image files are allowed
+ const allowedTypes=["image/jpeg","image/png","image/webp"];
+ if(!allowedTypes.includes(file.type)||file.size>5*1024*1024){
+  toast("Please select a JPG, PNG or WEBP image under 5 MB.");
+  return;
+ }
+
+ const extension=file.name.split(".").pop().replace(/[^a-z0-9]/gi,"").toLowerCase();
  const path=`${currentUser.id}/${orderId}/${crypto.randomUUID()}.${extension}`;
 
  const upload=await db.storage.from(PAYMENT_BUCKET).upload(path,file,{
-  upsert:false,contentType:file.type
+  upsert:false,
+  contentType:file.type
  });
 
- if(upload.error){toast("Upload failed: "+upload.error.message);return;}
+ if(upload.error){
+  toast("Upload failed: "+upload.error.message);
+  return;
+ }
 
  const result=await db.from("payments").insert({
   order_id:orderId,
@@ -726,9 +722,12 @@ async function submitPayment(e,orderId,amount){
   status:"pending"
  });
 
- if(result.error){toast("Payment record failed: "+result.error.message);return;}
+ if(result.error){
+  toast("Payment record failed: "+result.error.message);
+  return;
+ }
 
- toast("Payment proof submitted for admin verification.");
+ toast("Payment submitted. Waiting for admin approval.");
  await loadMyOrders();
 }
 
@@ -824,28 +823,31 @@ async function updateOrder(id){
  await loadOrders();
 }
 
-/* ADMIN PAYMENTS - IMAGE SCREENSHOT */
+/* ADMIN PAYMENTS WITH IMAGE PREVIEW */
 async function loadPayments(){
- const {data,error}=await db.from("payments").select("*").order("created_at",{ascending:false});
- if(error){$("paymentsTable").textContent=error.message;return;}
+ const {data,error}=await db.from("payments")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  $("paymentsTable").textContent=error.message;
+  return;
+ }
 
  let rows=[];
 
  for(const p of data||[]){
-  let proof="Screenshot unavailable";
+  const signed=await db.storage
+   .from(PAYMENT_BUCKET)
+   .createSignedUrl(p.proof_path,1800);
 
-  if(p.proof_path){
-   const signed=await db.storage.from(PAYMENT_BUCKET).createSignedUrl(p.proof_path,1800);
-
-   if(signed.data?.signedUrl){
-    const imageUrl=esc(signed.data.signedUrl);
-    proof=`
-     <a href="${imageUrl}" target="_blank" rel="noopener" title="Open full screenshot">
-      <img class="payment-thumb" src="${imageUrl}" alt="Payment screenshot" loading="lazy">
-     </a>
-    `;
-   }
-  }
+  const image=signed.data?.signedUrl
+   ? `<a href="${esc(signed.data.signedUrl)}" target="_blank" rel="noopener">
+       <img class="payment-thumb"
+        src="${esc(signed.data.signedUrl)}"
+        alt="Payment screenshot">
+      </a>`
+   : "Photo unavailable";
 
   rows.push(`
    <tr>
@@ -853,13 +855,13 @@ async function loadPayments(){
     <td>${esc(p.user_id)}</td>
     <td>${esc(p.transaction_id)}</td>
     <td>${money(p.amount)}</td>
-    <td><span class="payment-status">${esc(p.status)}</span></td>
-    <td>${proof}</td>
+    <td>${esc(p.status)}</td>
+    <td>${image}</td>
     <td>
-     ${p.status==="pending"
-      ?`<button onclick="reviewPayment('${esc(p.id)}','approved')">Confirm</button>
-        <button class="danger" onclick="reviewPayment('${esc(p.id)}','rejected')">Reject</button>`
-      :"Reviewed"}
+     ${p.status==="pending"?`
+      <button onclick="reviewPayment('${esc(p.id)}','approved')">Approve</button>
+      <button class="danger" onclick="reviewPayment('${esc(p.id)}','rejected')">Reject</button>
+     `:"Reviewed"}
     </td>
    </tr>
   `);
@@ -868,92 +870,131 @@ async function loadPayments(){
  $("paymentsTable").innerHTML=`
   <table>
    <tr>
-    <th>Payment</th><th>Customer</th><th>Transaction ID</th>
-    <th>Amount</th><th>Status</th><th>Screenshot</th><th>Action</th>
+    <th>Payment</th>
+    <th>Customer</th>
+    <th>Transaction ID</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Photo</th>
+    <th>Action</th>
    </tr>
    ${rows.join("")}
-  </table>
- `;
+  </table>`;
 }
 
 async function reviewPayment(id,status){
  if(!await adminGuard())return;
+
  const note=prompt("Admin note (optional):")||"";
  const {error}=await db.from("payments").update({
-  status,admin_note:note,reviewed_at:new Date().toISOString()
+  status,
+  admin_note:note,
+  reviewed_at:new Date().toISOString()
  }).eq("id",id);
 
- if(error){toast(error.message);return;}
+ if(error){
+  toast(error.message);
+  return;
+ }
 
  await logAction("payment_"+status,{payment_id:id});
- toast(status==="approved"?"Payment confirmed.":"Payment rejected.");
+ toast(status==="approved"?"Payment approved.":"Payment rejected.");
+
  await loadPayments();
  await loadStats();
 }
 
 /* ADMIN SERVICES */
 $("serviceForm").onsubmit=async e=>{
- e.preventDefault();if(!await adminGuard())return;
+ e.preventDefault();
+ if(!await adminGuard())return;
+
  const id=$("serviceId").value;
  const payload={
   name:$("serviceName").value.trim(),
   image_url:$("serviceImage").value.trim()||null,
   description:$("serviceDescription").value.trim(),
   price:Number($("servicePrice").value),
-  currency:"PKR",active:$("serviceActive").checked
+  currency:"PKR",
+  active:$("serviceActive").checked
  };
- const query=id?db.from("services").update(payload).eq("id",id):db.from("services").insert(payload);
+
+ const query=id
+  ?db.from("services").update(payload).eq("id",id)
+  :db.from("services").insert(payload);
+
  const {error}=await query;
  if(error){toast(error.message);return;}
+
  await logAction(id?"service_updated":"service_created",{name:payload.name});
- clearServiceForm();toast("Service saved.");
- await loadAdminServices();await loadServices();
+ clearServiceForm();
+ toast("Service saved.");
+ await loadAdminServices();
+ await loadServices();
 };
+
 function clearServiceForm(){
- $("serviceId").value="";$("serviceName").value="";
- $("serviceImage").value="";$("serviceDescription").value="";
- $("servicePrice").value="";$("serviceActive").checked=true;
+ $("serviceId").value="";
+ $("serviceName").value="";
+ $("serviceImage").value="";
+ $("serviceDescription").value="";
+ $("servicePrice").value="";
+ $("serviceActive").checked=true;
 }
+
 async function loadAdminServices(){
  const {data,error}=await db.from("services").select("*").order("created_at",{ascending:false});
  if(error){$("servicesAdminList").textContent=error.message;return;}
+
  $("servicesAdminList").innerHTML=(data||[]).map(s=>`
  <div class="card"><h3>${esc(s.name)}</h3>
  ${s.image_url?`<img class="item-image" src="${esc(s.image_url)}" alt="${esc(s.name)}">`:""}
  <p class="price">${money(s.price)}</p><p>${esc(s.description)}</p>
  <span class="pill">${s.active?"Active":"Hidden"}</span>
- <p><button onclick="editService('${esc(s.id)}')">Edit</button>
+ <p>
+ <button onclick="editService('${esc(s.id)}')">Edit</button>
  <button class="secondary" onclick="toggleService('${esc(s.id)}',${!s.active})">${s.active?"Hide":"Activate"}</button>
- <button class="danger" onclick="deleteService('${esc(s.id)}')">Delete</button></p></div>
+ <button class="danger" onclick="deleteService('${esc(s.id)}')">Delete</button>
+ </p></div>
  `).join("");
 }
+
 async function editService(id){
  const {data,error}=await db.from("services").select("*").eq("id",id).single();
  if(error||!data){toast(error?.message||"Service not found");return;}
- $("serviceId").value=data.id;$("serviceName").value=data.name;
+
+ $("serviceId").value=data.id;
+ $("serviceName").value=data.name;
  $("serviceImage").value=data.image_url||"";
  $("serviceDescription").value=data.description||"";
- $("servicePrice").value=data.price;$("serviceActive").checked=!!data.active;
+ $("servicePrice").value=data.price;
+ $("serviceActive").checked=!!data.active;
  $("serviceForm").scrollIntoView({behavior:"smooth"});
 }
+
 async function toggleService(id,active){
  if(!await adminGuard())return;
  const {error}=await db.from("services").update({active}).eq("id",id);
  if(error){toast(error.message);return;}
  await logAction("service_visibility_changed",{id,active});
- await loadAdminServices();await loadServices();
+ await loadAdminServices();
+ await loadServices();
 }
+
 async function deleteService(id){
  if(!await adminGuard()||!confirm("Delete this service?"))return;
  const {error}=await db.from("services").delete().eq("id",id);
  if(error){toast(error.message);return;}
  await logAction("service_deleted",{id});
- await loadAdminServices();await loadServices();
+ await loadAdminServices();
+ await loadServices();
 }
 
 /* ADMIN PORTFOLIO */
 $("portfolioForm").onsubmit=async e=>{
- e.preventDefault();if(!await adminGuard())return;
+ e.preventDefault();
+ if(!await adminGuard())return;
+
  const id=$("portfolioId").value;
  const payload={
   title:$("portfolioTitle").value.trim(),
@@ -961,20 +1002,33 @@ $("portfolioForm").onsubmit=async e=>{
   image_url:$("portfolioImage").value.trim(),
   active:$("portfolioActive").checked
  };
- const query=id?db.from("portfolio").update(payload).eq("id",id):db.from("portfolio").insert(payload);
+
+ const query=id
+  ?db.from("portfolio").update(payload).eq("id",id)
+  :db.from("portfolio").insert(payload);
+
  const {error}=await query;
  if(error){toast(error.message);return;}
+
  await logAction(id?"portfolio_updated":"portfolio_created",{title:payload.title});
- clearPortfolioForm();await loadAdminPortfolio();await loadPortfolio();toast("Portfolio saved.");
+ clearPortfolioForm();
+ await loadAdminPortfolio();
+ await loadPortfolio();
+ toast("Portfolio saved.");
 };
+
 function clearPortfolioForm(){
- $("portfolioId").value="";$("portfolioTitle").value="";
- $("portfolioDescription").value="";$("portfolioImage").value="";
+ $("portfolioId").value="";
+ $("portfolioTitle").value="";
+ $("portfolioDescription").value="";
+ $("portfolioImage").value="";
  $("portfolioActive").checked=true;
 }
+
 async function loadAdminPortfolio(){
  const {data,error}=await db.from("portfolio").select("*").order("created_at",{ascending:false});
  if(error){$("portfolioAdminList").textContent=error.message;return;}
+
  $("portfolioAdminList").innerHTML=(data||[]).map(p=>`
  <div class="card"><b>${esc(p.title)}</b> — ${p.active?"Visible":"Hidden"}
  <p>${esc(p.description)}</p>
@@ -983,28 +1037,35 @@ async function loadAdminPortfolio(){
  <button class="danger" onclick="deletePortfolio('${esc(p.id)}')">Delete</button></div>
  `).join("");
 }
+
 async function editPortfolio(id){
  const {data,error}=await db.from("portfolio").select("*").eq("id",id).single();
  if(error||!data){toast(error?.message||"Portfolio item not found");return;}
- $("portfolioId").value=data.id;$("portfolioTitle").value=data.title;
+
+ $("portfolioId").value=data.id;
+ $("portfolioTitle").value=data.title;
  $("portfolioDescription").value=data.description||"";
  $("portfolioImage").value=data.image_url||"";
  $("portfolioActive").checked=!!data.active;
  $("portfolioForm").scrollIntoView({behavior:"smooth"});
 }
+
 async function togglePortfolio(id,active){
  if(!await adminGuard())return;
  const {error}=await db.from("portfolio").update({active}).eq("id",id);
  if(error){toast(error.message);return;}
  await logAction("portfolio_visibility_changed",{id,active});
- await loadAdminPortfolio();await loadPortfolio();
+ await loadAdminPortfolio();
+ await loadPortfolio();
 }
+
 async function deletePortfolio(id){
  if(!await adminGuard()||!confirm("Delete this portfolio item?"))return;
  const {error}=await db.from("portfolio").delete().eq("id",id);
  if(error){toast(error.message);return;}
  await logAction("portfolio_deleted",{id});
- await loadAdminPortfolio();await loadPortfolio();
+ await loadAdminPortfolio();
+ await loadPortfolio();
 }
 
 /* ADMIN MESSAGES */
@@ -1013,9 +1074,11 @@ async function loadMessages(){
   db.from("inquiries").select("*").order("created_at",{ascending:false}),
   db.from("newsletter").select("*").order("created_at",{ascending:false})
  ]);
+
  $("messagesTable").innerHTML=m.error?esc(m.error.message):`
  <table><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>
  ${(m.data||[]).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc(x.message)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
+
  $("newsletterTable").innerHTML=n.error?esc(n.error.message):`
  <table><tr><th>Email</th><th>Date</th></tr>
  ${(n.data||[]).map(x=>`<tr><td>${esc(x.email)}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString():"—"}</td></tr>`).join("")}</table>`;
@@ -1025,6 +1088,7 @@ async function loadMessages(){
 async function loadAdminSettings(){
  const {data,error}=await db.from("site_settings").select("value").eq("key","main").maybeSingle();
  if(error){notice("adminMsg",error.message);return;}
+
  const v=data?.value||{};
  $("settingTitle").value=v.site_title||"Bilal Digital Agency";
  $("settingHero").value=v.hero_title||"";
@@ -1034,8 +1098,11 @@ async function loadAdminSettings(){
  $("settingTheme").value=v.theme||"dark";
  $("settingMaintenance").checked=!!v.maintenance;
 }
+
 $("settingsForm").onsubmit=async e=>{
- e.preventDefault();if(!await adminGuard())return;
+ e.preventDefault();
+ if(!await adminGuard())return;
+
  const value={
   site_title:$("settingTitle").value.trim(),
   hero_title:$("settingHero").value.trim(),
@@ -1045,16 +1112,25 @@ $("settingsForm").onsubmit=async e=>{
   theme:$("settingTheme").value,
   maintenance:$("settingMaintenance").checked
  };
- const {error}=await db.from("site_settings").upsert({key:"main",value,updated_at:new Date().toISOString()});
+
+ const {error}=await db.from("site_settings").upsert({
+  key:"main",
+  value,
+  updated_at:new Date().toISOString()
+ });
+
  if(error){toast(error.message);return;}
+
  await logAction("website_settings_updated",{maintenance:value.maintenance});
- toast("Website settings saved.");await loadSettings();
+ toast("Website settings saved.");
+ await loadSettings();
 };
 
 /* ACTIVITY LOGS */
 async function loadLogs(){
  const {data,error}=await db.from("activity_logs").select("*").order("created_at",{ascending:false}).limit(200);
  if(error){$("logsTable").textContent=error.message;return;}
+
  $("logsTable").innerHTML=`<table><tr><th>Action</th><th>Details</th><th>Date</th></tr>
  ${(data||[]).map(x=>`<tr><td>${esc(x.action)}</td><td>${esc(JSON.stringify(x.details))}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():"—"}</td></tr>`).join("")}</table>`;
 }
@@ -1062,15 +1138,19 @@ async function loadLogs(){
 /* BACKUP AND EXPORT */
 async function backupJSON(){
  if(!await adminGuard())return;
+
  const backup={created_at:new Date().toISOString(),tables:{}};
+
  for(const table of ["profiles","services","orders","payments","inquiries","newsletter","activity_logs","portfolio","site_settings"]){
   const {data,error}=await db.from(table).select("*");
   if(error){toast("Backup stopped at "+table+": "+error.message);return;}
   backup.tables[table]=data||[];
  }
+
  downloadFile("bilal-digital-agency-backup.json",JSON.stringify(backup,null,2),"application/json");
  await logAction("json_backup_downloaded",{});
 }
+
 async function exportTableCSV(table,name){
  if(!await adminGuard())return;
  const {data,error}=await db.from(table).select("*");
@@ -1085,10 +1165,12 @@ function exportPaymentsCSV(){return exportTableCSV("payments","payments")}
 /* ANIMATIONS */
 function activateAnimations(){
  const elements=document.querySelectorAll("main section:not(#services),#portfolioGrid>.card,#about>.card,#contact .card,#newsletter .card");
+
  if(!("IntersectionObserver" in window)){
   elements.forEach(el=>el.classList.add("show"));
   return;
  }
+
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){
@@ -1097,6 +1179,7 @@ function activateAnimations(){
    }
   });
  },{threshold:.08});
+
  elements.forEach(el=>{
   el.classList.add("reveal");
   observer.observe(el);
@@ -1117,10 +1200,13 @@ db.auth.onAuthStateChange((_event,session)=>{
  try{
   await loadSettings();
   await Promise.all([loadServices(),loadPortfolio()]);
+
   const {data,error}=await db.auth.getSession();
   if(error)throw error;
+
   if(data.session?.user)await loggedIn(data.session.user);
   else loggedOut();
+
   activateAnimations();
  }catch(error){
   console.error(error);
