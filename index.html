@@ -50,6 +50,59 @@ h3{margin:5px 0 10px}
 .card:hover{transform:translateY(-5px);border-color:#f5d78e99}
 .hidden{display:none!important}
 .notice{background:#0b111b;border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0;white-space:pre-wrap}
+
+/* PREMIUM PAYMENT BOX */
+.payment-box{
+ background:linear-gradient(145deg,#151e2b,#0d131d);
+ border:1px solid #d6ad5570;
+ border-radius:18px;
+ padding:20px;
+ margin:18px 0;
+ box-shadow:0 8px 25px #0004;
+ color:#f7f2e8;
+}
+.payment-box h3{
+ color:#f5d78e;
+ margin:0 0 15px;
+}
+.payment-box p{
+ color:#f7f2e8;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.payment-box b{
+ color:#f5d78e;
+}
+.payment-box .payment-info{
+ background:#080b12;
+ border:1px solid #d6ad5540;
+ border-radius:10px;
+ padding:12px;
+ margin:10px 0;
+}
+.payment-box .payment-info span{
+ display:block;
+ color:#a6a6a6;
+ font-size:12px;
+ margin-bottom:4px;
+}
+.payment-box .payment-info strong{
+ color:#f5d78e;
+ font-size:16px;
+}
+.payment-box button{
+ background:linear-gradient(135deg,#b78a36,#f5d78e);
+ color:#111;
+ border:0;
+ border-radius:30px;
+ padding:11px 20px;
+ font-weight:800;
+}
+.payment-box .payment-note{
+ color:#aaa;
+ font-size:13px;
+ margin-top:14px;
+}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .tabs button{flex:1;min-width:100px}
 .tablewrap{overflow:auto}
@@ -93,6 +146,8 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
  #publicServices h3{font-size:15px;overflow-wrap:anywhere}
  #publicServices .price{font-size:17px}
  #publicServices p{overflow-wrap:anywhere;font-size:13px}
+ .payment-box{padding:15px}
+ .payment-box .payment-info strong{font-size:14px}
 }
 @media(max-width:350px){#publicServices{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -568,12 +623,24 @@ async function loadMyOrders(){
    <p>Order status: <span class="pill">${esc(o.status)}</span></p>
    <p>${esc(o.details)}</p>
 
-   <div class="notice">
-    <h3 style="color:#f5d78e;margin-top:0">Easypaisa Payment Details</h3>
-    <p>Account Name: <b>${esc(EASYPAISA_NAME)}</b></p>
-    <p>Account Number: <b id="easypaisaNumber">${esc(EASYPAISA_NUMBER)}</b></p>
-    <button type="button" class="secondary" onclick="copyEasypaisa()">Copy Number</button>
-    <p class="muted">Please send the exact order amount to this account and submit your transaction ID and screenshot below.</p>
+   <div class="payment-box">
+    <h3>💳 Easypaisa Payment Details</h3>
+
+    <div class="payment-info">
+     <span>Account Name</span>
+     <strong>${esc(EASYPAISA_NAME)}</strong>
+    </div>
+
+    <div class="payment-info">
+     <span>Account Number</span>
+     <strong>${esc(EASYPAISA_NUMBER)}</strong>
+    </div>
+
+    <button type="button" onclick="copyEasypaisa()">Copy Account Number</button>
+
+    <p class="payment-note">
+     Please send the exact order amount to this account and submit your transaction ID and screenshot below.
+    </p>
    </div>
 
    <h4>Payment Status</h4>
