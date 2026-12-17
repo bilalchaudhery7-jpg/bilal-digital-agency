@@ -7,7 +7,65 @@
 <title>Bilal Digital Agency</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<style>
+<style
+ 
+/* MOBILE PRODUCTS / SERVICES FIX */
+@media screen and (max-width: 700px) {
+
+  #services,
+  #services.reveal,
+  #services.reveal.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    display: block !important;
+  }
+
+  #publicServices {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #publicServices .card,
+  #publicServices .item-card,
+  #publicServices .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #publicServices .item-image {
+    display: block !important;
+    width: 100% !important;
+    height: 125px !important;
+    object-fit: contain !important;
+    background: #ffffff !important;
+    opacity: 1 !important;
+  }
+
+  #publicServices h3,
+  #publicServices p {
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  #publicServices {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 :root{
  --bg:#080b12;
  --card:#111722;
