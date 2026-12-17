@@ -51,7 +51,7 @@ h3{margin:5px 0 10px}
 .hidden{display:none!important}
 .notice{background:#0b111b;border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0;white-space:pre-wrap}
 
-/* PREMIUM PAYMENT BOX */
+/* PAYMENT CARD DESIGN */
 .payment-box{
  background:linear-gradient(145deg,#151e2b,#0d131d);
  border:1px solid #d6ad5570;
@@ -61,18 +61,9 @@ h3{margin:5px 0 10px}
  box-shadow:0 8px 25px #0004;
  color:#f7f2e8;
 }
-.payment-box h3{
- color:#f5d78e;
- margin:0 0 15px;
-}
-.payment-box p{
- color:#f7f2e8;
- margin:10px 0;
- overflow-wrap:anywhere;
-}
-.payment-box b{
- color:#f5d78e;
-}
+.payment-box h3{color:#f5d78e;margin:0 0 15px}
+.payment-box p{color:#f7f2e8;margin:10px 0;overflow-wrap:anywhere}
+.payment-box b{color:#f5d78e}
 .payment-box .payment-info{
  background:#080b12;
  border:1px solid #d6ad5540;
@@ -81,27 +72,31 @@ h3{margin:5px 0 10px}
  margin:10px 0;
 }
 .payment-box .payment-info span{
- display:block;
- color:#a6a6a6;
- font-size:12px;
- margin-bottom:4px;
+ display:block;color:#a6a6a6;font-size:12px;margin-bottom:4px;
 }
-.payment-box .payment-info strong{
- color:#f5d78e;
- font-size:16px;
-}
+.payment-box .payment-info strong{color:#f5d78e;font-size:16px}
 .payment-box button{
  background:linear-gradient(135deg,#b78a36,#f5d78e);
- color:#111;
- border:0;
- border-radius:30px;
- padding:11px 20px;
- font-weight:800;
+ color:#111;border:0;border-radius:30px;padding:11px 20px;font-weight:800;
 }
-.payment-box .payment-note{
- color:#aaa;
- font-size:13px;
- margin-top:14px;
+.payment-box .payment-note{color:#aaa;font-size:13px;margin-top:14px}
+.payment-status{
+ display:inline-block;padding:6px 13px;border-radius:20px;
+ background:#d6ad5526;color:#f5d78e;font-weight:800;font-size:12px;
+}
+.complete-box{
+ background:linear-gradient(145deg,#123c2b,#176b45);
+ border:1px solid #35d18a;
+ color:#fff;padding:24px;border-radius:18px;
+ text-align:center;margin:15px 0;
+ box-shadow:0 8px 25px #0004;
+}
+.complete-box h2{color:#75f0ae;margin:0 0 8px}
+.complete-box p{color:#fff;margin:5px 0}
+.payment-thumb{
+ width:105px;height:85px;object-fit:cover;
+ border-radius:9px;border:1px solid #d6ad55;
+ cursor:pointer;background:#080b12;display:block;
 }
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
 .tabs button{flex:1;min-width:100px}
@@ -606,58 +601,90 @@ function userTab(tab){
 /* CUSTOMER PAYMENT DETAILS */
 async function loadMyOrders(){
  if(!currentUser)return;
- const {data,error}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+
+ const {data,error}=await db.from("orders")
+  .select("*").eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+
  if(error){$("myOrders").textContent=error.message;return;}
  if(!data?.length){$("myOrders").innerHTML="<p>No orders yet.</p>";return;}
 
  const results=await Promise.all(data.map(o=>
-  db.from("payments").select("transaction_id,status,admin_note,created_at")
-  .eq("order_id",o.id).order("created_at",{ascending:false})
+  db.from("payments")
+   .select("transaction_id,status,admin_note,created_at")
+   .eq("order_id",o.id)
+   .order("created_at",{ascending:false})
  ));
 
  $("myOrders").innerHTML=data.map((o,i)=>{
   const payments=results[i].data||[];
-  return `<div class="card">
-   <h3>${esc(o.package_name)}</h3>
-   <p class="price">${money(o.amount)}</p>
-   <p>Order status: <span class="pill">${esc(o.status)}</span></p>
-   <p>${esc(o.details)}</p>
 
-   <div class="payment-box">
-    <h3>💳 Easypaisa Payment Details</h3>
+  /* APPROVED PAYMENT + COMPLETED ORDER */
+  const paymentApproved=payments.some(p=>p.status==="approved");
+  const orderCompleted=String(o.status).toLowerCase()==="completed";
 
-    <div class="payment-info">
-     <span>Account Name</span>
-     <strong>${esc(EASYPAISA_NAME)}</strong>
+  if(paymentApproved&&orderCompleted){
+   return `
+    <div class="complete-box">
+     <h2>✓ ORDER COMPLETE</h2>
+     <h3>${esc(o.package_name)}</h3>
+     <p>Your payment has been approved.</p>
+     <p>Your order has been successfully completed.</p>
+    </div>
+   `;
+  }
+
+  return `
+   <div class="card">
+    <h3>${esc(o.package_name)}</h3>
+    <p class="price">${money(o.amount)}</p>
+    <p>Order status: <span class="pill">${esc(o.status)}</span></p>
+    <p>${esc(o.details)}</p>
+
+    <div class="payment-box">
+     <h3>💳 Easypaisa Payment Details</h3>
+
+     <div class="payment-info">
+      <span>Account Name</span>
+      <strong>${esc(EASYPAISA_NAME)}</strong>
+     </div>
+
+     <div class="payment-info">
+      <span>Account Number</span>
+      <strong>${esc(EASYPAISA_NUMBER)}</strong>
+     </div>
+
+     <div class="payment-info">
+      <span>Order Amount</span>
+      <strong>${money(o.amount)}</strong>
+     </div>
+
+     <button type="button" onclick="copyEasypaisa()">Copy Account Number</button>
+
+     <p class="payment-note">
+      Please send the exact order amount to this account and submit your transaction ID and screenshot below.
+     </p>
     </div>
 
-    <div class="payment-info">
-     <span>Account Number</span>
-     <strong>${esc(EASYPAISA_NUMBER)}</strong>
-    </div>
+    <h4>Payment Status</h4>
+    ${payments.length?payments.map(p=>`
+     <div class="notice">
+      <b>Payment <span class="payment-status">${esc(p.status)}</span></b>
+      <p>Transaction ID: ${esc(p.transaction_id)}</p>
+      ${p.admin_note?`<p>Admin note: ${esc(p.admin_note)}</p>`:""}
+     </div>
+    `).join(""):`<p class="muted">No payment submitted yet.</p>`}
 
-    <button type="button" onclick="copyEasypaisa()">Copy Account Number</button>
-
-    <p class="payment-note">
-     Please send the exact order amount to this account and submit your transaction ID and screenshot below.
-    </p>
+    ${o.status!=="completed"&&o.status!=="cancelled"?`
+     <form onsubmit="submitPayment(event,'${esc(o.id)}',${Number(o.amount)})">
+      <label>Transaction ID</label>
+      <input name="tx" required maxlength="100">
+      <label>Payment screenshot (JPG/PNG/WEBP, max 5 MB)</label>
+      <input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <button>Submit Payment Proof</button>
+     </form>`:""}
    </div>
-
-   <h4>Payment Status</h4>
-   ${payments.map(p=>`<div class="notice">
-    <b>Payment ${esc(p.status)}</b>
-    <p>Transaction ID: ${esc(p.transaction_id)}</p>
-    ${p.admin_note?`<p>Admin note: ${esc(p.admin_note)}</p>`:""}
-   </div>`).join("")}
-
-   ${o.status!=="completed"&&o.status!=="cancelled"?`
-    <form onsubmit="submitPayment(event,'${esc(o.id)}',${Number(o.amount)})">
-     <label>Transaction ID</label><input name="tx" required maxlength="100">
-     <label>Payment screenshot (JPG/PNG/WEBP, max 5 MB)</label>
-     <input name="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
-     <button>Submit Payment Proof</button>
-    </form>`:""}
-  </div>`;
+  `;
  }).join("");
 }
 
@@ -675,27 +702,48 @@ async function submitPayment(e,orderId,amount){
  const f=e.currentTarget;
  const file=f.elements.proof.files[0];
  const tx=f.elements.tx.value.trim();
+
  if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
   toast("Select JPG, PNG or WEBP under 5 MB.");return;
  }
+
  const extension=file.name.split(".").pop().replace(/[^a-z0-9]/gi,"");
  const path=`${currentUser.id}/${orderId}/${crypto.randomUUID()}.${extension}`;
- const upload=await db.storage.from(PAYMENT_BUCKET).upload(path,file,{upsert:false,contentType:file.type});
- if(upload.error){toast("Upload failed: "+upload.error.message);return;}
- const result=await db.from("payments").insert({
-  order_id:orderId,user_id:currentUser.id,amount,currency:"PKR",
-  transaction_id:tx,proof_path:path,status:"pending"
+
+ const upload=await db.storage.from(PAYMENT_BUCKET).upload(path,file,{
+  upsert:false,contentType:file.type
  });
+
+ if(upload.error){toast("Upload failed: "+upload.error.message);return;}
+
+ const result=await db.from("payments").insert({
+  order_id:orderId,
+  user_id:currentUser.id,
+  amount,
+  currency:"PKR",
+  transaction_id:tx,
+  proof_path:path,
+  status:"pending"
+ });
+
  if(result.error){toast("Payment record failed: "+result.error.message);return;}
+
  toast("Payment proof submitted for admin verification.");
  await loadMyOrders();
 }
 
 /* ADMIN SECURITY AND ACTIVITY */
 async function adminGuard(){
- if(!currentUser||!adminVerified){$("adminPanel").classList.add("hidden");return false;}
+ if(!currentUser||!adminVerified){
+  $("adminPanel").classList.add("hidden");
+  return false;
+ }
  const stillAdmin=await verifyAdmin();
- if(!stillAdmin){adminVerified=false;$("adminPanel").classList.add("hidden");return false;}
+ if(!stillAdmin){
+  adminVerified=false;
+  $("adminPanel").classList.add("hidden");
+  return false;
+ }
  return true;
 }
 async function logAction(action,details={}){
@@ -772,30 +820,75 @@ async function updateOrder(id){
  const {error}=await db.from("orders").update({status}).eq("id",id);
  if(error){toast(error.message);return;}
  await logAction("order_status_updated",{order_id:id,status});
- toast("Order status updated.");await loadOrders();
+ toast("Order status updated.");
+ await loadOrders();
 }
 
-/* ADMIN PAYMENTS */
+/* ADMIN PAYMENTS - IMAGE SCREENSHOT */
 async function loadPayments(){
  const {data,error}=await db.from("payments").select("*").order("created_at",{ascending:false});
  if(error){$("paymentsTable").textContent=error.message;return;}
+
  let rows=[];
+
  for(const p of data||[]){
-  const signed=await db.storage.from(PAYMENT_BUCKET).createSignedUrl(p.proof_path,180);
-  const proof=signed.data?.signedUrl?`<a href="${esc(signed.data.signedUrl)}" target="_blank" rel="noopener">View screenshot</a>`:"Screenshot unavailable";
-  rows.push(`<tr><td>${esc(p.id)}</td><td>${esc(p.user_id)}</td><td>${esc(p.transaction_id)}</td><td>${money(p.amount)}</td><td>${esc(p.status)}</td><td>${proof}</td>
-  <td>${p.status==="pending"?`<button onclick="reviewPayment('${esc(p.id)}','approved')">Confirm</button><button class="danger" onclick="reviewPayment('${esc(p.id)}','rejected')">Reject</button>`:"Reviewed"}</td></tr>`);
+  let proof="Screenshot unavailable";
+
+  if(p.proof_path){
+   const signed=await db.storage.from(PAYMENT_BUCKET).createSignedUrl(p.proof_path,1800);
+
+   if(signed.data?.signedUrl){
+    const imageUrl=esc(signed.data.signedUrl);
+    proof=`
+     <a href="${imageUrl}" target="_blank" rel="noopener" title="Open full screenshot">
+      <img class="payment-thumb" src="${imageUrl}" alt="Payment screenshot" loading="lazy">
+     </a>
+    `;
+   }
+  }
+
+  rows.push(`
+   <tr>
+    <td>${esc(p.id)}</td>
+    <td>${esc(p.user_id)}</td>
+    <td>${esc(p.transaction_id)}</td>
+    <td>${money(p.amount)}</td>
+    <td><span class="payment-status">${esc(p.status)}</span></td>
+    <td>${proof}</td>
+    <td>
+     ${p.status==="pending"
+      ?`<button onclick="reviewPayment('${esc(p.id)}','approved')">Confirm</button>
+        <button class="danger" onclick="reviewPayment('${esc(p.id)}','rejected')">Reject</button>`
+      :"Reviewed"}
+    </td>
+   </tr>
+  `);
  }
- $("paymentsTable").innerHTML=`<table><tr><th>Payment</th><th>Customer</th><th>Transaction ID</th><th>Amount</th><th>Status</th><th>Proof</th><th>Action</th></tr>${rows.join("")}</table>`;
+
+ $("paymentsTable").innerHTML=`
+  <table>
+   <tr>
+    <th>Payment</th><th>Customer</th><th>Transaction ID</th>
+    <th>Amount</th><th>Status</th><th>Screenshot</th><th>Action</th>
+   </tr>
+   ${rows.join("")}
+  </table>
+ `;
 }
+
 async function reviewPayment(id,status){
  if(!await adminGuard())return;
  const note=prompt("Admin note (optional):")||"";
- const {error}=await db.from("payments").update({status,admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id);
+ const {error}=await db.from("payments").update({
+  status,admin_note:note,reviewed_at:new Date().toISOString()
+ }).eq("id",id);
+
  if(error){toast(error.message);return;}
+
  await logAction("payment_"+status,{payment_id:id});
  toast(status==="approved"?"Payment confirmed.":"Payment rejected.");
- await loadPayments();await loadStats();
+ await loadPayments();
+ await loadStats();
 }
 
 /* ADMIN SERVICES */
