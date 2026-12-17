@@ -10,69 +10,34 @@
 
 <style>
 :root{
- --bg:#080b12;
- --card:#111722;
- --ink:#f7f2e8;
- --muted:#a6a6a6;
- --line:#29303b;
- --brand:#d6ad55;
- --gold:#f5d78e;
+ --bg:#080b12;--card:#111722;--ink:#f7f2e8;
+ --muted:#a6a6a6;--line:#29303b;--brand:#d6ad55;--gold:#f5d78e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;font:16px/1.6 Arial,sans-serif;
- background:var(--bg);color:var(--ink);overflow-x:hidden;
-}
+body{margin:0;font:16px/1.6 Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-header{
- position:sticky;top:0;z-index:100;
- background:rgba(8,11,18,.96);
- backdrop-filter:blur(16px);
- border-bottom:1px solid rgba(214,173,85,.25);
-}
+header{position:sticky;top:0;z-index:100;background:rgba(8,11,18,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(214,173,85,.25)}
 nav,.wrap{max-width:1150px;margin:auto;padding:15px 20px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{font-size:22px;font-weight:900;color:var(--gold)}
 .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
 .links a:hover{color:var(--gold)}
-button,.btn{
- border:0;border-radius:30px;padding:12px 20px;
- background:linear-gradient(135deg,#b78a36,#f5d78e);
- color:#111;font-weight:800;cursor:pointer;display:inline-block;
- transition:.25s;
-}
+button,.btn{border:0;border-radius:30px;padding:12px 20px;background:linear-gradient(135deg,#b78a36,#f5d78e);color:#111;font-weight:800;cursor:pointer;display:inline-block;transition:.25s}
 button:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #d6ad5540}
 button:disabled{opacity:.5;cursor:wait}
 .secondary{background:#252c38;color:white}
 .danger{background:#b42318;color:white}
-input,textarea,select{
- width:100%;padding:11px;border:1px solid #303b4b;border-radius:8px;
- background:#0b111b;color:white;font:inherit;margin:5px 0 12px;
-}
+input,textarea,select{width:100%;padding:11px;border:1px solid #303b4b;border-radius:8px;background:#0b111b;color:white;font:inherit;margin:5px 0 12px}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
 textarea{min-height:90px}
 label{font-size:13px;font-weight:700}
-.hero{
- position:relative;overflow:hidden;min-height:490px;
- display:flex;align-items:center;padding:85px 20px;color:white;
- background:radial-gradient(circle at 80% 20%,#d6ad5538,transparent 30%),
- linear-gradient(120deg,#080b12,#172238,#080b12);
-}
-.hero:before,.hero:after{
- content:"";position:absolute;width:300px;height:300px;
- border:1px solid #f5d78e40;border-radius:50%;
- animation:floatCircle 9s ease-in-out infinite;
-}
+.hero{position:relative;overflow:hidden;min-height:490px;display:flex;align-items:center;padding:85px 20px;color:white;background:radial-gradient(circle at 80% 20%,#d6ad5538,transparent 30%),linear-gradient(120deg,#080b12,#172238,#080b12)}
+.hero:before,.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #f5d78e40;border-radius:50%;animation:floatCircle 9s ease-in-out infinite}
 .hero:before{right:8%;top:5%}
 .hero:after{right:20%;bottom:-180px}
 .hero>div{max-width:1100px;width:100%;margin:auto;position:relative;z-index:1}
-.hero h1{
- font-size:clamp(35px,6vw,60px);line-height:1.1;
- background:linear-gradient(90deg,#fff,#f5d78e,#c18c32);
- background-clip:text;-webkit-background-clip:text;color:transparent;
- animation:heroText 1s ease both;
-}
+.hero h1{font-size:clamp(35px,6vw,60px);line-height:1.1;background:linear-gradient(90deg,#fff,#f5d78e,#c18c32);background-clip:text;-webkit-background-clip:text;color:transparent;animation:heroText 1s ease both}
 .hero p{font-size:18px;max-width:650px}
 .hero .btn{margin:8px 8px 0 0}
 .wrap{padding-top:45px;padding-bottom:45px;scroll-margin-top:90px}
@@ -81,11 +46,7 @@ h3{margin:5px 0 10px}
 .sub,.muted{color:var(--muted)}
 .center{text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{
- background:linear-gradient(145deg,#151e2b,#0d131d);
- border:1px solid #d6ad5530;border-radius:18px;padding:20px;margin:10px 0;
- box-shadow:0 8px 25px #0003;transition:.3s;
-}
+.card{background:linear-gradient(145deg,#151e2b,#0d131d);border:1px solid #d6ad5530;border-radius:18px;padding:20px;margin:10px 0;box-shadow:0 8px 25px #0003;transition:.3s}
 .card:hover{transform:translateY(-5px);border-color:#f5d78e99}
 .hidden{display:none!important}
 .notice{background:#0b111b;border:1px solid var(--line);padding:12px;border-radius:9px;margin:10px 0;white-space:pre-wrap}
@@ -101,27 +62,13 @@ th{color:var(--gold)}
 footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-top:1px solid #d6ad5540}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1;min-width:0}
-.toast{
- position:fixed;bottom:15px;right:15px;background:#171f2c;color:white;
- border:1px solid var(--gold);padding:14px;border-radius:10px;
- z-index:200;max-width:min(350px,calc(100vw - 30px));
-}
-.item-image{
- display:block;width:100%;height:190px;object-fit:contain;
- background:#fff;border-radius:10px;margin:10px 0;
-}
+.toast{position:fixed;bottom:15px;right:15px;background:#171f2c;color:white;border:1px solid var(--gold);padding:14px;border-radius:10px;z-index:200;max-width:min(350px,calc(100vw - 30px))}
+.item-image{display:block;width:100%;height:190px;object-fit:contain;background:#fff;border-radius:10px;margin:10px 0}
 .item-card{overflow:hidden;min-width:0}
 .reveal{opacity:0;transform:translateY(25px);transition:.6s}
 .reveal.show{opacity:1;transform:translateY(0)}
-#loader{
- position:fixed;inset:0;background:#080b12;z-index:9999;
- display:flex;align-items:center;justify-content:center;flex-direction:column;
- transition:opacity .5s;
-}
-.loader-ring{
- width:55px;height:55px;border:4px solid #303b4b;
- border-top-color:#f5d78e;border-radius:50%;animation:spin 1s linear infinite;
-}
+#loader{position:fixed;inset:0;background:#080b12;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .5s}
+.loader-ring{width:55px;height:55px;border:4px solid #303b4b;border-top-color:#f5d78e;border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes floatCircle{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
 @keyframes heroText{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
@@ -139,36 +86,16 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
  .hero{padding:55px 18px;min-height:420px}
  .hero h1{font-size:38px}
  .card:hover{transform:none}
- /* FIX: Services cards must never stay hidden on mobile */
- #services,#publicServices,#publicServices .card,
- #publicServices .reveal{
-  opacity:1!important;visibility:visible!important;
-  transform:none!important;
-  content-visibility:visible!important;
- }
- #publicServices{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:12px!important;width:100%!important;
- }
- #publicServices .card{
-  display:block!important;min-width:0!important;
-  width:100%!important;margin:0!important;padding:12px!important;
- }
- #publicServices .item-image{
-  height:125px!important;object-fit:contain!important;
-  background:#fff!important;
- }
+ #services,#publicServices,#publicServices .card,#publicServices .reveal{opacity:1!important;visibility:visible!important;transform:none!important;content-visibility:visible!important}
+ #publicServices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important}
+ #publicServices .card{display:block!important;min-width:0!important;width:100%!important;margin:0!important;padding:12px!important}
+ #publicServices .item-image{height:125px!important;object-fit:contain!important;background:#fff!important}
  #publicServices h3{font-size:15px;overflow-wrap:anywhere}
  #publicServices .price{font-size:17px}
  #publicServices p{overflow-wrap:anywhere;font-size:13px}
 }
-@media(max-width:350px){
- #publicServices{grid-template-columns:1fr!important}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
+@media(max-width:350px){#publicServices{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 
@@ -210,9 +137,7 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
 <section class="wrap" id="services">
 <h2 class="center">Our Services</h2>
 <p class="center muted">Explore our services, view images and check prices.</p>
-<div id="publicServices" class="grid">
- <p class="muted">Loading services...</p>
-</div>
+<div id="publicServices" class="grid"><p class="muted">Loading services...</p></div>
 </section>
 
 <section class="wrap" id="portfolio">
@@ -373,9 +298,6 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
 </footer>
 <div id="toast" class="toast hidden"></div>
 
-<!-- PART 2 CODE STARTS HERE: paste the next part below this line -->
-</body>
-</html>
 <script>
 "use strict";
 
@@ -383,6 +305,9 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px;border-to
 const SUPABASE_URL="https://ehmjjlhjxodutsxmdoxn.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_qx4z8uHML9neNeXmaYG4VA_MYApNjM8";
 const PAYMENT_BUCKET="payment-proofs";
+
+/* EASYPAISA DETAILS */
+const EASYPAISA_NAME="M. Bilal Asghar";
 const EASYPAISA_NUMBER="03492617599";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
@@ -525,15 +450,13 @@ async function loadSettings(){
  }
 }
 
-/* SERVICES - MOBILE BLACK SCREEN FIX */
+/* SERVICES */
 async function loadServices(){
  const container=$("publicServices");
  container.innerHTML='<p class="muted">Loading services...</p>';
 
  const {data,error}=await db.from("services")
-  .select("*")
-  .eq("active",true)
-  .order("created_at",{ascending:false});
+  .select("*").eq("active",true).order("created_at",{ascending:false});
 
  if(error){
   console.error("Services error:",error);
@@ -544,7 +467,6 @@ async function loadServices(){
  }
 
  services=data||[];
-
  if(!services.length){
   container.innerHTML="<p class='muted'>No services available yet.</p>";
   $("orderService").innerHTML="";
@@ -625,6 +547,8 @@ function userTab(tab){
  });
  if(tab==="orders")loadMyOrders();
 }
+
+/* CUSTOMER PAYMENT DETAILS */
 async function loadMyOrders(){
  if(!currentUser)return;
  const {data,error}=await db.from("orders").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
@@ -635,6 +559,7 @@ async function loadMyOrders(){
   db.from("payments").select("transaction_id,status,admin_note,created_at")
   .eq("order_id",o.id).order("created_at",{ascending:false})
  ));
+
  $("myOrders").innerHTML=data.map((o,i)=>{
   const payments=results[i].data||[];
   return `<div class="card">
@@ -642,14 +567,22 @@ async function loadMyOrders(){
    <p class="price">${money(o.amount)}</p>
    <p>Order status: <span class="pill">${esc(o.status)}</span></p>
    <p>${esc(o.details)}</p>
-   <h4>Payment</h4>
-   <p>Send exact amount to Easypaisa: <b>${EASYPAISA_NUMBER}</b></p>
-   <p class="muted">Verify account title in your app before sending.</p>
+
+   <div class="notice">
+    <h3 style="color:#f5d78e;margin-top:0">Easypaisa Payment Details</h3>
+    <p>Account Name: <b>${esc(EASYPAISA_NAME)}</b></p>
+    <p>Account Number: <b id="easypaisaNumber">${esc(EASYPAISA_NUMBER)}</b></p>
+    <button type="button" class="secondary" onclick="copyEasypaisa()">Copy Number</button>
+    <p class="muted">Please send the exact order amount to this account and submit your transaction ID and screenshot below.</p>
+   </div>
+
+   <h4>Payment Status</h4>
    ${payments.map(p=>`<div class="notice">
     <b>Payment ${esc(p.status)}</b>
     <p>Transaction ID: ${esc(p.transaction_id)}</p>
     ${p.admin_note?`<p>Admin note: ${esc(p.admin_note)}</p>`:""}
    </div>`).join("")}
+
    ${o.status!=="completed"&&o.status!=="cancelled"?`
     <form onsubmit="submitPayment(event,'${esc(o.id)}',${Number(o.amount)})">
      <label>Transaction ID</label><input name="tx" required maxlength="100">
@@ -660,6 +593,16 @@ async function loadMyOrders(){
   </div>`;
  }).join("");
 }
+
+async function copyEasypaisa(){
+ try{
+  await navigator.clipboard.writeText(EASYPAISA_NUMBER);
+  toast("Easypaisa number copied.");
+ }catch(error){
+  toast("Copy not available. Please copy the number manually: "+EASYPAISA_NUMBER);
+ }
+}
+
 async function submitPayment(e,orderId,amount){
  e.preventDefault();
  const f=e.currentTarget;
@@ -979,7 +922,7 @@ function exportOrdersCSV(){return exportTableCSV("orders","orders")}
 function exportUsersCSV(){return exportTableCSV("profiles","users")}
 function exportPaymentsCSV(){return exportTableCSV("payments","payments")}
 
-/* ANIMATIONS - Do not hide Services cards */
+/* ANIMATIONS */
 function activateAnimations(){
  const elements=document.querySelectorAll("main section:not(#services),#portfolioGrid>.card,#about>.card,#contact .card,#newsletter .card");
  if(!("IntersectionObserver" in window)){
@@ -1036,4 +979,3 @@ setInterval(()=>{
 </script>
 </body>
 </html>
-
