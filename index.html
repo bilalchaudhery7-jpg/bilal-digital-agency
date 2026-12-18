@@ -334,6 +334,86 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 </form>
 <div id="portfolioAdminList"></div>
 </div>
+ <!-- MANAGE CATEGORIES -->
+<div id="adminCategories" class="hidden">
+  <div class="card">
+    <h2>Manage Categories</h2>
+    <p>Add and manage your store categories.</p>
+
+    <form id="categoryForm">
+      <input type="hidden" id="categoryId">
+
+      <label>Category Name</label>
+      <input id="categoryName" type="text" placeholder="e.g. Electronics" required>
+
+      <label>Category Image URL</label>
+      <input id="categoryImage" type="url" placeholder="Image URL">
+
+      <label>Parent Category</label>
+      <select id="categoryParent">
+        <option value="">Main Category</option>
+      </select>
+
+      <label>Sort Order</label>
+      <input id="categorySort" type="number" value="0">
+
+      <label>
+        <input id="categoryActive" type="checkbox" checked>
+        Active
+      </label>
+
+      <button type="submit">Save Category</button>
+      <button type="button" class="secondary" onclick="clearCategoryForm()">Clear</button>
+    </form>
+
+    <div id="categoriesAdminList"></div>
+  </div>
+</div>
+
+<!-- MANAGE PRODUCTS -->
+<div id="adminProducts" class="hidden">
+  <div class="card">
+    <h2>Manage Products</h2>
+    <p>Add and manage your store products.</p>
+
+    <form id="productForm">
+      <input type="hidden" id="productId">
+
+      <label>Product Name</label>
+      <input id="productName" type="text" required>
+
+      <label>Category</label>
+      <select id="productCategory" required>
+        <option value="">Select Category</option>
+      </select>
+
+      <label>Description</label>
+      <textarea id="productDescription"></textarea>
+
+      <label>Brand</label>
+      <input id="productBrand" type="text">
+
+      <label>Price (PKR)</label>
+      <input id="productPrice" type="number" min="0" step="0.01" required>
+
+      <label>Stock</label>
+      <input id="productStock" type="number" min="0" value="0">
+
+      <label>Product Image URL</label>
+      <input id="productImage" type="url" placeholder="Image URL">
+
+      <label>
+        <input id="productActive" type="checkbox" checked>
+        Active
+      </label>
+
+      <button type="submit">Save Product</button>
+      <button type="button" class="secondary" onclick="clearProductForm()">Clear</button>
+    </form>
+
+    <div id="productsAdminList"></div>
+  </div>
+</div>
 
 <div id="adminMessages" class="hidden">
 <h3>Send Direct Message to Customer</h3>
