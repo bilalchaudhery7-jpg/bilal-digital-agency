@@ -1,5 +1,10 @@
+
 {
   "appId": "com.bilal.digitalagency",
   "appName": "Bilal Digital Agency",
-  "webDir": "dist"
+  "webDir": "dist",
+  "server": {
+    "url": "https://bilalchaudhery7-jpg.github.io/bilal-digital-agency/",
+    "cleartext": false
+  }
 }
