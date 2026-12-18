@@ -265,6 +265,8 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 <button onclick="adminTab('payments')">Payments</button>
 <button onclick="adminTab('services')">Services & Pricing</button>
 <button onclick="adminTab('portfolio')">Portfolio</button>
+ <button onclick="adminTab('categories')">Manage Categories</button>
+<button onclick="adminTab('products')">Manage Products</button>
 <button onclick="adminTab('messages')">Messages</button>
 <button onclick="adminTab('reviews')">Reviews</button>
 <button onclick="adminTab('announcements')">Announcements</button>
@@ -911,7 +913,8 @@ const adminTabIds={
  overview:"adminOverview",users:"adminUsers",orders:"adminOrders",
  payments:"adminPayments",services:"adminServices",portfolio:"adminPortfolio",
  messages:"adminMessages",reviews:"adminReviews",announcements:"adminAnnouncements",
- settings:"adminSettings",logs:"adminLogs",backup:"adminBackup"
+ settings:"adminSettings",logs:"adminLogs",backup:"adminBackup",
+ categories:"adminCategories",products:"adminProducts"
 };
 
 async function adminTab(tab){
@@ -923,6 +926,8 @@ async function adminTab(tab){
   payments:loadAdminPayments,services:loadAdminServices,portfolio:loadAdminPortfolio,
   messages:loadAdminMessages,reviews:loadAdminReviews,
   announcements:loadAdminAnnouncements,settings:loadSettings,logs:loadLogs
+  categories:loadAdminCategories,
+products:loadAdminProducts,
  };
  if(loaders[tab])await loaders[tab]();
 }
