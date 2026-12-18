@@ -1198,37 +1198,11 @@ $("serviceImageFile").addEventListener("change",()=>{
       <button class="secondary" onclick="deleteCategory('${c.id}')">Delete</button>
     </div>
   `).join("");
-}
- function clearCategoryForm(){
+function clearCategoryForm(){
   $("categoryForm").reset();
   $("categoryId").value="";
   $("categorySort").value=0;
   $("categoryActive").checked=true;
-}
- async function saveCategory(e){
-  e.preventDefault();
-
-  const id=$("categoryId").value;
-  const name=$("categoryName").value.trim();
-
-  const payload={
-    name,
-    slug:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
-    image_url:$("categoryImage").value.trim()||null,
-    parent_id:$("categoryParent").value||null,
-    sort_order:Number($("categorySort").value)||0,
-    active:$("categoryActive").checked
-  };
-
-  const {error}=await (id
-    ? db.from("categories").update(payload).eq("id",id)
-    : db.from("categories").insert(payload));
-
-  if(error)return toast(error.message);
-
-  toast("Category saved!");
-  clearCategoryForm();
-  await loadAdminCategories();
 }
 
 function editCategory(id){
@@ -1241,18 +1215,6 @@ function editCategory(id){
   $("categoryParent").value=c.parent_id||"";
   $("categorySort").value=c.sort_order||0;
   $("categoryActive").checked=!!c.active;
-}
-
-function editCategory(id){
-  const c=categoriesCache.find(x=>x.id===id);
-  if(!c)return;
-
-  $("categoryId").value=c.id;
-  $("categoryName").value=c.name;
-  $("categoryImage").value=c.image_url||"";
-  $("categoryParent").value=c.parent_id||"";
-  $("categorySort").value=c.sort_order||0;
-  $("categoryActive").checked=c.active;
 
   $("categoryForm").scrollIntoView({behavior:"smooth"});
 }
@@ -1265,51 +1227,18 @@ async function deleteCategory(id){
   if(error)return toast(error.message);
 
   toast("Category deleted");
-  loadAdminCategories();
- async function saveCategory(e){
-  e.preventDefault();
-
-  const id=$("categoryId").value;
-
-  const payload={
-    name:$("categoryName").value.trim(),
-    slug:$("categoryName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-"),
-    image_url:$("categoryImage").value.trim()||null,
-    parent_id:$("categoryParent").value||null,
-    sort_order:Number($("categorySort").value)||0,
-    active:$("categoryActive").checked
-  };
-
-  const query=id
-    ? db.from("categories").update(payload).eq("id",id)
-    : db.from("categories").insert(payload);
-
-  const {error}=await query;
-
-  if(error){
-    console.error(error);
-    return toast(error.message);
-  }
-
-  toast("Category saved successfully!");
-  clearCategoryForm();
   await loadAdminCategories();
-}
 }
 
 $("categoryForm").addEventListener("submit",async e=>{
   e.preventDefault();
 
   const id=$("categoryId").value;
-
   const name=$("categoryName").value.trim();
-  const slug=name.toLowerCase()
-    .replace(/[^a-z0-9]+/g,"-")
-    .replace(/^-|-$/g,"");
 
   const record={
     name,
-    slug,
+    slug:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
     image_url:$("categoryImage").value.trim()||null,
     parent_id:$("categoryParent").value||null,
     sort_order:Number($("categorySort").value)||0,
@@ -1326,12 +1255,8 @@ $("categoryForm").addEventListener("submit",async e=>{
 
   toast("Category saved successfully");
   clearCategoryForm();
-  loadAdminCategories();
-});
- async function loadAdminProducts(){
   await loadAdminCategories();
-  const {data,error}=await db.from("products")
-    .select("*,categories(name)")
+});
     .order("created_at",{ascending:false});
 
   if(error){
