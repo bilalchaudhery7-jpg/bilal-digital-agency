@@ -1204,6 +1204,43 @@ $("serviceImageFile").addEventListener("change",()=>{
   $("categorySort").value=0;
   $("categoryActive").checked=true;
 }
+ async function saveCategory(e){
+  e.preventDefault();
+
+  const id=$("categoryId").value;
+  const name=$("categoryName").value.trim();
+
+  const payload={
+    name,
+    slug:name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),
+    image_url:$("categoryImage").value.trim()||null,
+    parent_id:$("categoryParent").value||null,
+    sort_order:Number($("categorySort").value)||0,
+    active:$("categoryActive").checked
+  };
+
+  const {error}=await (id
+    ? db.from("categories").update(payload).eq("id",id)
+    : db.from("categories").insert(payload));
+
+  if(error)return toast(error.message);
+
+  toast("Category saved!");
+  clearCategoryForm();
+  await loadAdminCategories();
+}
+
+function editCategory(id){
+  const c=categoriesCache.find(x=>x.id===id);
+  if(!c)return;
+
+  $("categoryId").value=c.id;
+  $("categoryName").value=c.name||"";
+  $("categoryImage").value=c.image_url||"";
+  $("categoryParent").value=c.parent_id||"";
+  $("categorySort").value=c.sort_order||0;
+  $("categoryActive").checked=!!c.active;
+}
 
 function editCategory(id){
   const c=categoriesCache.find(x=>x.id===id);
