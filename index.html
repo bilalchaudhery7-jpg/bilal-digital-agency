@@ -1228,6 +1228,35 @@ async function deleteCategory(id){
 
   toast("Category deleted");
   loadAdminCategories();
+ async function saveCategory(e){
+  e.preventDefault();
+
+  const id=$("categoryId").value;
+
+  const payload={
+    name:$("categoryName").value.trim(),
+    slug:$("categoryName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+    image_url:$("categoryImage").value.trim()||null,
+    parent_id:$("categoryParent").value||null,
+    sort_order:Number($("categorySort").value)||0,
+    active:$("categoryActive").checked
+  };
+
+  const query=id
+    ? db.from("categories").update(payload).eq("id",id)
+    : db.from("categories").insert(payload);
+
+  const {error}=await query;
+
+  if(error){
+    console.error(error);
+    return toast(error.message);
+  }
+
+  toast("Category saved successfully!");
+  clearCategoryForm();
+  await loadAdminCategories();
+}
 }
 
 $("categoryForm").addEventListener("submit",async e=>{
