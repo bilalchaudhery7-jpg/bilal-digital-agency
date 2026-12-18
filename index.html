@@ -1870,7 +1870,10 @@ async function initializeWebsite(){
  await applySettings();
  await loadServices();
  await loadPortfolio();
- await loadPublicContent();
+  await loadPublicContent();
+ await loadPublicCategories();
+ await loadPublicProducts();
+
  const {data}=await db.auth.getSession();
  if(data?.session?.user)await handleLogin(data.session.user);
 }
