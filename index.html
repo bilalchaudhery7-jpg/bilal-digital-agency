@@ -997,30 +997,32 @@ const adminTabIds={
 };
 
 async function adminTab(tab){
- if(!isAdmin)return toast("Admin access required.");
  async function adminTab(tab){
- if(!isAdmin)return toast("Admin access required.");
- Object.values(adminTabIds).forEach(id=>$(id)?.classList.add("hidden"));
- $(adminTabIds[tab])?.classList.remove("hidden");
+  if(!isAdmin)return toast("Admin access required.");
 
- const loaders={
-  overview:loadAdminStats,
-  users:loadAdminUsers,
-  orders:loadAdminOrders,
-  payments:loadAdminPayments,
-  services:loadAdminServices,
-  portfolio:loadAdminPortfolio,
-  messages:loadAdminMessages,
-  reviews:loadAdminReviews,
-  announcements:loadAdminAnnouncements,
-  settings:loadSettings,
-  logs:loadLogs,
-  categories:loadAdminCategories,
-  products:loadAdminProducts
- };
+  Object.values(adminTabIds).forEach(id=>{
+    $(id)?.classList.add("hidden");
+  });
 
- if(loaders[tab]) await loaders[tab]();
-}
+  $(adminTabIds[tab])?.classList.remove("hidden");
+
+  const loaders={
+    overview:loadAdminStats,
+    users:loadAdminUsers,
+    orders:loadAdminOrders,
+    payments:loadAdminPayments,
+    services:loadAdminServices,
+    portfolio:loadAdminPortfolio,
+    messages:loadAdminMessages,
+    reviews:loadAdminReviews,
+    announcements:loadAdminAnnouncements,
+    settings:loadSettings,
+    logs:loadLogs,
+    categories:loadAdminCategories,
+    products:loadAdminProducts
+  };
+
+  if(loaders[tab])await loaders[tab]();
 }
 
 function adminError(error){showMessage("adminMsg",error?.message||"Something went wrong.");}
