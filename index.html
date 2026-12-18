@@ -500,7 +500,7 @@ const EASYPaisa_NUMBER="03492617599";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,isAdmin=false,authMode="login";
-let servicesCache=[],usersCache=[],ordersCache=[],paymentsCache=[],portfolioCache=[],settingsCache={};
+let servicesCache=[],usersCache=[],ordersCache=[],paymentsCache=[],portfolioCache=[],categoriesCache=[],productsCache=[],settingsCache={};
 const $=id=>document.getElementById(id);
 
 function escapeHTML(value){
@@ -1159,7 +1159,192 @@ $("serviceImageFile").addEventListener("change",()=>{
  preview.src=URL.createObjectURL(file);
  preview.classList.remove("hidden");
 });
+ async function loadAdminCategories(){
+  const {data,error}=await db.from("categories")
+    .select("*")
+    .order("sort_order",{ascending:true});
 
+  if(error){
+    console.error(error.message);
+    return toast("Categories load failed");
+  }
+
+  categoriesCache=data||[];
+
+  $("categoryParent").innerHTML=
+    '<option value="">Main Category</option>'+
+    categoriesCache.map(c=>`
+      <option value="${c.id}">${escapeHTML(c.name)}</option>
+    `).join("");
+
+  $("categoriesAdminList").innerHTML=categoriesCache.map(c=>`
+    <div class="card">
+      <h3>${escapeHTML(c.name)}</h3>
+      <p>${c.active?"Active":"Hidden"}</p>
+      <button onclick="editCategory('${c.id}')">Edit</button>
+      <button class="secondary" onclick="deleteCategory('${c.id}')">Delete</button>
+    </div>
+  `).join("");
+}
+ function clearCategoryForm(){
+  $("categoryForm").reset();
+  $("categoryId").value="";
+  $("categorySort").value=0;
+  $("categoryActive").checked=true;
+}
+
+function editCategory(id){
+  const c=categoriesCache.find(x=>x.id===id);
+  if(!c)return;
+
+  $("categoryId").value=c.id;
+  $("categoryName").value=c.name;
+  $("categoryImage").value=c.image_url||"";
+  $("categoryParent").value=c.parent_id||"";
+  $("categorySort").value=c.sort_order||0;
+  $("categoryActive").checked=c.active;
+
+  $("categoryForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteCategory(id){
+  if(!confirm("Delete this category?"))return;
+
+  const {error}=await db.from("categories").delete().eq("id",id);
+
+  if(error)return toast(error.message);
+
+  toast("Category deleted");
+  loadAdminCategories();
+}
+
+$("categoryForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const id=$("categoryId").value;
+
+  const name=$("categoryName").value.trim();
+  const slug=name.toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+
+  const record={
+    name,
+    slug,
+    image_url:$("categoryImage").value.trim()||null,
+    parent_id:$("categoryParent").value||null,
+    sort_order:Number($("categorySort").value)||0,
+    active:$("categoryActive").checked
+  };
+
+  const query=id
+    ?db.from("categories").update(record).eq("id",id)
+    :db.from("categories").insert(record);
+
+  const {error}=await query;
+
+  if(error)return toast(error.message);
+
+  toast("Category saved successfully");
+  clearCategoryForm();
+  loadAdminCategories();
+});
+ async function loadAdminProducts(){
+  await loadAdminCategories();
+  const {data,error}=await db.from("products")
+    .select("*,categories(name)")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    console.error(error.message);
+    return toast("Products load failed");
+  }
+
+  productsCache=data||[];
+
+  $("productCategory").innerHTML=
+    '<option value="">Select Category</option>'+
+    categoriesCache
+      .filter(c=>c.active)
+      .map(c=>`
+        <option value="${c.id}">${escapeHTML(c.name)}</option>
+      `).join("");
+
+  $("productsAdminList").innerHTML=productsCache.map(p=>`
+    <div class="card">
+      <h3>${escapeHTML(p.name)}</h3>
+      <p>Category: ${escapeHTML(p.categories?.name||"None")}</p>
+      <p>Price: ${money(p.price)}</p>
+      <p>Stock: ${p.stock}</p>
+      <p>${p.active?"Active":"Hidden"}</p>
+      <button onclick="editProduct('${p.id}')">Edit</button>
+      <button class="secondary" onclick="deleteProduct('${p.id}')">Delete</button>
+    </div>
+  `).join("");
+}
+function clearProductForm(){
+  $("productForm").reset();
+  $("productId").value="";
+  $("productStock").value=0;
+  $("productActive").checked=true;
+}
+
+function editProduct(id){
+  const p=productsCache.find(x=>x.id===id);
+  if(!p)return;
+
+  $("productId").value=p.id;
+  $("productName").value=p.name;
+  $("productCategory").value=p.category_id||"";
+  $("productDescription").value=p.description||"";
+  $("productBrand").value=p.brand||"";
+  $("productPrice").value=p.price;
+  $("productStock").value=p.stock;
+  $("productImage").value=p.image_url||"";
+  $("productActive").checked=p.active;
+
+  $("productForm").scrollIntoView({behavior:"smooth"});
+}
+
+async function deleteProduct(id){
+  if(!confirm("Delete this product?"))return;
+
+  const {error}=await db.from("products").delete().eq("id",id);
+
+  if(error)return toast(error.message);
+
+  toast("Product deleted");
+  loadAdminProducts();
+}
+
+$("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const id=$("productId").value;
+
+  const record={
+    name:$("productName").value.trim(),
+    category_id:$("productCategory").value||null,
+    description:$("productDescription").value.trim(),
+    brand:$("productBrand").value.trim(),
+    price:Number($("productPrice").value),
+    stock:Number($("productStock").value)||0,
+    image_url:$("productImage").value.trim()||null,
+    active:$("productActive").checked
+  };
+
+  const query=id
+    ?db.from("products").update(record).eq("id",id)
+    :db.from("products").insert(record);
+
+  const {error}=await query;
+
+  if(error)return toast(error.message);
+
+  toast("Product saved successfully");
+  clearProductForm();
+  loadAdminProducts();
+});
 async function loadAdminServices(){
  if(!isAdmin)return;
  const {data,error}=await db.from("services").select("*").order("created_at",{ascending:false});
