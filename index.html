@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -251,6 +252,11 @@ footer{background:#0d1930;color:#d5deec;text-align:center;padding:30px}
 </div>
 </div>
 </div>
+</section>
+</main>
+</div>
+</div>
+</div>
 
 <div id="maintenanceMessage" class="card hidden">
 <h3>Website Maintenance</h3>
@@ -498,7 +504,7 @@ function money(value,currency="PKR"){
 
 function toast(message){
  const box=$("toast");
- box.textContent=message;
+  box.textContent=message;
  box.classList.remove("hidden");
  setTimeout(()=>box.classList.add("hidden"),4000);
 }
@@ -747,8 +753,8 @@ function userTab(tab){
  `).join(""):`<p class="muted">Our services will be displayed here soon.</p>`;
 
  if($("orderService")){
-  $("orderService").innerHTML=`<option value="">Select a service</option>`+
-   servicesCache.map(s=>`<option value="${s.id}">${escapeHTML(s.name)} — ${money(s.price,s.currency||"PKR")}</option>`).join("");
+  $("orderService").innerHTML=`<option value="">Select a service</option>`
+     servicesCache.map(s=>`<option value="${s.id}">${escapeHTML(s.name)} — ${money(s.price,s.currency||"PKR")}</option>`).join("");
  }
 }
 
@@ -998,7 +1004,7 @@ async function loadMyOrders(){
      <div id="easypaisa_${order.id}" class="hidden">
       <p>Send payment to Easypaisa number:</p>
       <h3>${EASYPaisa_NUMBER}</h3>
-      <p>After sending payment, enter transaction ID and upload screenshot.</p>
+            <p>After sending payment, enter transaction ID and upload screenshot.</p>
       <form onsubmit="submitPayment(event,'${order.id}')">
        <label>Transaction ID</label>
        <input name="transaction_id" required maxlength="150">
@@ -1247,9 +1253,7 @@ async function loadAdminDashboard(){
 }
 
 async function loadAdminStats(){
- if(!isAdmin)return;
-
- const [u,o,p,m]=await Promise.all([
+ if(!isAdmin)return; const [u,o,p,m]=await Promise.all([
   db.from("profiles").select("id",{count:"exact",head:true}),
   db.from("orders").select("*"),
   db.from("payments").select("*"),
@@ -1498,7 +1502,7 @@ async function deleteCategory(id){
 }
 
 $("categoryForm").addEventListener("submit",async e=>{
- e.preventDefault();
+  e.preventDefault();
 
  if(!isAdmin)return toast("Admin access required.");
 
@@ -1747,8 +1751,7 @@ async function deleteService(id){
  if(!isAdmin||!confirm("Delete this service?"))return;
 
  const {error}=await db.from("services").delete().eq("id",id);
-
- if(error)return toast(error.message);
+  if(error)return toast(error.message);
 
  await logActivity("Deleted service",id);
  await loadAdminServices();
@@ -1998,8 +2001,7 @@ $("announcementForm").addEventListener("submit",async e=>{
   body:$("announcementBody").value.trim(),
   active:$("announcementActive").checked
  };
-
- const result=id
+  const result=id
   ?await db.from("announcements").update(payload).eq("id",id)
   :await db.from("announcements").insert(payload);
 
@@ -2247,8 +2249,7 @@ async function exportUsersCSV(){
  const {data,error}=await db.from("profiles").select("*");
 
  if(error)return toast(error.message);
-
- exportCSV("users.csv",data||[]);
+  exportCSV("users.csv",data||[]);
 }
 
 async function exportPaymentsCSV(){
